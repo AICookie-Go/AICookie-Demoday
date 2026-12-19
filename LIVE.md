@@ -1,47 +1,37 @@
-# AICookie 12.20｜现场创作
+# 现场任务｜做一款能玩完的圣诞掌机游戏
 
-[现场指南与灵感选择器](https://aicookie-play.ethanc2025.chatgpt.site/live/)
+用 **Codex、Antigravity（反重力）等能编辑工程和执行终端命令的编程工具**打开会前用过的 AICookie-Demoday，个人云端请回到原工作区。新建一条开发任务，粘贴[现场链接](https://aicookie-play.ethanc2025.chatgpt.site/live/)和一句游戏想法。还没想好也能开始。
 
-## 现场任务
+**11:30 展示**　打开网页模拟器，让另一人玩完并重开一局。保存整个 my-game/，后续开发仍需原活动仓库和 SDK。
 
-请直接在当前工作区开始执行，先检查环境，再和我一起做一款能玩的圣诞游戏。每人独立创作，只有两个要求，属于游戏、有圣诞元素。玩法和画风由我决定。请从当前进度继续，每次只让我做一个需要本人操作的步骤。
+## 开发目标
 
-## 先找工程
+请执行「AICookie 圣诞游戏开发」。在我已打开的活动仓库 https://github.com/AICookie-Go/AICookie-Demoday 或其 Starter 解压目录内建一个可继续开发的作品，写 C 代码，编译出能拖入网页模拟器的 ESP32-S3 固件。网页只负责模拟掌机，禁止另起 HTML、Python 或桌面游戏。沿用会前工作区，不重复配置环境。
 
-先判断你实际能在哪个终端读写和执行命令。检查当前目录、已打开的项目和已有改动。优先用我原来准备好的 AICookie-Demoday，保留已有代码。若当前目录是其他工程，不要覆盖。新窗口也能从头开始。确认没有活动工程后，在空目录中执行 `git clone https://github.com/AICookie-Go/AICookie-Demoday.git`，进入仓库。Git 不可用可将 https://aicookie-play.ethanc2025.chatgpt.site/AICookie-Starter-1220.zip 解压到新目录。阅读 AGENTS.md，以现场创作为当前任务。
+## 读仓库，建立作品
 
-## 检查后直接行动
+先读 `AGENTS.md`、`docs/development/ai-guide.md`。Git 工程先看 `git status --short --branch`，ZIP 工程核对文件，保留作者修改和会前练习。读 `docs/hardware-design/AI_HARDWARE_DEVELOPMENT_GUIDE.md`、同目录的 `specifications.md` 和 `按键映射表.md`。核对 `templates/minimal-play/play_main.c`、`main/board_port.h`、`main/board_pins.h`、`components/input_abstraction/include/input_types.h`。在此仓库根目录运行 `python tools/workshop.py init` 创建或续用 `my-game/`，告知我位置。其他目录已有作品时保留原件，先问我是否沿用。
 
-用现有 Python 3 执行 `python3 tools/check_env.py`，Windows 可用 `py -3 tools/check_env.py`。核对 ESP-IDF v6.0.1、ESP32-S3 编译器、Python 3.10+、CMake 和 Ninja。若只是终端未激活，先用原工具目录激活 SDK，复用已有 CMake 和 Ninja。在同一终端用 `idf.py --version` 和 `xtensa-esp32s3-elf-gcc --version` 复核。用一句话说明运行位置、检查结果和接下来要做的事。
+## 兼容会前旧版
 
-## 已经能编译
+仅当缺少脚本时，从 https://raw.githubusercontent.com/AICookie-Go/AICookie-Demoday/main/tools/workshop.py 取回并核对 `tools/workshop.py`。也可从 https://aicookie-play.ethanc2025.chatgpt.site/AICookie-Starter-1220.zip 仅取缺失脚本，在临时目录对照新版硬件指南。不要整包覆盖旧工程。旧版若只有 INPUT_KEY_AUX 和 INPUT_KEY_AUX2，分别代表 X 和 Y，界面仍显示 X 和 Y。其他接口有差异时，按当前代码支持的能力设计。
 
-直接进入游戏创作。跳过重复克隆、安装和会前计数器测试。不要用计数模板覆盖我已有的游戏。
+## 确定想玩的那一局
 
-## 还缺环境
+我已给想法就直接提炼成一句规则。没想好时只问我「你想让朋友拼手速、靠记忆，还是动脑解谜？」给三个能在掌机上做的小点子，等我选择，也可自由命题。每人独立制作，有圣诞元素、属于游戏即可。
 
-现在就按仓库的 docs/development/engineering/environment-setup.md 开始配置。只选一个能完成编译并取回固件的位置。优先复用现有环境。有可用个人云端且本机缺环境时可选个人云端，只有本机终端就选本机。只补缺项，目标限定 esp32s3，保留其他版本。安装前说明缺项、位置和预计下载量，请我确认一次。已获同意的范围直接继续。首次完整安装可能下载数 GB，首次构建可能获取 LVGL 8.4.0。等待下载时就可以讨论创意。没有终端时明确告诉我如何打开能运行命令的工作区。不要擅自开通付费服务或上传源码。
+## 把硬件限制变成玩法
 
-## 已有想法
+动笔写游戏前，先把三条设计写进 `my-game/README.md`，并简短告诉我。① 320×240 横屏上主画面和提示怎么摆。② 只用方向键及右起 A、B、Y、X 中需要的键，写清每个键的动作，保留电源与两侧键。③ 对照 `sdkconfig.defaults`、`partitions.csv` 和当前接口选素材、字体及替代方案。无触摸，先做离线玩法，别依赖未接通的声音或体感。例如把“摇掌机让雪落下”改成“左右键晃树，A 接住礼物”。说明后直接继续。
 
-如果我已描述创意，先用一句话说清玩家要做什么、哪个操作最有意思、一局怎样结束，然后直接实现第一版。细节可先给合理默认值。若已有半成品，沿用当前进度。
+## 写代码并完成一局
 
-## 还没有想法
+编辑 `my-game/game.c`，素材放 `my-game/assets/`，需要时从 game.c 引入转换好的资源头。沿用 C、LVGL 8.4、板级初始化和输入队列，重做游戏画面。用 `on_key` 处理逻辑键，单次动作只响应 PRESS。保留 SDK 的显示颜色和引脚配置。目标清楚，能开始，操作有反馈，有得分或胜负，结束后能再来一局。
 
-先问我一个问题「你更想让朋友手忙脚乱、屏住呼吸，还是突然想通？」顺便给出三种可以直接选的点子，比如提前松开 A 让驯鹿滑停在烟囱口、记住圣诞树彩灯的闪烁顺序、用雪堆挡住滑行的礼盒。也欢迎我自己出题。选中后把圣诞元素变成游戏规则，先定一个主要操作和一个挑战，再开始写。不要把所有点子都做进一款游戏。
+## 编译交给我试玩
 
-## 动手做
+只走会前已选的路径。本机运行 `python tools/workshop.py build`，个人云端运行 `python tools/workshop.py build --cloud`。修复编译错误。成功后给出 `my-game/preview/s3-sim-merged.bin` 的实际位置或可取回的文件。让我在自己电脑打开 https://aicookie-play.ethanc2025.chatgpt.site/ 并拖入，云端先下载。本机也可授权监听 `my-game/preview/`。告诉我怎样开始、操作和重开。
 
-在工程根目录用 `python tools/new_play.py --list` 核对入口，检查 main/CMakeLists.txt 中的 AICOOKIE_PLAY_SRC。已有个人玩法直接继续，只有模板时可在原模板上开发。若仍是内置示例，优先切回已有玩法，没有个人文件才用 `python tools/new_play.py cookie-catch` 新建。保留硬件初始化、按键分发和作者的已有改动。
+## 按反馈改一处
 
-## 先做出一局
-
-320×240 横屏，方向键和四个动作键。正面从右往左为 A、B、Y、X，电脑按同名字母。A 确认或主操作，B 返回，Y 和 X 由玩法定义。先做到能看懂目标、能开始、操作有反馈、能结算、能再来一局。把关键按键提示放在游戏画面里。
-
-## 编译和试玩
-
-在已激活 SDK 的工程根目录，本机用 `python tools/preview.py --build --no-open`，个人云端用 `bash tools/cloud.sh`，只运行对应的一条。成功后给出最新 `preview/s3-sim-merged.bin` 的位置或下载方式。在我的电脑浏览器打开 https://aicookie-play.ethanc2025.chatgpt.site/ 。本机可授权 preview 目录自动刷新，云端先下载再拖入网页。如果你只能使用云端，把网址和取回文件的步骤发给我。告诉我怎么玩、怎样重开。
-
-## 收尾
-
-编译失败先排查首条有效报错，保留上次成功的固件。本人没试玩的内容写待验证。等我反馈再改一处。展示前帮我保留源码、最新固件，整理游戏名、一句话玩法、圣诞元素、按键和一个试玩后改动。无需加入社区、公开提交或烧录。
+等我试玩，保留上一版，按反馈改一处、重新编译，告诉我能看到什么变化。请我把 10–30 秒录屏放入 `my-game/demo/`。在 README.md 记录操作、修改、展示语和实际结果。编译、模拟器试玩、真机分别记录，未经验证保持待办。不要推送、公开个人文件或烧录。只有工程或工具确实缺失时才回到 https://aicookie-play.ethanc2025.chatgpt.site/guide/ ，解决后继续本项目。

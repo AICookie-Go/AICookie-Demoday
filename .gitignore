@@ -30,3 +30,6 @@ tests/build/
 
 # 仅保存本地预览
 preview/
+
+# 个人演示材料，源码在工作区中保留可见
+/my-game/demo/

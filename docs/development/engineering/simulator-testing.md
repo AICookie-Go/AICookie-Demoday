@@ -1,6 +1,10 @@
 # 12.20 AICookie 共创活动 · 网页模拟器
 
-## 先试公开示例
+## 现场开发已有作品
+
+按[现场任务](../../../LIVE.md)和[驱动说明](../../hardware-design/AI_HARDWARE_DEVELOPMENT_GUIDE.md)在原工程开发。本机用 `python tools/workshop.py build`，个人云端加 `--cloud`。成功后加载 `my-game/preview/s3-sim-merged.bin`，本机也可直接监听 `my-game/preview/`。后文的计数器和根目录 preview/ 用于会前练习。
+
+## 会前试公开示例
 
 打开[网页模拟器](https://aicookie-play.ethanc2025.chatgpt.site/)。默认是 Starter 示例。手机点机身按键，电脑点一下游戏画面，再按 A 进入 2048，用方向键移动，按 B 回首页。
 
