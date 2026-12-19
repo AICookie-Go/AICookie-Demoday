@@ -1,12 +1,12 @@
 # AICookie-Demoday 里的硬件驱动与玩法约束
 
-**给现场创作者和编程助手**　这套 Starter 可以在 ESP32-S3 固件中用 LVGL 画图、计时、收按键。把游戏写在活动仓库内，用网页模拟器加载编译出的固件。做第一版时，保证关掉声音、断开网络、只靠屏幕和按键也能玩完。
+**给现场创作者和编程助手**　这套 Starter 可以在 ESP32-S3 固件中用 LVGL 画图、计时、收按键。用活动仓库提供的 Starter 在自己的电脑上写游戏，用网页模拟器加载编译出的固件。做第一版时，保证关掉声音、断开网络、只靠屏幕和按键也能玩完。
 
 动手前读 [AGENTS.md](../../AGENTS.md)、[开发指南](../development/ai-guide.md)、[产品规格](specifications.md) 和[按键映射表](按键映射表.md)。产品规格记录目标硬件。下表说明当前仓库的代码实际接通了什么。实物接线和性能以同版样板的核对结果为准。
 
 ## 1. 开发时先做三个决定
 
-在你的作品说明里（默认 `my-game/README.md`）用三行写出自己游戏的具体设计。以「摇落圣诞礼物」为例。
+在你的作品说明里（本机 `my-game/README.md`）用三行写出自己游戏的具体设计。以「摇落圣诞礼物」为例。
 
 | 要决定什么 | 这个游戏的选择 |
 | --- | --- |
@@ -52,12 +52,24 @@
 
 **资源预算**　16 MB Flash 是整机容量。[当前分区表](../../partitions.csv) 的 factory 应用分区为 0x800000 字节（8 MiB）。按应用大小和分区余量判断能否装入，合并仿真镜像包含其他段。PSRAM 以实际配置和启动日志为准，勿按总容量预分配。当前显示双缓冲为 2 × 320 × 40 × 2 字节，约 50 KiB。增加整屏 RGB565 图再占约 150 KiB，优先复用小图和对象，检查最大连续空闲块。
 
-## 5. 调试与验证
+## 5. 本机编译后检查什么
 
-作品可以放在任意自选文件夹、云端工作区或个人仓库。使用自选位置时，按[现场任务](../../LIVE.md)选择实际入口和固件路径，跳过下列默认目录的前两步。
+[现场构建脚本](../../tools/workshop.py) 用同一套 Starter 约束核对本次配置和固件，通过后才更新 `my-game/preview/`。失败时保留上一次通过检查的作品固件。
 
-1. 使用默认位置时，在工程根目录用 `python tools/workshop.py init`。它保留会前作品，经 [main/CMakeLists.txt](../../main/CMakeLists.txt) 选择桥接文件 `main/plays/my-game.c`，实际编辑 `my-game/game.c`。
-2. 本机运行 `python tools/workshop.py build`，个人云端运行 `python tools/workshop.py build --cloud`。成功后用[网页模拟器](https://aicookie-play.ethanc2025.chatgpt.site/)打开 `my-game/preview/s3-sim-merged.bin`。该文件仅供仿真，禁止烧录。
+| 核对范围 | 本机构建自动检查 | 仍要观察 |
+| --- | --- | --- |
+| 芯片与显示 | ESP32-S3、16 MB Flash、仿真面板开启、BLE 配网关闭、320×240、16 位色与字节交换 | 画面边界、字形、颜色、方向及真机帧率 |
+| 输入 | 当前 Starter 板型头文件的八个按键映射与网页约定一致 | 每个动作对应的逻辑、实际手感、消抖与长按 |
+| 固件 | 从合并镜像读取 factory 分区，检查应用大小和合并后的应用内容 | 模拟器启动、完整一局、退出与重开 |
+
+**同一份游戏源码，分开验证。** 参与者用网页仿真固件。维护者使用相同游戏入口运行 `bash tools/build_all.sh s3` 和 `python tools/verify_firmware.py build` 核对硬件目标构建。核对板型、引脚、面板后再另行安排设备测试。不要将仿真镜像刷到设备，不用编译结果代替测试结论。
+
+## 6. 调试与验证
+
+GitHub 提供规范、驱动和模板。每人使用自己的本地工程，保留 SDK 和硬件配置。
+
+1. 在本地工程根目录用 `python tools/workshop.py init`。它保留会前作品，经 [main/CMakeLists.txt](../../main/CMakeLists.txt) 选择桥接文件 `main/plays/my-game.c`，实际编辑 `my-game/game.c`。
+2. 本机运行 `python tools/workshop.py build`。成功后用[网页模拟器](https://aicookie-play.ethanc2025.chatgpt.site/)打开 `my-game/preview/s3-sim-merged.bin`。该文件仅供仿真，禁止烧录。
 3. 依次试开始、操作、得分或失败、重开。改一个可见参数，重新编译，确认载入新版本。把实际结果写进作品 README。
 
 | 症状 | 先核对什么 |

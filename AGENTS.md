@@ -4,9 +4,11 @@
 
 ## 一、12.20 活动模式
 
-**现场创作**　收到现场链接或开发游戏的请求时，按 [LIVE.md](LIVE.md) 先读开发指南及[掌机驱动与玩法约束](docs/hardware-design/AI_HARDWARE_DEVELOPMENT_GUIDE.md)，对照规格、键位、模板与 SDK 接口。优先用作者的现有作品或指定目录。只有新作品未指定位置时，才在活动工程执行 `python tools/workshop.py init`，默认使用 `my-game/`。允许使用自己的本地文件夹、云端工作区或个人 GitHub 公开或私有仓库。保留已有文件，不擅自搬动、上传、推送或更改可见性。
+**仓库职责**　官方 GitHub 统一维护板型资料、驱动、开发环境要求、模板和测试工具。活动中只读取这些资源。游戏在作者自己电脑的 Starter 副本中创建、编译和保存。每人独立一份，不共用可写工程。若当前工具不能操作本人电脑，引导切换到本机任务。不要另建远程仓库、分支、推送或发布作品。
 
-已有想法直接开发，没想好时给几个点子让作者选。写代码前把屏幕布局、可用键和资源取舍记入作品 README。用活动工程的 C、LVGL 和 SDK 开发，保留板级驱动。默认目录运行 `python tools/workshop.py build`，个人云端加 `--cloud`。自选目录按 [LIVE.md](LIVE.md) 绑定实际源文件，用现有入口编译，跳过会切换到 my-game 的脚本。把源码和固件的实际位置告知作者，交给本人在网页模拟器试玩。现场不重复会前准备。
+**现场创作**　按 [LIVE.md](LIVE.md) 开始。先读[开发指南](docs/development/ai-guide.md)和[驱动说明](docs/hardware-design/AI_HARDWARE_DEVELOPMENT_GUIDE.md)，对照规格、键位、模板与 SDK 接口。运行 `python tools/workshop.py init`。保留已有修改，不覆盖他人的作品。把屏幕布局、可用键与资源取舍写入 `my-game/README.md`。用 C 和 LVGL 在 `my-game/game.c` 实现游戏，沿用板级初始化和驱动，不修改底层来迎合玩法。
+
+**交付**　在本机运行 `python tools/workshop.py build`，成功后把 `my-game/preview/s3-sim-merged.bin` 交给本人在自己的浏览器试玩。先确认开始、操作反馈、结算和重开，再根据反馈迭代。编译、网页试玩和真机验证分别记录。仿真文件禁止烧录。
 
 正面四个动作键从右到左为 A、B、Y、X，电脑键盘按同名字母。界面、玩法说明和按键提示使用同一套名称。A 确认，B 返回。计数模板中 Y 预留，X 换色。编写玩法使用 `INPUT_KEY_A`、`INPUT_KEY_B`、`INPUT_KEY_Y`、`INPUT_KEY_X`，不要按位置重排枚举值。
 
@@ -14,11 +16,9 @@
 
 收到会前准备任务时按 [START.md](START.md) 执行以下步骤。现场只有实际缺少工具或工程时才回到[会前指南](https://aicookie-play.ethanc2025.chatgpt.site/guide/)处理。
 
-1. **AI 自行判断并只选一处编译。** 核对终端实际位置、工作区读写、工具版本、下载与保存能力。尊重本人已选方案，优先复用已有可用工程。两边均可直接用时优先本机。两边都为空时，有可安装依赖、编译和取回文件的个人云端就优先用它，只有本机终端就用本机。说明依据，无需让新手判断技术选项。若当前窗口只能聊天，说明所需的执行权限，别声称已检查另一台电脑。
-2. **按需准备。** 先只读检查，再按[环境准备](docs/development/engineering/environment-setup.md)操作。安装前说明范围、位置和预计下载量，获得本人同意。开通付费资源或上传个人源码前也要本人确认。不要修改全局配置、删除缓存、覆盖现有工程或两边都安装。
-3. **本机。** 用已有 Python 3 运行 `python3 tools/check_env.py` 或 `py -3 tools/check_env.py`。先核对 PATH 和已有工具。在已激活的 ESP-IDF 6.0.1 环境下运行 `python tools/new_play.py --list`。没有已有玩法且需新建时用 `python tools/new_play.py cookie-catch`，切回已有模板用 `python tools/new_play.py --select cookie-catch`。用 `python tools/preview.py --build --no-open` 编译。
-4. **个人云端。** 云端搭建范例只提供 Codex，其他平台由本人和自己的 AI 按平台要求自行配置。在激活 ESP-IDF 的云端终端运行 `bash tools/cloud.sh`。成功后提供可取回的 `preview/s3-sim-merged.bin`。仅提供云端路径时要说明下载方法，取不回就明确标注。不要声称能自动刷新本机浏览器。
-5. **本人确认。** 会前测试计数器时核对 A 加一、B 清零并改成加二。已有个人作品只验证约定的可见变化。保留源码和最新镜像，编译、网页加载和实体键盘分别报告。没有确认的写待验证。活动不做推送、烧录或硬件门禁。掌机约束同样适用于现场开发。正式上板验收另外进行。
+1. **本机检查。** 确认本机终端和工程读写权限，优先用现有工程。按[环境准备](docs/development/engineering/environment-setup.md)运行 `python3 tools/check_env.py` 或 `py -3 tools/check_env.py`。缺少依赖时，告知安装范围、位置和下载量，经本人同意只补缺项。保留其他版本和缓存。
+2. **本机编译。** 在已激活的 ESP-IDF 6.0.1 本地终端运行 `python tools/new_play.py --list`。需要新练习时执行 `python tools/new_play.py cookie-catch`，已有同名练习用 `python tools/new_play.py --select cookie-catch`。执行 `python tools/preview.py --build --no-open`。
+3. **本人确认。** 会前测试计数器时核对 A 加一、B 清零并改成加二。已有个人作品只验证约定的可见变化。保留源码和最新镜像，编译、网页加载和实体键盘分别报告。没有确认的写待验证。活动不做推送、烧录或硬件门禁。掌机约束同样适用于现场开发。正式上板验收另外进行。
 
 ## 二、项目与安全基线
 

@@ -69,7 +69,7 @@ def main():
                 for path in sorted(base.glob(pattern + file)):
                     if path.is_file() and os.access(path, os.X_OK) and str(path) != active:
                         print("  待核版本", path)
-    print("仅列出候选。请先核对版本并在同一终端试编译。缺项可选个人云端或确认后补装。")
+    print("仅列出候选。请先核对版本并在同一终端试编译。本机缺项先说明安装位置和预计下载量，经本人确认再补装。")
 
 
 if __name__ == "__main__":
