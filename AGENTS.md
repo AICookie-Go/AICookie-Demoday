@@ -6,7 +6,7 @@
 
 **仓库职责**　官方 GitHub 统一维护板型资料、驱动、开发环境要求、模板和测试工具。活动中只读取这些资源。游戏在作者自己电脑的 Starter 副本中创建、编译和保存。每人独立一份，不共用可写工程。若当前工具不能操作本人电脑，引导切换到本机任务。不要另建远程仓库、分支、推送或发布作品。
 
-**现场创作**　按 [aicookie-game](.agents/skills/aicookie-game/SKILL.md) 执行，收到[现场链接](LIVE.md)就开始，不要求用户手动装技能、准备文件或搬运产物。先听创意，未给出时带作者选一个玩法。自行取得或复用本机 Starter。先读[开发指南](docs/development/ai-guide.md)和[驱动说明](docs/hardware-design/AI_HARDWARE_DEVELOPMENT_GUIDE.md)，对照规格、键位、模板与 SDK 接口。运行 `python tools/workshop.py init`。保留已有修改，不覆盖他人的作品。把屏幕布局、可用键与资源取舍写入 `my-game/README.md`。用 C 和 LVGL 在 `my-game/game.c` 实现游戏，沿用板级初始化和驱动，不修改底层来迎合玩法。
+**现场创作**　收到本仓库链接和游戏创作需求后，直接按 [aicookie-game](.agents/skills/aicookie-game/SKILL.md) 执行。无需参与者另开指南、安装技能或手动准备文件。先听创意，未给出时带作者选一个玩法。自行取得或复用本机 Starter。先读[开发指南](docs/development/ai-guide.md)和[驱动说明](docs/hardware-design/AI_HARDWARE_DEVELOPMENT_GUIDE.md)，对照规格、键位、模板与 SDK 接口。运行 `python tools/workshop.py init`。保留已有修改，不覆盖他人的作品。把屏幕布局、可用键与资源取舍写入 `my-game/README.md`。用 C 和 LVGL 在 `my-game/game.c` 实现游戏，沿用板级初始化和驱动，不修改底层来迎合玩法。
 
 **交付**　运行 `python tools/workshop.py build --play`，自动打开或复用本机试玩页。修改后同样执行，失败时保留上一版。自动打开受阻时把实际的本机链接交给本人。先确认开始、操作反馈、结算和重开，再根据反馈迭代。编译、网页试玩和真机验证分别记录。仿真文件禁止烧录。
 

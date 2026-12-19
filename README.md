@@ -2,7 +2,7 @@
 
 这个仓库为创作者和 AI 编程助手提供硬件规格、已接入的驱动、开发环境说明、可运行模板和验证工具。**告诉编程助手一个游戏想法，它会在你的电脑上写好并打开试玩。** GitHub 只用于参考和获取开发资源。活动无需创建个人仓库、申请写权限或上传作品。
 
-**[会前准备](https://aicookie-play.ethanc2025.chatgpt.site/guide/)　
+**[会前准备](https://aicookie-play.ethanc2025.chatgpt.site/guide/)**
 
 ## 从一句话开始
 
