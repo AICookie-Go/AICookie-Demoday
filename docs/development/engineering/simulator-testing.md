@@ -14,7 +14,7 @@
 
 ## 换成自己编译的游戏
 
-1. 本机在[激活 ESP-IDF](environment-setup.md)后运行 `python tools/preview.py --build`。个人云端在活动容器里运行 `bash tools/cloud.sh`，将生成的 `preview/s3-sim-merged.bin` 下载到自己电脑。两者都在自己电脑的浏览器打开模拟器。
+1. 本机在[激活 ESP-IDF](environment-setup.md)后运行 `python tools/preview.py --build`。个人云端在已激活 SDK 的终端里运行 `bash tools/cloud.sh`，将生成的 `preview/s3-sim-merged.bin` 下载到自己电脑。两者都在自己电脑的浏览器打开模拟器。
 2. 本机编译可在桌面 Chrome 或 Edge 中选择并授权项目内的 **`preview/` 文件夹**。个人云端或不支持目录监听时，直接把 **`preview/s3-sim-merged.bin`** 拖到页面，或用文件选择器加载。
 3. 标题、计分或按键反馈应和你刚改的内容一致。新建模板会显示 `PLAY //` 和你的项目名。只看到默认首页时，运行 `python tools/new_play.py --list` 检查当前入口，再核对编译结果和加载的文件。
 

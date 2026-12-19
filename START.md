@@ -1,35 +1,43 @@
-# AICookie · 12.20 圣诞游戏共创指南
+# AICookie 12.20｜会前准备指南
 
-每人独立做一款带圣诞元素的游戏。题材、画风和玩法由你决定。带上电脑和充电器，请提前跑通一次自己的作品。
+请在 12 月 19 日尽早把这个链接发给你的 AI 编程助手。今天先在自己电脑上玩到自己编译的版本，明天带电脑和充电器来做游戏。每人独立创作，只要求是游戏、有圣诞元素，玩法自由。
 
 ## 给 AI 编程助手
 
-请带我做一款有圣诞元素的游戏。先检查已有进度，每次只提示一个需要我操作的步骤。无需指定 AI 工具、注册社区或连接掌机。未经我同意，不要安装软件、开通付费资源、上传源码、提交到公开仓库或烧录。
+请按这份指南直接带我完成会前准备。你来判断并选择本机或我的个人云端，只配置一处。已有进度就接着做，每次只提示一个需要我操作的步骤。安装前说明缺项、位置和大致下载量，由我确认。使用付费资源、上传个人源码前也要先问我。无需注册社区、公开提交或烧录掌机。
 
-## 1　先在我的电脑上试玩
+## 1　打开模拟器
 
-请打开并保留 https://aicookie-play.ethanc2025.chatgpt.site/ 。如果你只能操作云端，把网址发给我。点一下游戏画面，按 X 进入示例，方向键移动，Z 返回。只想试玩可以到这里，免装开发工具。
+在我自己的电脑上打开 https://aicookie-play.ethanc2025.chatgpt.site/ 。如果你只能操作云端，就把网址发给我。点一下画面，按 X 进入示例，方向键移动，Z 返回。内置示例免安装，只用于检查按键。
 
-## 2　决定在哪里编译
+## 2　替我选好编译环境
 
-优先复用我已有的可用环境。我已选过就不要重复询问。没有现成环境时，先说清两条路的成本，让我选一条。请勿两边都装。
+先检查你实际能用的终端、文件读写和已有工具。优先复用能编译的工程。两边都能用时，优先本机，方便自动刷新。没有现成环境时，如果我的个人云端能装依赖、运行构建、保存项目和下载固件，就优先选云端，避免本机大下载。只有本机终端时就选本机。不能操作任何终端时，请告诉我怎样换到能执行命令的窗口。
 
-本机适合频繁修改，可在编译后自动刷新。首次完整安装可能下载数 GB，先检查缺什么。个人云端可用我自己的云工作区，或用 GitHub Codespaces，需要账号和可用额度。首次准备镜像和依赖需要时间，之后要把成品下载回来。本地 AI 工具未必自带云端终端。
+简短说明选了哪里、为什么。不要让我自己比较技术方案，也不要在两边重复安装。只检查你能访问的环境，别把云端终端当成我的电脑。
 
-## 3　只执行选中的一条
+## 3　只在选定的位置编译
 
-【本机】先用已有工程。确需新工程才执行 `git clone https://github.com/AICookie-Go/AICookie-Demoday.git` 并进入项目根目录，或解压 https://aicookie-play.ethanc2025.chatgpt.site/AICookie-Starter-1220.zip 到新目录。用已有 Python 3 运行 `python3 tools/check_env.py`，Windows 可用 `py -3 tools/check_env.py`。按仓库的 docs/development/engineering/environment-setup.md 核对 ESP-IDF 6.0.1、ESP32-S3 工具链、Python 3.10+、CMake 和 Ninja。缺什么先告诉我，确认后才补装。
+先打开已有活动工程。需要新工程时使用 `git clone https://github.com/AICookie-Go/AICookie-Demoday.git`，进入项目根目录。Git 不可用可解压 https://aicookie-play.ethanc2025.chatgpt.site/AICookie-Starter-1220.zip 到新目录。先读 AGENTS.md 和 docs/development/engineering/environment-setup.md，保留已有作品。
 
-激活后先执行 `python tools/new_play.py --list`。已有作品就保留并继续。新建计数模板用 `python tools/new_play.py cookie-catch`，切回已有同名模板用 `python tools/new_play.py --select cookie-catch`。编译运行 `python tools/preview.py --build --no-open`。
+【本机】用已有 Python 3 运行 `python3 tools/check_env.py`，Windows 可用 `py -3 tools/check_env.py`。复用已有 ESP-IDF 6.0.1、ESP32-S3 工具链、Python 3.10+、CMake 和 Ninja。全新安装可能下载数 GB，确认后只补缺项。
 
-【个人云端】在我自己的兼容云工作区打开活动仓库。需要新建时可打开 https://codespaces.new/AICookie-Go/AICookie-Demoday ，由我登录并确认额度与创建。首次等待自动构建结束。若未自动执行或保存了新修改，在已加载项目开发容器的云端终端运行 `bash tools/cloud.sh`。如果你无法直接编辑云端文件，请给我完整的 C 源码，由我粘贴到 main/plays/cookie-catch.c 保存后再编译。成功后从云端文件树下载 preview/s3-sim-merged.bin 到我的电脑。结束时保存源码并停止不用的工作区。
+激活后运行 `python tools/new_play.py --list`。新建计数模板用 `python tools/new_play.py cookie-catch`。仅需切回已有模板时用 `python tools/new_play.py --select cookie-catch`。执行 `python tools/preview.py --build --no-open`。
 
-## 4　验证自己的版本
+【个人云端】已有可用环境就复用。其他云平台由参与者和自己的 AI 按平台要求自行配置。环境就绪后，在已激活 ESP-IDF 的云端工程根目录运行 `bash tools/cloud.sh`。将生成的 `preview/s3-sim-merged.bin` 下载到自己电脑。该命令只编译，不负责安装 SDK。
 
-把新生成的 s3-sim-merged.bin 拖进模拟器，或点「选择文件」。计数模板会显示 PLAY // cookie-catch，按 X 加 1，Z 清零。把计分和按键提示都改为加 2，重新编译并加载，按一次 X 核对。已有个人作品则验证自己指定的一处变化。失败时说明首条有效报错和下一步。仅看见内置示例不能算编译成功。
+【Codex 云端范例】仅在需要新建环境时使用。打开 Codex 网页或桌面端，在新任务中选「云端 → 选择环境 → 创建环境」，按提示连接 GitHub，选择 AICookie-Go/AICookie-Demoday。开始设置后，把下一段发给 Codex。检查结果和使用额度，验证通过后把环境设为仅自己使用并发布。已有环境可直接继续原任务。
 
-本机可用桌面 Chrome 或 Edge 点「选择预览目录」，只授权此工程的 preview 文件夹。个人云端每次重新下载并拖入。所有仿真镜像仅供网页使用，切勿刷入掌机。
+请在我的个人 Codex 云端为 https://github.com/AICookie-Go/AICookie-Demoday 配置可复用的 Linux 编译环境。只在云端操作。先检查现有工具，缺项经我确认后准备 Python 3.10+、CMake、Ninja、ESP-IDF v6.0.1 和 ESP32-S3 工具链。只安装 esp32s3 目标，按工程配置获取 LVGL 8.4.0。在同一终端激活 SDK，再回工程根目录运行 `bash tools/cloud.sh`。记录可复用的安装与激活步骤。成功后给我可下载的 `preview/s3-sim-merged.bin`，失败时告诉我首条有效报错。保留已有作品，不要推送或烧录。
 
-## 5　做自己的圣诞游戏
+## 4　亲手验证两次
 
-请先问我「你想做什么样的圣诞游戏？」。在 320×240 横屏里实现这份创意，保留模板硬件初始化和按键逻辑。先让一局游戏能开始、能结束、能重开。请旁边的人玩一局，记下他最想再来一次的瞬间。展示前保存源码、仿真固件和 10–30 秒录屏。
+把刚生成的 s3-sim-merged.bin 拖进电脑浏览器里的模拟器，或点「选择文件」。看到 PLAY // cookie-catch 后，按 X 加 1，按 Z 清零。请等我确认第一版，再把计分和提示一起改为加 2。重新编译、加载后按一次 X，看到 2 就准备好了。已有个人游戏可改一处看得见的内容验证，不要覆盖作品。
+
+本机可在桌面 Chrome 或 Edge 点「选择预览目录」，只授权工程的 preview 文件夹。云端每次修改后重新编译、下载并拖入。保存源码与最新固件，明天继续用同一个工程。仿真固件只用于网页，切勿刷入掌机。
+
+## 5　完成后告诉我结果
+
+分别说清编译、网页加载和本人按键验证的结果，不能确认的就写「待验证」。卡住时整理电脑系统、AI 工具、运行位置、失败步骤和首条有效报错，隐去账号、密钥和私人路径，方便发到活动群求助。
+
+会前准备到这里即可。12 月 20 日现场，每人做一款带圣诞元素的游戏。先让一局能开始、结束、重开，再请旁边的人试玩。

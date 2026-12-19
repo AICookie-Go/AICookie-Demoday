@@ -2,12 +2,14 @@
 
 **[网页试玩](https://aicookie-play.ethanc2025.chatgpt.site/)　[共创指南](https://aicookie-play.ethanc2025.chatgpt.site/guide/)　[上游基线 38b6904](https://github.com/AICookie-Go/aicookie-starter-public/tree/38b6904f85a1be44fc63029299713ff6f5ee9722)**
 
-每人独立做一款带圣诞元素的游戏，玩法由你决定。先用[参与指南](START.md)检查现有进度。网页试玩无需安装开发工具，X 进入，方向键移动，Z 返回。
+**12 月 19 日请尽早准备。** 把[会前指南](https://aicookie-play.ethanc2025.chatgpt.site/guide/)发给你的 AI 编程助手，请它直接执行。先在自己电脑上试到「按 X 加 1 → 改一处 → 按 X 加 2」。12 月 20 日带电脑、充电器和今天的工程参加。每人独立做一款带圣诞元素的游戏，玩法自由。
 
-## 只选一种编译方式
+## 让 AI 选择编译环境
 
-- **本机**　已有工程无需重复克隆。先用现有 Python 3 执行 `python3 tools/check_env.py`（Windows 可用 `py -3 tools/check_env.py`）。只读检查已有 SDK、Python、CMake、Ninja 与编译器，按[环境准备](docs/development/engineering/environment-setup.md)激活并复用。全新完整安装可能下载数 GB，先说明缺项和下载量，确认后再安装。
-- **个人云端**　[用浏览器打开 GitHub Codespaces](https://codespaces.new/AICookie-Go/AICookie-Demoday)。需本人登录、检查使用额度并确认创建。新建后按配置加载官方 ESP-IDF 6.0.1 镜像并执行 `bash tools/cloud.sh`。请提前等待初始化。修改 `main/plays/cookie-catch.c` 后保存，在云端终端重跑同一命令。下载 `preview/s3-sim-merged.bin` 拖进网页模拟器。关闭前保存源码，停止不使用的工作区。若 AI 工具只有本机终端，可以让它写好文件后手动复制到浏览器中的工作区。
+先读 [START.md](START.md)。优先复用已能编译的工程。没有现成环境时，AI 先检查自己的实际运行位置、读写和下载能力。能用自己的云端完成编译并取回文件，就可以省去本机的大下载。只有本机终端时就在本机编译。只走一条，安装前先说明缺项和下载量，征得本人同意。
+
+- **本机**　用现有 Python 3 执行 `python3 tools/check_env.py`（Windows 可用 `py -3 tools/check_env.py`）。按[环境准备](docs/development/engineering/environment-setup.md)激活已有工具。首次完整安装可能下载数 GB。
+- **个人云端**　参考[Codex 云端搭建范例](docs/development/engineering/environment-setup.md#codex-云端搭建范例)。其他平台由本人和自己的 AI 自行配置。环境就绪后运行 `bash tools/cloud.sh`，下载 `preview/s3-sim-merged.bin`，拖进自己电脑上的网页模拟器。每次修改后重复编译、下载和加载。保留自己的源码和工作区。
 
 本机需要新工程时才执行以下命令。没有 Git 可解压[备用源码](https://aicookie-play.ethanc2025.chatgpt.site/AICookie-Starter-1220.zip)。
 
