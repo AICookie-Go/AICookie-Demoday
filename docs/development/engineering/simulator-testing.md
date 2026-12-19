@@ -14,13 +14,13 @@
 
 ## 换成自己编译的游戏
 
-1. 在电脑上[激活 ESP-IDF](environment-setup.md)，在项目根目录运行 `python tools/preview.py --build`。用工具打开的网页试玩。若没有自动打开，手动进入上面的网页。
-2. 在桌面 Chrome 或 Edge 中，选择并授权项目内的 **`preview/` 文件夹**。不支持目录监听时，直接把 **`preview/s3-sim-merged.bin`** 拖到页面，或用文件选择器加载。
+1. 本机在[激活 ESP-IDF](environment-setup.md)后运行 `python tools/preview.py --build`。个人云端在活动容器里运行 `bash tools/cloud.sh`，将生成的 `preview/s3-sim-merged.bin` 下载到自己电脑。两者都在自己电脑的浏览器打开模拟器。
+2. 本机编译可在桌面 Chrome 或 Edge 中选择并授权项目内的 **`preview/` 文件夹**。个人云端或不支持目录监听时，直接把 **`preview/s3-sim-merged.bin`** 拖到页面，或用文件选择器加载。
 3. 标题、计分或按键反馈应和你刚改的内容一致。新建模板会显示 `PLAY //` 和你的项目名。只看到默认首页时，运行 `python tools/new_play.py --list` 检查当前入口，再核对编译结果和加载的文件。
 
 ## 改一次，看变化
 
-让 AI 修改一处看得见的内容，再运行 `python tools/preview.py --build --no-open`。保留已开启监听的网页。编译成功、镜像内容变化后，页面重启新固件，当前局会重置。使用手动拖入方式时，每次编译成功后重新拖入文件。若刚手动加载过文件，切回自动刷新前请重新确认目录监听状态。
+让 AI 修改一处看得见的内容。本机再运行 `python tools/preview.py --build --no-open`。个人云端再运行 `bash tools/cloud.sh` 并重新下载。保留已开启监听的网页。编译成功、镜像内容变化后，页面重启新固件，当前局会重置。使用手动拖入方式时，每次编译成功后重新拖入文件。若刚手动加载过文件，切回自动刷新前请重新确认目录监听状态。
 
 | 遇到的情况 | 下一步 |
 |---|---|

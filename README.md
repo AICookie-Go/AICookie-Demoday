@@ -4,10 +4,9 @@
 
 每人独立做一款带圣诞元素的游戏，玩法由你决定。先用[参与指南](START.md)检查现有进度。网页试玩无需安装开发工具，X 进入，方向键移动，Z 返回。
 
-## 选一种编译方式
+## 只选一种编译方式
 
-- **本机已经能编译**　继续用自己的终端和下面的命令。已有工程无需重复克隆。
-- **主办方共享编译**　仅在拿到现场网址和邀请码时可用。个人确认后提交一份 [C 源码](templates/minimal-play/play_main.c)，无需上传整个仓库。
+- **本机**　已有工程无需重复克隆。先用现有 Python 3 执行 `python3 tools/check_env.py`（Windows 可用 `py -3 tools/check_env.py`）。只读检查已有 SDK、Python、CMake、Ninja 与编译器，按[环境准备](docs/development/engineering/environment-setup.md)激活并复用。全新完整安装可能下载数 GB，先说明缺项和下载量，确认后再安装。
 - **个人云端**　[用浏览器打开 GitHub Codespaces](https://codespaces.new/AICookie-Go/AICookie-Demoday)。需本人登录、检查使用额度并确认创建。新建后按配置加载官方 ESP-IDF 6.0.1 镜像并执行 `bash tools/cloud.sh`。请提前等待初始化。修改 `main/plays/cookie-catch.c` 后保存，在云端终端重跑同一命令。下载 `preview/s3-sim-merged.bin` 拖进网页模拟器。关闭前保存源码，停止不使用的工作区。若 AI 工具只有本机终端，可以让它写好文件后手动复制到浏览器中的工作区。
 
 本机需要新工程时才执行以下命令。没有 Git 可解压[备用源码](https://aicookie-play.ethanc2025.chatgpt.site/AICookie-Starter-1220.zip)。
@@ -17,7 +16,7 @@ git clone https://github.com/AICookie-Go/AICookie-Demoday.git
 cd AICookie-Demoday
 ```
 
-## 用自己的工程替换示例
+## 在本机编译自己的玩法
 
 使用能打开本地项目并运行终端命令的任意 AI 编程工具。用本目录作为项目根目录。第一次构建请按[环境准备](docs/development/engineering/environment-setup.md)激活 ESP-IDF 6.0.1 和 ESP32-S3 工具链。首次编译可能需要联网取得 LVGL 8.4.0。云端模式请使用上面的 cloud.sh。
 
