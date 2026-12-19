@@ -17,7 +17,7 @@ extern "C" {
  * 逻辑按键。
  *
  * 板上有 11 个键，但只分两类，**玩法只看得到第一类**：
- *   玩法输入（8）：A / B / AUX1 / AUX2 / 上 / 下 / 左 / 右
+ *   玩法输入（8）：A / B / Y / X / 上 / 下 / 左 / 右
  *   系统键（3）  ：侧键 1（GPIO0，兼 BOOT）、侧键 2（音量减 / 进配网）、电源键
  * 系统键不进本枚举，否则玩法会误占音量键、开机键。归属见
  * docs/hardware-design/按键映射表.md。
@@ -28,14 +28,18 @@ typedef enum {
     INPUT_KEY_NONE  = -1,
     INPUT_KEY_A     = 0,   /**< 主键 A：确认 / 主操作 */
     INPUT_KEY_B     = 1,   /**< 主键 B：返回 / 取消 */
-    INPUT_KEY_AUX   = 2,   /**< 辅助键 1：模式切换 / 菜单 */
+    INPUT_KEY_X     = 2,   /**< X 键：模式切换 / 菜单 */
     INPUT_KEY_UP    = 3,   /**< 上 */
     INPUT_KEY_DOWN  = 4,   /**< 下 */
     INPUT_KEY_LEFT  = 5,   /**< 左 */
     INPUT_KEY_RIGHT = 6,   /**< 右 */
-    INPUT_KEY_AUX2  = 7,   /**< 辅助键 2：次要动作 / 切换 */
+    INPUT_KEY_Y     = 7,   /**< Y 键：次要动作 / 切换 */
     INPUT_KEY_MAX   = 8,
 } input_key_t;
+
+/* 旧版玩法兼容别名，沿用原有枚举值。 */
+#define INPUT_KEY_AUX  INPUT_KEY_X
+#define INPUT_KEY_AUX2 INPUT_KEY_Y
 
 /** 按键语义事件。PRESS/RELEASE 是原始电平边沿，其余由 FSM 合成。 */
 typedef enum {
@@ -75,12 +79,12 @@ static inline const char *input_key_name(input_key_t key)
     switch (key) {
     case INPUT_KEY_A:     return "A";
     case INPUT_KEY_B:     return "B";
-    case INPUT_KEY_AUX:   return "AUX";
+    case INPUT_KEY_X:     return "X";
     case INPUT_KEY_UP:    return "UP";
     case INPUT_KEY_DOWN:  return "DOWN";
     case INPUT_KEY_LEFT:  return "LEFT";
     case INPUT_KEY_RIGHT: return "RIGHT";
-    case INPUT_KEY_AUX2:  return "AUX2";
+    case INPUT_KEY_Y:     return "Y";
     default:              return "NONE";
     }
 }

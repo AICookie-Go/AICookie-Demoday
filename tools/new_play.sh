@@ -71,7 +71,7 @@ echo "已切换入口：main/CMakeLists.txt → plays/$NAME.c"
 echo
 echo "先运行 python tools/preview.py --build，打开网页版模拟器。"
 echo "授权 preview/ 目录，或拖入 preview/s3-sim-merged.bin。"
-echo "按 X 加 1、Z 清零、C 换底色。"
+echo "按 A 加 1、B 清零、X 换底色，Y 留给玩法自定义。"
 echo "编辑 $OUT 中的 on_key 和 build_ui 后，运行 python tools/preview.py --build --no-open。"
 echo "若未监听目录，请重新拖入镜像。活动只做仿真，不烧录。"
 echo "查看当前入口用 python tools/new_play.py --list，切回演示用 python tools/new_play.py --reset。"

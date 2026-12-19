@@ -61,11 +61,11 @@ input_config_t input_config_default(void)
     c.keys[INPUT_KEY_A].active_low = CONFIG_INPUT_KEY_A_ACTIVE_LOW;
     c.keys[INPUT_KEY_B].gpio       = CONFIG_INPUT_KEY_B_GPIO;
     c.keys[INPUT_KEY_B].active_low = CONFIG_INPUT_KEY_B_ACTIVE_LOW;
-    c.keys[INPUT_KEY_AUX].gpio     = CONFIG_INPUT_KEY_AUX_GPIO;
-    c.keys[INPUT_KEY_AUX].active_low = CONFIG_INPUT_KEY_AUX_ACTIVE_LOW;
+    c.keys[INPUT_KEY_X].gpio     = CONFIG_INPUT_KEY_AUX_GPIO;
+    c.keys[INPUT_KEY_X].active_low = CONFIG_INPUT_KEY_AUX_ACTIVE_LOW;
 #if defined(CONFIG_INPUT_KEY_AUX2_GPIO) && CONFIG_INPUT_KEY_AUX2_GPIO >= 0
-    c.keys[INPUT_KEY_AUX2].gpio    = CONFIG_INPUT_KEY_AUX2_GPIO;
-    c.keys[INPUT_KEY_AUX2].active_low = CONFIG_INPUT_KEY_AUX2_ACTIVE_LOW;
+    c.keys[INPUT_KEY_Y].gpio    = CONFIG_INPUT_KEY_AUX2_GPIO;
+    c.keys[INPUT_KEY_Y].active_low = CONFIG_INPUT_KEY_AUX2_ACTIVE_LOW;
 #endif
 #endif
 

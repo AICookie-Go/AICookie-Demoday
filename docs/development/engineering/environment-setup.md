@@ -1,6 +1,6 @@
 # 12.20 AICookie 共创活动 · 环境准备
 
-只试玩内置示例，直接打开[网页模拟器](https://aicookie-play.ethanc2025.chatgpt.site/)，电脑点画面后按 X 即可。请于 12 月 19 日提前准备。由你的 AI 先检查实际运行环境，选择本机或个人云端，只配置一处。先读[参与指南](../../../START.md)。
+只试玩内置示例，直接打开[网页模拟器](https://aicookie-play.ethanc2025.chatgpt.site/)，电脑点画面后按 A 即可。请于 12 月 19 日提前准备。由你的 AI 先检查实际运行环境，选择本机或个人云端，只配置一处。先读[参与指南](../../../START.md)。
 
 ## 先看已有环境
 
@@ -61,5 +61,5 @@ ninja --version
 ## 确认自己的固件能玩
 
 - 本机先用 `python tools/new_play.py --list` 检查入口，首次创建才用 `python tools/new_play.py cookie-catch`，然后执行 `python tools/preview.py --build --no-open`。个人云端在已配置的工作区运行 `bash tools/cloud.sh`。首次编译可能需要联网获取 LVGL 8.4.0。
-- 在电脑浏览器将本机生成或从云端下载的 `preview/s3-sim-merged.bin` 拖入[网页模拟器](https://aicookie-play.ethanc2025.chatgpt.site/)。按 X 看计数加一。改成加二、重新编译、加载并再试一次。个人云端记得重新下载，保存源码后停止空闲工作区。详见[模拟器说明](simulator-testing.md)。
+- 在电脑浏览器将本机生成或从云端下载的 `preview/s3-sim-merged.bin` 拖入[网页模拟器](https://aicookie-play.ethanc2025.chatgpt.site/)。按 A 看计数加一，按 B 清零。改成加二、重新编译、加载并再试一次。个人云端记得重新下载，保存源码后停止空闲工作区。详见[模拟器说明](simulator-testing.md)。
 - 失败只记录首条有效报错、失败步骤和下一步。不要删除现有作品或把旧固件当作新版。仿真镜像禁止刷入真机。

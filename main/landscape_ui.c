@@ -339,7 +339,7 @@ static void toggle_screen_lock(void)
     lock_screen = surface(lv_layer_top(), 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, FIELD, 0);
     lv_obj_add_flag(lock_screen, LV_OBJ_FLAG_CLICKABLE);
     center_text(label(lock_screen, "Locked", &lv_font_montserrat_24, 16, 91, 288, INK));
-    center_text(label(lock_screen, "Hold AUX to unlock", &lv_font_montserrat_12, 16, 130, 288, MUTED));
+    center_text(label(lock_screen, "Hold X to unlock", &lv_font_montserrat_12, 16, 130, 288, MUTED));
     ESP_LOGI("aicookie", "device_locked");
 }
 
@@ -379,8 +379,8 @@ static void hide_volume(lv_timer_t *timer)
  * 音量条 UI（待接入）。
  *
  * 上游《硬件与底层驱动》第 2 节明确「侧键 1 短按 = 音量加，侧键 2 短按 = 音量减」，
- * 但**侧键属于系统层，不是玩法输入**；而且 input_abstraction 当前只暴露 7 个逻辑键
- * （A / B / AUX / 四向），没有侧键枚举。所以本基线固件先把音量条的呈现与超时隐藏
+ * 但**侧键属于系统层，不是玩法输入**；而且 input_abstraction 当前只暴露 8 个逻辑键
+ * （A / B / Y / X / 四向），没有侧键枚举。所以本基线固件先把音量条的呈现与超时隐藏
  * 做好，等以下任一条件满足再接上触发：
  *   - 组件扩展出 SIDE1 / SIDE2 逻辑键（产品共 11 键，见 AGENTS.md 待办）；或
  *   - Launcher 系统层接管侧键，通过消息/事件通知应用层调 change_volume()。
@@ -407,14 +407,14 @@ static void change_volume(int change)
  */
 static void handle_key_event(const input_event_data_t *event)
 {
-    if (event->key == INPUT_KEY_AUX && event->event == INPUT_EVT_LONG_PRESS) {
+    if (event->key == INPUT_KEY_X && event->event == INPUT_EVT_LONG_PRESS) {
         toggle_screen_lock();
         return;
     }
     if (lock_screen) {
         return;
     }
-    /* AUX2 排在 RIGHT 之后，不可用作四方向数组下标。 */
+    /* Y 排在 RIGHT 之后，不可用作四方向数组下标。 */
     if (event->key >= INPUT_KEY_UP && event->key <= INPUT_KEY_RIGHT) {
         if (event->event == INPUT_EVT_PRESS || event->event == INPUT_EVT_REPEAT) {
             int dx = (event->key == INPUT_KEY_RIGHT) - (event->key == INPUT_KEY_LEFT);
@@ -451,7 +451,7 @@ static void handle_key_event(const input_event_data_t *event)
             show_page(HOME);
         }
         break;
-    case INPUT_KEY_AUX:
+    case INPUT_KEY_X:
         lv_group_focus_next(button_group);
         break;
     default:
@@ -528,8 +528,8 @@ void app_main(void)
     input_config_t cfg = input_config_default();
     cfg.keys[INPUT_KEY_A].gpio   = BOARD_KEY_A;
     cfg.keys[INPUT_KEY_B].gpio   = BOARD_KEY_B;
-    cfg.keys[INPUT_KEY_AUX].gpio = BOARD_KEY_AUX1;
-    cfg.keys[INPUT_KEY_AUX2].gpio = BOARD_KEY_AUX2;
+    cfg.keys[INPUT_KEY_X].gpio = BOARD_KEY_X;
+    cfg.keys[INPUT_KEY_Y].gpio = BOARD_KEY_Y;
     cfg.keys[INPUT_KEY_UP].gpio    = BOARD_KEY_UP;
     cfg.keys[INPUT_KEY_DOWN].gpio  = BOARD_KEY_DOWN;
     cfg.keys[INPUT_KEY_LEFT].gpio  = BOARD_KEY_LEFT;
@@ -540,17 +540,17 @@ void app_main(void)
     if (!BOARD_PINS_READY) {
         cfg.keys[INPUT_KEY_A].gpio     = BOARD_SIM_KEY_A;
         cfg.keys[INPUT_KEY_B].gpio     = BOARD_SIM_KEY_B;
-        cfg.keys[INPUT_KEY_AUX].gpio   = BOARD_SIM_KEY_AUX;
+        cfg.keys[INPUT_KEY_X].gpio   = BOARD_SIM_KEY_X;
         cfg.keys[INPUT_KEY_UP].gpio    = BOARD_SIM_KEY_UP;
         cfg.keys[INPUT_KEY_DOWN].gpio  = BOARD_SIM_KEY_DOWN;
         cfg.keys[INPUT_KEY_LEFT].gpio  = BOARD_SIM_KEY_LEFT;
         cfg.keys[INPUT_KEY_RIGHT].gpio = BOARD_SIM_KEY_RIGHT;
-        /* AUX2 没有仿真脚：置 -1 不注册。留着真板 GPIO18 会让模拟器读到
+        /* Y 没有仿真脚：置 -1 不注册。留着真板 GPIO18 会让模拟器读到
          * 无驱动的悬空脚，可能一直判「按下」。 */
-        cfg.keys[INPUT_KEY_AUX2].gpio  = -1;
+        cfg.keys[INPUT_KEY_Y].gpio  = -1;
         cfg.log_events = true;
-        ESP_LOGW("aicookie", "使用**仿真专用**按键引脚（无硬件依据）：A=%d B=%d AUX=%d UP=%d DOWN=%d",
-                 BOARD_SIM_KEY_A, BOARD_SIM_KEY_B, BOARD_SIM_KEY_AUX,
+        ESP_LOGW("aicookie", "使用**仿真专用**按键引脚（无硬件依据）：A=%d B=%d X=%d UP=%d DOWN=%d",
+                 BOARD_SIM_KEY_A, BOARD_SIM_KEY_B, BOARD_SIM_KEY_X,
                  BOARD_SIM_KEY_UP, BOARD_SIM_KEY_DOWN);
     }
 #endif

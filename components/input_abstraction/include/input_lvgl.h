@@ -34,11 +34,11 @@ esp_err_t input_lvgl_add_obj(lv_obj_t *obj);
 /** 指定焦点对象。触摸点击某个控件后调用它，可让触摸与按键焦点保持一致。 */
 esp_err_t input_lvgl_focus_obj(lv_obj_t *obj);
 
-/** 默认 LVGL key 映射：A=ENTER, B=ESC, AUX=HOME, 方向键=对应方向。 */
+/** 默认 LVGL key 映射：A=ENTER, B=ESC, X=HOME, Y=NEXT, 方向键=对应方向。 */
 uint32_t input_lvgl_map_key(int key);
 
 /**
- * 在 parent 上创建三个"虚拟按键"（A/B/AUX），点击时注入逻辑按键。
+ * 在 parent 上创建四个虚拟按键（从左到右 X/Y/B/A），点击时注入逻辑按键。
  * 用途：当前硬件没有物理键时，用触摸屏验证整套 keypad 导航链路。
  * 返回创建的容器对象（NULL 表示失败）。
  */

@@ -13,11 +13,11 @@ python tools/preview.py --build
 
 新建命令只需执行一次。它生成 `main/plays/cookie-catch.c`，并把 `main/CMakeLists.txt` 的 `AICOOKIE_PLAY_SRC` 切到该文件。同名文件已存在时直接继续编辑，保留已有内容。
 
-在电脑浏览器授权 `preview/` 文件夹，或拖入 `preview/s3-sim-merged.bin`。看到 **PLAY // cookie-catch** 后点一下游戏画面。按 X（F4 / A）加 1，按 Z（F3 / B）清零，按 C（F1 / AUX）换底色。手机试玩可点屏幕上的对应机身键。
+在电脑浏览器授权 `preview/` 文件夹，或拖入 `preview/s3-sim-merged.bin`。看到 **PLAY // cookie-catch** 后点一下游戏画面。正面四个动作键从右到左为 A、B、Y、X，电脑键盘按同名字母。按 A 加 1，按 B 清零，Y 预留，按 X 换底色。手机试玩可点屏幕上的对应机身键。
 
 ## 做一个能玩完的版本
 
-> 请只改 `main/plays/cookie-catch.c`，把计数器改为接曲奇小游戏。按 X 开始，左右移动篮子，接到曲奇加分，接到雪球扣心。三颗心用完显示得分，按 X 再来一局。保留原有启动和按键分发。改好后运行 `python tools/preview.py --build --no-open`，告诉我编译结果。不要烧录或上传。
+> 请只改 `main/plays/cookie-catch.c`，把计数器改为接曲奇小游戏。按 A 开始，左右移动篮子，接到曲奇加分，接到雪球扣心。三颗心用完显示得分，按 A 再来一局。保留原有启动和按键分发。改好后运行 `python tools/preview.py --build --no-open`，告诉我编译结果。不要烧录或上传。
 
 已开启目录监听时，新的固件会从头启动。手动加载时请重新拖入文件。换一位同学试试能否自行开始、得分、结束并重玩。遇到问题可对照[网页模拟器指南](../../docs/development/engineering/simulator-testing.md)。
 

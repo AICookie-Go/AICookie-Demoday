@@ -2,7 +2,9 @@
 
 **[网页试玩](https://aicookie-play.ethanc2025.chatgpt.site/)　[共创指南](https://aicookie-play.ethanc2025.chatgpt.site/guide/)　[上游基线 38b6904](https://github.com/AICookie-Go/aicookie-starter-public/tree/38b6904f85a1be44fc63029299713ff6f5ee9722)**
 
-**12 月 19 日请尽早准备。** 把[会前指南](https://aicookie-play.ethanc2025.chatgpt.site/guide/)发给你的 AI 编程助手，请它直接执行。先在自己电脑上试到「按 X 加 1 → 改一处 → 按 X 加 2」。12 月 20 日带电脑、充电器和今天的工程参加。每人独立做一款带圣诞元素的游戏，玩法自由。
+**12 月 19 日请尽早准备。** 把[会前指南](https://aicookie-play.ethanc2025.chatgpt.site/guide/)发给你的 AI 编程助手，请它直接执行。先在自己电脑上试到「按 A 加 1 → 改一处 → 按 A 加 2」。12 月 20 日带电脑、充电器和今天的工程参加。每人独立做一款带圣诞元素的游戏，玩法自由。
+
+**正面四个动作键从右到左为 A、B、Y、X，电脑键盘按同名字母。** A 确认，B 返回。新建计数模板里，Y 预留，X 换色。Enter 和 Esc 也可代替 A 和 B。详见[按键映射表](docs/hardware-design/按键映射表.md)。
 
 ## 让 AI 选择编译环境
 
@@ -28,7 +30,7 @@ python tools/preview.py --build
 ```
 
 - 创建命令只运行一次。入口是 `main/plays/cookie-catch.c`。用 `python tools/new_play.py --list` 检查当前入口，用 `python tools/new_play.py --select cookie-catch` 切回现有玩法，`--reset` 切回默认示例。
-- 编译成功后，浏览器打开在线模拟器。把 **`preview/s3-sim-merged.bin`** 拖进去，或在桌面 Chrome / Edge 点「选择预览目录」授权 **`preview`**。看到 **PLAY // cookie-catch** 后按 X 加一、Z 清零、C 换色。只看到内置游戏时，尚未载入你的工程。
+- 编译成功后，浏览器打开在线模拟器。把 **`preview/s3-sim-merged.bin`** 拖进去，或在桌面 Chrome / Edge 点「选择预览目录」授权 **`preview`**。看到 **PLAY // cookie-catch** 后按 A 加一、B 清零、X 换色。只看到内置游戏时，尚未载入你的工程。
 - 试着把一次加 1 改成加 2。运行 `python tools/preview.py --build --no-open`。已授权的页面在文件内容变化后自动重启，手动模式重新拖入即可。编译失败保留上次的文件。只打开网页用 `python tools/preview.py`。
 - macOS / Linux 使用 Bash，Windows 走已激活 ESP-IDF 的 Python，Windows 原生路径待 Windows 电脑验证。使用中文前请核对字体覆盖。
 

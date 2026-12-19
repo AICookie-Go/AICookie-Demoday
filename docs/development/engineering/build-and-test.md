@@ -11,7 +11,7 @@
 
 **浏览器统一加载 `preview/s3-sim-merged.bin`。** 可以授权 `preview/` 目录监听，或每次手动拖入新文件。第一次构建耗时较长，后续在目标和配置不变时复用构建缓存。编译失败不会覆盖上一份可用镜像。
 
-新建玩法用 `python tools/new_play.py cookie-catch`。确认页面显示项目名，按 X 加分、Z 清零，修改后再确认变化。见[模板说明](../../../templates/minimal-play/README.md)和[网页试玩步骤](simulator-testing.md)。
+新建玩法用 `python tools/new_play.py cookie-catch`。确认页面显示项目名，按 A 加分、B 清零、X 换色，修改后再确认变化。见[模板说明](../../../templates/minimal-play/README.md)和[网页试玩步骤](simulator-testing.md)。
 
 ## 维护者检查
 

@@ -172,12 +172,12 @@ uint32_t input_lvgl_map_key(int key)
     switch ((input_key_t)key) {
     case INPUT_KEY_A:     return LV_KEY_ENTER;
     case INPUT_KEY_B:     return LV_KEY_ESC;
-    case INPUT_KEY_AUX:   return LV_KEY_HOME;
+    case INPUT_KEY_X:     return LV_KEY_HOME;
     case INPUT_KEY_UP:    return LV_KEY_UP;
     case INPUT_KEY_DOWN:  return LV_KEY_DOWN;
     case INPUT_KEY_LEFT:  return LV_KEY_LEFT;
     case INPUT_KEY_RIGHT: return LV_KEY_RIGHT;
-    case INPUT_KEY_AUX2:  return LV_KEY_NEXT;
+    case INPUT_KEY_Y:     return LV_KEY_NEXT;
     default:              return 0;
     }
 }
@@ -212,16 +212,15 @@ lv_obj_t *input_lvgl_create_touch_keys(lv_obj_t *parent,
                           LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
     lv_obj_clear_flag(bar, LV_OBJ_FLAG_SCROLLABLE);
 
-    static const char *labels[3] = { "A  OK", "B  BACK", "AUX" };
-    static const input_key_t keys[3] = { INPUT_KEY_A, INPUT_KEY_B, INPUT_KEY_AUX };
-    for (int i = 0; i < 3; ++i) {
+    /* Respect the front panel layout, left to right. */
+    static const input_key_t keys[] = { INPUT_KEY_X, INPUT_KEY_Y, INPUT_KEY_B, INPUT_KEY_A };
+    for (size_t i = 0; i < sizeof(keys) / sizeof(keys[0]); ++i) {
         lv_obj_t *btn = INPUT_BUTTON_CREATE(bar);
         lv_obj_set_size(btn, LV_SIZE_CONTENT, 44);
-        lv_obj_add_event_cb(btn, touch_key_cb,
-                            LV_EVENT_PRESSED | LV_EVENT_RELEASED,
-                            (void *)(intptr_t)keys[i]);
+        lv_obj_add_event_cb(btn, touch_key_cb, LV_EVENT_PRESSED, (void *)(intptr_t)keys[i]);
+        lv_obj_add_event_cb(btn, touch_key_cb, LV_EVENT_RELEASED, (void *)(intptr_t)keys[i]);
         lv_obj_t *label = lv_label_create(btn);
-        lv_label_set_text(label, labels[i]);
+        lv_label_set_text(label, input_key_name(keys[i]));
         /* 故意不 add_obj 到 group：虚拟键不应参与按键焦点循环 */
     }
     return bar;
