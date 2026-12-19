@@ -414,7 +414,8 @@ static void handle_key_event(const input_event_data_t *event)
     if (lock_screen) {
         return;
     }
-    if (event->key >= INPUT_KEY_UP) {
+    /* AUX2 排在 RIGHT 之后，不可用作四方向数组下标。 */
+    if (event->key >= INPUT_KEY_UP && event->key <= INPUT_KEY_RIGHT) {
         if (event->event == INPUT_EVT_PRESS || event->event == INPUT_EVT_REPEAT) {
             int dx = (event->key == INPUT_KEY_RIGHT) - (event->key == INPUT_KEY_LEFT);
             int dy = (event->key == INPUT_KEY_DOWN) - (event->key == INPUT_KEY_UP);

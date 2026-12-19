@@ -27,3 +27,6 @@ tests/build/
 *.key
 *.bin
 !assets/**/*.bin
+
+# 仅保存本地预览
+preview/

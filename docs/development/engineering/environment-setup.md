@@ -1,56 +1,23 @@
-# 环境准备（Environment Setup）
+# 12.20 AICookie 共创活动 · 环境准备
 
-> 目标：ESP-IDF 环境就绪，能正常构建 AICookie 玩法固件。**不覆盖其他安装，不假定能访问 USB。**
+**只想先玩一局，直接打开[网页模拟器](https://aicookie-play.ethanc2025.chatgpt.site/)。** 手机点屏幕上的机身按键，电脑点一下游戏画面再按 X。试玩公开 Starter 示例无需安装 ESP-IDF、连接掌机或登录社区。
 
-## 一、目标平台与所需 IDF
+## 用自己的电脑编译
 
-| 目标 | 芯片 | IDF 版本 | 用途 |
-|---|---|---|---|
-| **S3（真目标）** | **ESP32-S3**（带 PSRAM，外挂 16 MB Flash） | **6.0.x** | 交付固件，真机烧录 |
+用任意能打开本地文件夹、执行本机命令的 AI 编程工具。在项目根目录应能看到 `main/`、`tools/` 和 `CMakeLists.txt`。如果当前窗口只在云端执行，请把项目下载到电脑，在本机终端运行下面的命令。
 
-> **真机是 S3。** 硬件规格见 `docs/hardware-design/specifications.md`（转写自上游权威页《硬件与底层驱动》）。
->
-> IDF 6.0.1 自带统一 `xtensa-esp-elf` 工具链（含 `xtensa-esp32s3-elf-*`，本机为 16.1.0），
-> 不需要单独安装 target 专属的交叉编译器。
+1. 准备 **ESP-IDF 6.0.1** 和配套的 ESP32-S3 工具链。先检查已有环境，缺少依赖时说明下载内容并征得确认。保留其他已装版本。首次构建可能联网获取 LVGL 8.4.0，建议会前完成。
+2. 在执行构建的同一终端激活环境。macOS / Linux 运行 `source "$IDF_PATH/export.sh"`，若未设置 `IDF_PATH`，改用实际安装目录里的 `export.sh`。Windows 打开官方 ESP-IDF 6.0.1 命令提示符或 PowerShell，切到项目目录，使用已激活环境里的 Python。Windows 原生构建尚未在 Windows 电脑实测。
+3. 检查下面的输出。确认 Python 来自 IDF 环境、IDF 版本正确、编译器能执行。
 
-## 二、检查顺序
-
-1. 确认 IDF 6.x 已装且能 `idf.py --list-targets` 列出 `esp32s3`。
-2. 确认 xtensa 工具链（`xtensa-esp32s3-elf-gcc`）与 ROM ELF 就位。
-3. 缺什么装什么，**保留已有环境与其他版本**。
-4. 验证：能跑通一次 `./tools/build_all.sh`（ELF 架构校验为 Xtensa）。
-
-## 三、本机路径常量
-
-全部集中在 `tools/build_all.sh` 顶部，**换机器只改那几行**：
-
-```bash
-IDF_S3=$HOME/esp/esp-idf-v6.0.1
-PY_S3=$HOME/.espressif-v5.5.1/python_env/idf6.0_py3.14_env
-ROM_S3=$HOME/.espressif/tools/esp-rom-elfs/20260528
-XTENSA_S3=$HOME/.espressif/tools/xtensa-esp-elf/esp-16.1.0_20260609/xtensa-esp-elf/bin
+```sh
+python -c "import sys; print(sys.executable)"
+idf.py --version
+xtensa-esp32s3-elf-gcc --version
 ```
 
-## 四、常见缺项
+## 交给 AI 的第一条指令
 
-| 现象 | 处置 |
-|---|---|
-| `idf.py` 找不到 | 激活对应 IDF 环境；或直接用 `build_all.sh`（它自己设 PATH） |
-| `virtual environment ... not found` | export.sh 按当前 `python3` 版本推导 venv 名，与实际不符。**显式指定** `IDF_PYTHON_ENV_PATH=<实际 venv 路径>`，不要盲目重装 |
-| 组件报 `driver/gpio.h` not in requirements | 组件 CMakeLists 的 `REQUIRES` 要写具体驱动组件（如 `esp_driver_gpio`），不能写聚合名 `driver` |
-| 编错目标却报成功 | `build_all.sh` 会校验 ELF 架构（S3 = Xtensa），架构不符直接失败 |
-| USB 访问受限 | 说明限制，指导作者在本机烧录，不声称设备未连接 |
+> 请在我的电脑上检查并激活 ESP-IDF 6.0.1 和 ESP32-S3 工具链，保留已有项目和环境。缺依赖先告诉我。进入仓库根目录运行 `python tools/preview.py --build`，让我在本机浏览器试玩。给我实际生成的文件路径和启动结果。不要烧录、上传或注册社区。
 
-> 环境准备**不授权烧录**。烧录需单独的明确同意。
-
-## 五、经 wb-run 跑长编译（本机约定）
-
-长编译走 `wb-run`，脱离客户端会话生命周期，避免退出时被 task reaper 杀掉：
-
-```bash
-~/bin/wb-run s3-build "cd <repo> && bash tools/build_all.sh"
-~/bin/wb-tail s3-build
-```
-
-注意：`wb-run` 的独立 session 会继承 WorkBuddy 沙箱注入的 `PYTHONPATH`（含 `sitecustomize.py` shim），
-broker 关闭后 Python 一 import 就报 `_BrokerProtocolError`。`build_all.sh` 已在开头统一 `unset` 这些变量。
+如果命令找不到，先在已激活的终端重试。遇到下载错误，记录第一个失败的组件名和报错。编译成功后按[网页版试玩步骤](simulator-testing.md)加载自己的固件。

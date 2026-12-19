@@ -67,7 +67,7 @@ static void on_key(const input_event_data_t *evt, void *ctx)
 
 /* ===== 改这里 ②：页面长什么样 =====
  * 字体用 LVGL 内置 ASCII，避免中文字库缺字。要中文见
- * docs/development/engineering/chinese-font.md。 */
+ * docs/development/engineering/coding-conventions.md。 */
 static void build_ui(void)
 {
     lv_obj_t *scr = lv_scr_act();
