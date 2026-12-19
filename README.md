@@ -5,10 +5,12 @@
 ## 现场｜做一个自己的圣诞掌机游戏
 
 1. 在 Codex、Antigravity（反重力）等能编辑文件和运行终端命令的编程工具中，打开准备好的 `AICookie-Demoday`。用个人云端的同学回到原工作区。
-2. 新建开发任务，发送[现场链接](https://aicookie-play.ethanc2025.chatgpt.site/live/)和一句游戏想法。也可以打开链接，复制完整任务。编程助手按 [LIVE.md](LIVE.md) 读[掌机驱动与玩法约束](docs/hardware-design/AI_HARDWARE_DEVELOPMENT_GUIDE.md)，在当前仓库创建或续用 `my-game/`，把屏幕布局、按键与素材取舍写进作品 README，再实现游戏。
-3. 拿到 `my-game/preview/s3-sim-merged.bin` 后，拖进[网页模拟器](https://aicookie-play.ethanc2025.chatgpt.site/)，玩一局。根据同伴反馈改一处，再演示。
+2. 新建开发任务，发送[现场链接](https://aicookie-play.ethanc2025.chatgpt.site/live/)和一句游戏想法。也可以打开链接，复制完整任务。编程助手按 [LIVE.md](LIVE.md) 读[掌机驱动与玩法约束](docs/hardware-design/AI_HARDWARE_DEVELOPMENT_GUIDE.md)，在你选择的位置创建或续用作品，把屏幕布局、按键与素材取舍写进作品 README，再实现游戏。
+3. 拿到助手交付的 `s3-sim-merged.bin` 后，拖进[网页模拟器](https://aicookie-play.ethanc2025.chatgpt.site/)，玩一局。根据同伴反馈改一处，再演示。
 
-| 你的作品文件夹 | 内容 |
+**保存位置自选。** 可以放在当前工程的 `my-game/`，也可以用自己的本地文件夹、云端工作区或个人 GitHub 仓库（公开、私有均可）。参加活动无需注册 GitHub、公开源码或向活动仓库提交作品。 选好位置后告诉编程助手即可，已有作品可以直接继续。
+
+| 默认目录示例 | 内容 |
 | --- | --- |
 | `my-game/game.c` | 可继续编辑的游戏源码 |
 | `my-game/README.md` | 硬件取舍、玩法、任务清单、操作说明和试玩反馈 |
@@ -16,7 +18,9 @@
 | `my-game/preview/` | 最新成功编译的网页仿真固件 |
 | `my-game/demo/` | 个人录屏和展示材料 |
 
-由编程助手在活动仓库根目录运行 `python tools/workshop.py init`，再用 `python tools/workshop.py build`（个人云端加 `--cloud`）。脚本将 `main/plays/my-game.c` 接到 `my-game/game.c`，沿用原仓库编译。保留原活动工程，单独的作品文件夹还需要 Starter 和 SDK 才能重新编译。
+**使用默认目录时**，由编程助手在活动仓库根目录运行 `python tools/workshop.py init`，再用 `python tools/workshop.py build`（个人云端加 `--cloud`）。脚本将 `main/plays/my-game.c` 接到 `my-game/game.c`，沿用原仓库编译。
+
+**自选目录时**，按 [LIVE.md](LIVE.md) 的“自选目录如何编译”连接实际源文件，保留自己的目录结构。源码可以独立保存，重新编译时仍需配套的 Starter 和 SDK。
 
 **正面四个动作键从右到左为 A、B、Y、X，电脑键盘按同名字母。** A 确认，B 返回。新建计数模板里，Y 预留，X 换色。Enter 和 Esc 也可代替 A 和 B。详见[按键映射表](docs/hardware-design/按键映射表.md)。
 

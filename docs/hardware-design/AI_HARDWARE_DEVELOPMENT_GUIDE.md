@@ -6,7 +6,7 @@
 
 ## 1. 开发时先做三个决定
 
-在 [现场任务](../../LIVE.md) 创建的 `my-game/README.md` 里用三行写出自己游戏的具体设计。以「摇落圣诞礼物」为例。
+在你的作品说明里（默认 `my-game/README.md`）用三行写出自己游戏的具体设计。以「摇落圣诞礼物」为例。
 
 | 要决定什么 | 这个游戏的选择 |
 | --- | --- |
@@ -54,7 +54,9 @@
 
 ## 5. 调试与验证
 
-1. 在工程根目录用 `python tools/workshop.py init`。它保留会前作品，经 [main/CMakeLists.txt](../../main/CMakeLists.txt) 选择桥接文件 `main/plays/my-game.c`，实际编辑 `my-game/game.c`。
+作品可以放在任意自选文件夹、云端工作区或个人仓库。使用自选位置时，按[现场任务](../../LIVE.md)选择实际入口和固件路径，跳过下列默认目录的前两步。
+
+1. 使用默认位置时，在工程根目录用 `python tools/workshop.py init`。它保留会前作品，经 [main/CMakeLists.txt](../../main/CMakeLists.txt) 选择桥接文件 `main/plays/my-game.c`，实际编辑 `my-game/game.c`。
 2. 本机运行 `python tools/workshop.py build`，个人云端运行 `python tools/workshop.py build --cloud`。成功后用[网页模拟器](https://aicookie-play.ethanc2025.chatgpt.site/)打开 `my-game/preview/s3-sim-merged.bin`。该文件仅供仿真，禁止烧录。
 3. 依次试开始、操作、得分或失败、重开。改一个可见参数，重新编译，确认载入新版本。把实际结果写进作品 README。
 

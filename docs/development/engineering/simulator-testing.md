@@ -2,7 +2,7 @@
 
 ## 现场开发已有作品
 
-按[现场任务](../../../LIVE.md)和[驱动说明](../../hardware-design/AI_HARDWARE_DEVELOPMENT_GUIDE.md)在原工程开发。本机用 `python tools/workshop.py build`，个人云端加 `--cloud`。成功后加载 `my-game/preview/s3-sim-merged.bin`，本机也可直接监听 `my-game/preview/`。后文的计数器和根目录 preview/ 用于会前练习。
+按[现场任务](../../../LIVE.md)和[驱动说明](../../hardware-design/AI_HARDWARE_DEVELOPMENT_GUIDE.md)使用活动 SDK，作品位置自选。默认目录下，本机用 `python tools/workshop.py build`，个人云端加 `--cloud`。成功后加载 `my-game/preview/s3-sim-merged.bin`，本机也可直接监听 `my-game/preview/`。自选目录按现场任务选择实际入口，直接加载或监听活动工程的 `preview/` 下的固件。下文的计数器用于会前练习。
 
 ## 会前试公开示例
 

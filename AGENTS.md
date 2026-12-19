@@ -4,7 +4,9 @@
 
 ## 一、12.20 活动模式
 
-**现场创作**　收到现场链接或开发游戏的请求时，按 [LIVE.md](LIVE.md) 先读开发指南及[掌机驱动与玩法约束](docs/hardware-design/AI_HARDWARE_DEVELOPMENT_GUIDE.md)，对照规格、键位、模板与 SDK 接口。然后在本活动仓库运行 `python tools/workshop.py init`，创建或续用 `my-game/`，告知用户项目位置。工作文件集中放在该目录，保留会前计数器和已有个人文件。没想法时给几个点子让用户选。写游戏之前把屏幕布局、可用键和资源取舍记入作品 README。用当前工程的 C 和 LVGL 开发掌机固件，网页仅用于仿真，保留板级驱动与已有初始化。本机运行 `python tools/workshop.py build`，个人云端加 `--cloud`。将成功生成的 `my-game/preview/s3-sim-merged.bin` 交给本人试玩，按反馈迭代。现场不执行下方会前准备流程。
+**现场创作**　收到现场链接或开发游戏的请求时，按 [LIVE.md](LIVE.md) 先读开发指南及[掌机驱动与玩法约束](docs/hardware-design/AI_HARDWARE_DEVELOPMENT_GUIDE.md)，对照规格、键位、模板与 SDK 接口。优先用作者的现有作品或指定目录。只有新作品未指定位置时，才在活动工程执行 `python tools/workshop.py init`，默认使用 `my-game/`。允许使用自己的本地文件夹、云端工作区或个人 GitHub 公开或私有仓库。保留已有文件，不擅自搬动、上传、推送或更改可见性。
+
+已有想法直接开发，没想好时给几个点子让作者选。写代码前把屏幕布局、可用键和资源取舍记入作品 README。用活动工程的 C、LVGL 和 SDK 开发，保留板级驱动。默认目录运行 `python tools/workshop.py build`，个人云端加 `--cloud`。自选目录按 [LIVE.md](LIVE.md) 绑定实际源文件，用现有入口编译，跳过会切换到 my-game 的脚本。把源码和固件的实际位置告知作者，交给本人在网页模拟器试玩。现场不重复会前准备。
 
 正面四个动作键从右到左为 A、B、Y、X，电脑键盘按同名字母。界面、玩法说明和按键提示使用同一套名称。A 确认，B 返回。计数模板中 Y 预留，X 换色。编写玩法使用 `INPUT_KEY_A`、`INPUT_KEY_B`、`INPUT_KEY_Y`、`INPUT_KEY_X`，不要按位置重排枚举值。
 
