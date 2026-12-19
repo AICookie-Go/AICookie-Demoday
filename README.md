@@ -6,7 +6,9 @@
 
 ## 把仓库交给 AI
 
-直接复制[创作指南](https://aicookie-play.ethanc2025.chatgpt.site/guide/)第二步给 AI。手动准备时，在新目录执行以下命令。已有工程请直接打开，Git 不可用时可解压[备用源码包](https://aicookie-play.ethanc2025.chatgpt.site/AICookie-Starter-1220.zip)。
+把[共创指南链接](https://aicookie-play.ethanc2025.chatgpt.site/guide/)发给能操作本机工程的 AI 编程助手。若它只做摘要，补一句「按指南带我在本机跑通，先打开模拟器」。AI 已在仓库中时，可直接读 [START.md](START.md)，从未完成的步骤继续。
+
+手动准备时，在新目录执行以下命令。已有工程请直接打开，Git 不可用时可解压[备用源码包](https://aicookie-play.ethanc2025.chatgpt.site/AICookie-Starter-1220.zip)。
 
 ```sh
 git clone https://github.com/AICookie-Go/AICookie-Demoday.git
