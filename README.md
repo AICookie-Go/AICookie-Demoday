@@ -2,15 +2,11 @@
 
 这个仓库为创作者和 AI 编程助手提供硬件规格、已接入的驱动、开发环境说明、可运行模板和验证工具。**告诉编程助手一个游戏想法，它会在你的电脑上写好并打开试玩。** GitHub 只用于参考和获取开发资源。活动无需创建个人仓库、申请写权限或上传作品。
 
-**[会前准备](https://aicookie-play.ethanc2025.chatgpt.site/guide/)　[现场创作](https://aicookie-play.ethanc2025.chatgpt.site/live/)　[公开示例](https://aicookie-play.ethanc2025.chatgpt.site/)**
+**[会前准备](https://aicookie-play.ethanc2025.chatgpt.site/guide/)　
 
 ## 从一句话开始
 
-在支持本机文件和终端的编程工具中发出这条任务。可以只把最后一句换成你自己的玩法。
-
-> 请按 https://aicookie-play.ethanc2025.chatgpt.site/live/ 在我的电脑上做一款 AICookie 游戏，做完直接打开给我玩。我想用方向键按顺序点亮圣诞树上的灯。
-
-项目内置 [aicookie-game](.agents/skills/aicookie-game/SKILL.md)。在已识别该技能的工具里，直接告诉它「用 aicookie-game 做一个驯鹿刹车游戏」即可。工具无法读链接时，可用现场页的「复制完整任务」。浏览器自动打开后，试玩并说出想改的地方。每次新版本编译成功后，原页面会更新。
+在支持本机文件和终端的编程工具中发出这条任务。制作自己的玩法与掌机游戏。
 
 ## 编程助手参考
 
