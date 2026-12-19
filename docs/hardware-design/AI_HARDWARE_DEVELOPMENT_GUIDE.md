@@ -69,7 +69,7 @@
 GitHub 提供规范、驱动和模板。每人使用自己的本地工程，保留 SDK 和硬件配置。
 
 1. 在本地工程根目录用 `python tools/workshop.py init`。它保留会前作品，经 [main/CMakeLists.txt](../../main/CMakeLists.txt) 选择桥接文件 `main/plays/my-game.c`，实际编辑 `my-game/game.c`。
-2. 本机运行 `python tools/workshop.py build`。成功后用[网页模拟器](https://aicookie-play.ethanc2025.chatgpt.site/)打开 `my-game/preview/s3-sim-merged.bin`。该文件仅供仿真，禁止烧录。
+2. 由编程助手运行 `python tools/workshop.py build --play`。校验通过后脚本自动在[本机试玩页](../development/engineering/simulator-testing.md)加载游戏。仿真产物禁止烧录。
 3. 依次试开始、操作、得分或失败、重开。改一个可见参数，重新编译，确认载入新版本。把实际结果写进作品 README。
 
 | 症状 | 先核对什么 |

@@ -64,8 +64,8 @@ AICookie-Demoday 原仓库仅供查阅和获取 Starter。在自己的电脑上�
 ## 文件
 
 编辑 game.c，素材放 assets/，演示录屏放 demo/。保留整个活动工程，便于继续开发。
-在本机活动工程根目录运行 `python tools/workshop.py build`。
-成功后将本目录的 `preview/s3-sim-merged.bin` 拖进[网页模拟器](https://aicookie-play.ethanc2025.chatgpt.site/)。
+在本机活动工程根目录运行 `python tools/workshop.py build --play`。
+首次成功编译后会自动打开本机试玩页。下次修改后运行同一条命令，保持网页打开即可看到新版本。
 失败时可能留有上次成功的固件。仿真镜像仅供网页试玩，切勿烧录。
 配置和镜像校验通过后，仍要在网页确认字形、颜色、边界、按键和游戏流程。真机表现需另行验证。
 """
@@ -170,7 +170,7 @@ def check_starter(image):
 def build():
     previous = SOURCE.stat() if SOURCE.is_file() else None
     cmd = [sys.executable, "tools/preview.py", "--build", "--no-open"]
-    subprocess.run(cmd, cwd=ROOT, check=True)
+    subprocess.run(cmd, cwd=ROOT, check=True, env=dict(os.environ, AICOOKIE_WORKSHOP="1"))
     check_paths()
     if not SOURCE.is_file() or not SOURCE.stat().st_size:
         raise ValueError("未生成有效固件。")
@@ -183,22 +183,28 @@ def build():
         check_starter(staged)
         os.replace(staged, OUTPUT)
     print("本次作品固件", OUTPUT)
-    print("拖入 https://aicookie-play.ethanc2025.chatgpt.site/ 试玩。禁止刷入掌机。")
+    print("作品已在本机编译，仅供仿真。", flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("init", help="创建或继续 my-game 作品")
-    commands.add_parser("build", help="编译当前作品并保存仿真固件")
+    builder = commands.add_parser("build", help="编译并核验当前作品")
+    builder.add_argument("--play", action="store_true", help="自动打开本机预览，改动后自动更新")
     args = parser.parse_args()
     prepare(args.command == "init")
     if args.command == "build":
         build()
+        if args.play:
+            try:
+                subprocess.run([sys.executable, "tools/live_preview.py"], cwd=ROOT, check=True)
+            except (OSError, subprocess.CalledProcessError):
+                sys.exit("编译和校验已通过，本机预览还未就绪。检查 .aicookie-preview/game.log 后运行 python tools/live_preview.py。")
     else:
         print("作品目录", PROJECT)
         print("按 my-game/README.md 核对掌机限制，记录设计和按键，再编辑 my-game/game.c。")
-        print("完成修改后运行 python tools/workshop.py build。")
+        print("完成修改后运行 python tools/workshop.py build --play。")
 
 
 if __name__ == "__main__":

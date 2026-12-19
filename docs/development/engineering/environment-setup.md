@@ -44,8 +44,8 @@ ninja --version
 - 若采用独立目录，在 SDK 目录内先执行 `export IDF_TOOLS_PATH="$HOME/.espressif-v6.0.1"`，只为目标芯片运行 `./install.sh esp32s3`。每次激活前都要使用同一工具目录，再执行 `source ./export.sh`，返回活动工程。其他安装位置请沿用原路径。
 - 工具下载较慢时可按乐鑫说明，仅在当前终端运行 `export IDF_GITHUB_ASSETS="dl.espressif.cn/github_assets"` 再重试安装。它只影响乐鑫工具归档。网络中断先确认上一个进程是否仍在运行。Git 子模块缺失在 SDK 目录执行 `git submodule update --init --recursive`，工具归档下载失败沿用相同目录重试，保留下载缓存。请勿关闭证书校验。
 
-## 确认自己的固件能玩
+## 让编程助手打开本机预览
 
-- 本机先用 `python tools/new_play.py --list` 检查入口，首次创建才用 `python tools/new_play.py cookie-catch`，然后执行 `python tools/preview.py --build --no-open`。首次编译可能需要联网获取 LVGL 8.4.0。
-- 在电脑浏览器将本机生成的 `preview/s3-sim-merged.bin` 拖入[网页模拟器](https://aicookie-play.ethanc2025.chatgpt.site/)。按 A 看计数加一，按 B 清零。改成加二、重新编译、加载并再试一次。详见[模拟器说明](simulator-testing.md)。
-- 失败只记录首条有效报错、失败步骤和下一步。不要删除现有作品或把旧固件当作新版。仿真镜像禁止刷入真机。
+- 仅会前练习时，先用 `python tools/new_play.py --list` 检查入口，首次创建才用 `python tools/new_play.py cookie-catch`。运行 `python tools/preview.py --build --play`，然后按 A 测试加 1，改成加 2 再编译。首次编译可能联网获取 LVGL 8.4.0。
+- 现场开发个人作品时按 [aicookie-game](../../../.agents/skills/aicookie-game/SKILL.md) 运行 `python tools/workshop.py build --play`。由脚本自动启动本人浏览器，再次运行会复用该工程的预览。首次联网获取并验证约 3.5 MB 网页仿真资源，后续使用已校验的本机缓存。
+- 先查首条有效报错，勿把旧画面当作新版本。详见[本机预览](simulator-testing.md)。仿真产物禁止刷入真机。

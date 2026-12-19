@@ -1,10 +1,18 @@
 # AICookie AI 游戏掌机｜创作者开发资源
 
-这个仓库为创作者和 AI 编程助手提供硬件规格、已接入的驱动、开发环境说明、可运行模板和验证工具。**每个人把 Starter 下载到自己的电脑，在本地创建、保存和编译游戏。** GitHub 只用于参考和获取开发资源。活动无需创建个人仓库、申请写权限或上传作品。
+这个仓库为创作者和 AI 编程助手提供硬件规格、已接入的驱动、开发环境说明、可运行模板和验证工具。**告诉编程助手一个游戏想法，它会在你的电脑上写好并打开试玩。** GitHub 只用于参考和获取开发资源。活动无需创建个人仓库、申请写权限或上传作品。
 
-**[会前准备](https://aicookie-play.ethanc2025.chatgpt.site/guide/)　[现场创作](https://aicookie-play.ethanc2025.chatgpt.site/live/)　[网页模拟器](https://aicookie-play.ethanc2025.chatgpt.site/)**
+**[会前准备](https://aicookie-play.ethanc2025.chatgpt.site/guide/)　[现场创作](https://aicookie-play.ethanc2025.chatgpt.site/live/)　[公开示例](https://aicookie-play.ethanc2025.chatgpt.site/)**
 
-## 从这里开始
+## 从一句话开始
+
+在支持本机文件和终端的编程工具中发出这条任务。可以只把最后一句换成你自己的玩法。
+
+> 请按 https://aicookie-play.ethanc2025.chatgpt.site/live/ 在我的电脑上做一款 AICookie 游戏，做完直接打开给我玩。我想用方向键按顺序点亮圣诞树上的灯。
+
+项目内置 [aicookie-game](.agents/skills/aicookie-game/SKILL.md)。在已识别该技能的工具里，直接告诉它「用 aicookie-game 做一个驯鹿刹车游戏」即可。工具无法读链接时，可用现场页的「复制完整任务」。浏览器自动打开后，试玩并说出想改的地方。每次新版本编译成功后，原页面会更新。
+
+## 编程助手参考
 
 | 你要做什么 | 编程助手应读取或使用的内容 |
 | --- | --- |
@@ -14,13 +22,9 @@
 | 开发游戏 | [现场任务](LIVE.md)、[最小模板](templates/minimal-play/play_main.c)、[显示接口](main/board_port.h)、[输入接口](components/input_abstraction/include/input_types.h) |
 | 验证与调试 | [本机构建脚本](tools/workshop.py)、[模拟器与排障](docs/development/engineering/simulator-testing.md)、[真机验证](docs/development/engineering/build-and-test.md) |
 
-## 12.20 现场｜一句话开始
+## 每位创作者的本机工程
 
-在 Codex、Antigravity（反重力）等编程工具打开自己会前准备好的本地工程，新建本机任务，发送下面这句话即可。
-
-> 请按 https://aicookie-play.ethanc2025.chatgpt.site/live/ 开始。先读这个项目的开发规则和硬件接口，在我的电脑上做一款圣诞掌机游戏，编译后交给我在网页模拟器试玩。我想让玩家用方向键复现圣诞树亮灯的顺序。
-
-最后一句可以换成你的想法。每人一份工程，保留自己的文件。即使用同一台电脑，也各自解压到独立目录，避免共用编译入口和预览文件。
+由助手复用本人已有副本。没有副本时由助手取得 Starter，放进独立目录。同名文件各自保存在本机，不共享可写工程。
 
 | 本地作品目录 | 内容 |
 | --- | --- |
@@ -30,7 +34,7 @@
 | `my-game/preview/` | 最新成功编译的网页仿真固件 |
 | `my-game/demo/` | 个人录屏和展示材料 |
 
-由编程助手在本机工程根目录运行 `python tools/workshop.py init`，编辑 `my-game/game.c`，再运行 `python tools/workshop.py build`。在[网页模拟器](https://aicookie-play.ethanc2025.chatgpt.site/)拖入 `my-game/preview/s3-sim-merged.bin`。现场目录与会前练习分开。兼容性检查通过后，还要亲手试玩，真机适配单独验收。仿真文件禁止烧录。
+由编程助手运行 `python tools/workshop.py init` 和 `python tools/workshop.py build --play`。编译校验后自动在本机启动浏览器试玩，保持打开即可接收下一版。仅提供仿真预览，禁止烧录。真机适配单独验收。
 
 **正面四个动作键从右到左为 A、B、Y、X，电脑键盘按同名字母。** A 确认，B 返回。新建计数模板里，Y 预留，X 换色。Enter 和 Esc 也可代替 A 和 B。详见[按键映射表](docs/hardware-design/按键映射表.md)。
 
@@ -38,26 +42,7 @@
 
 请按[会前指南](https://aicookie-play.ethanc2025.chatgpt.site/guide/)和 [START.md](START.md) 先检查本机工具，复用已有安装。运行 `python3 tools/check_env.py`（Windows 可用 `py -3 tools/check_env.py`）。全新安装可能需要数 GB，先说明缺项、位置和预计下载量，经本人同意后再补齐。
 
-没有本地工程时，下载 [Starter 源码 ZIP](https://aicookie-play.ethanc2025.chatgpt.site/AICookie-Starter-1220.zip) 并解压。已经有 Git 也可以执行以下命令。两种获取方式任选一种即可。
-
-```sh
-git clone https://github.com/AICookie-Go/AICookie-Demoday.git
-cd AICookie-Demoday
-```
-
-### 会前练习｜在本机编译计数器
-
-使用能打开本地项目并运行终端命令的任意 AI 编程工具。用本目录作为项目根目录。第一次构建请按[环境准备](docs/development/engineering/environment-setup.md)激活 ESP-IDF 6.0.1 和 ESP32-S3 工具链。首次编译可能需要联网取得 LVGL 8.4.0。
-
-```sh
-python tools/new_play.py cookie-catch
-python tools/preview.py --build
-```
-
-- 创建命令只运行一次。入口是 `main/plays/cookie-catch.c`。用 `python tools/new_play.py --list` 检查当前入口，用 `python tools/new_play.py --select cookie-catch` 切回现有玩法，`--reset` 切回默认示例。
-- 编译成功后，浏览器打开在线模拟器。把 **`preview/s3-sim-merged.bin`** 拖进去，或在桌面 Chrome / Edge 点「选择预览目录」授权 **`preview`**。看到 **PLAY // cookie-catch** 后按 A 加一、B 清零、X 换色。只看到内置游戏时，尚未载入你的工程。
-- 试着把一次加 1 改成加 2。运行 `python tools/preview.py --build --no-open`。已授权的页面在文件内容变化后自动重启，手动模式重新拖入即可。编译失败保留上次的文件。只打开网页用 `python tools/preview.py`。
-- macOS / Linux 使用 Bash，Windows 走已激活 ESP-IDF 的 Python，Windows 原生路径待 Windows 电脑验证。使用中文前请核对字体覆盖。
+会前练习时，助手创建或续用 `cookie-catch`，运行 `python tools/preview.py --build --play`。按 A 加 1，按 B 清零，X 换色，Y 预留。让助手改成加 2，重新编译，再按 A 确认。已完成准备的人在现场直接创作。
 
 ## 让同伴试玩
 

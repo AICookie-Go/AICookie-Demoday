@@ -7,7 +7,8 @@
       "command": "python",
       "args": [
         "tools/workshop.py",
-        "build"
+        "build",
+        "--play"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -27,7 +28,7 @@
       "args": [
         "tools/preview.py",
         "--build",
-        "--no-open"
+        "--play"
       ],
       "options": {
         "cwd": "${workspaceFolder}"

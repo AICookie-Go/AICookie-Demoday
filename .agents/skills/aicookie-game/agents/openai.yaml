@@ -1,0 +1,4 @@
+interface:
+  display_name: "AICookie 掌机游戏创作"
+  short_description: "说出一个玩法，让编程助手在你的电脑上做出掌机游戏，自动打开试玩并按反馈修改"
+  default_prompt: "用 $aicookie-game 在我的电脑上做一款用方向键复现圣诞树灯光顺序的游戏，做好后直接打开让我玩。"

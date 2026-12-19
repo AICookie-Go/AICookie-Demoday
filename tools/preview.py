@@ -158,16 +158,21 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", action="store_true", help="本机编译，成功后再打开模拟器")
     parser.add_argument("--no-open", action="store_true", help="不调用浏览器，适合已在监听的页面")
+    parser.add_argument("--play", action="store_true", help="会前练习成功后自动打开本地试玩并监听更新")
     args = parser.parse_args(argv)
+    if args.play and (not args.build or args.no_open):
+        parser.error("请在本机运行 python tools/preview.py --build --play")
     if args.build:
         status = build()
         if status:
             return status
-    print(f"在线模拟器  {SIMULATOR_URL}", flush=True)
-    print("可直接试玩内置示例。预览自己的作品时，把 preview/s3-sim-merged.bin 拖进网页。")
-    python = "python" if sys.platform == "win32" else "python3"
-    print("自动刷新需本人在桌面 Chrome 或 Edge 点击「选择预览目录」，授权读取项目的 preview 文件夹。"
-          f"之后用 {python} tools/preview.py --build --no-open 重新编译。", flush=True)
+    if args.play:
+        return subprocess.run([sys.executable, "tools/live_preview.py", "--practice"], cwd=ROOT).returncode
+    if os.getenv("AICOOKIE_WORKSHOP") == "1":
+        return 0
+    if args.build:
+        print("会前自动试玩请运行 python tools/preview.py --build --play。")
+    print(f"公开示例  {SIMULATOR_URL}")
     return 0 if args.no_open else open_page()
 
 
