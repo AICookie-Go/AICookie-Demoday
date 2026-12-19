@@ -22,7 +22,6 @@ elif ! command -v xtensa-esp32s3-elf-gcc >/dev/null; then
     export PATH="$HOME/.espressif-v6.0.1/tools/xtensa-esp-elf/esp-15.2.0_20251204/xtensa-esp-elf/bin:$PATH"
 fi
 command -v xtensa-esp32s3-elf-gcc >/dev/null || fail "未找到 ESP32-S3 编译器，请先激活 ESP-IDF 6.0.1 工具链。"
-command -v file >/dev/null || fail "校验 ELF 需要 file 命令。"
 if [[ -n "${AICOOKIE_ROM_ELF_DIR:-}" && -z "${ESP_ROM_ELF_DIR:-}" ]]; then
     export ESP_ROM_ELF_DIR="$AICOOKIE_ROM_ELF_DIR"
 fi
@@ -54,9 +53,14 @@ else
     idf_sim set-target esp32s3 build
 fi
 
-info="$(file build-sim/aicookie_starter.elf)"
-echo "[sim-build] ${info#*: }"
-grep -qi Xtensa <<<"$info" || fail "ELF 架构不是 Xtensa，请检查目标。"
+"$PY" - build-sim/aicookie_starter.elf <<'PYELF'
+import sys
+with open(sys.argv[1], 'rb') as elf:
+    header = elf.read(20)
+if header[:6] != b"\x7fELF\x01\x01" or header[18:20] != b"\x5e\x00":
+    sys.exit("ELF 架构不是 ESP32-S3 所用的 Xtensa，请检查目标。")
+print("[sim-build] ELF32 Xtensa")
+PYELF
 grep -qx 'CONFIG_AICOOKIE_SIM_PANEL=y' sdkconfig.sim || fail "仿真配置未生效。"
 
 # 浏览器监听的是 build-sim 之外的稳定目录。合并到新文件再替换，避免读取半包。

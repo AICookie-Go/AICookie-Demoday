@@ -1,0 +1,16 @@
+{
+  "name": "AICookie · ESP32-S3 | ESP-IDF 6.0.1",
+  "image": "espressif/idf:v6.0.1@sha256:efc19fae2f52fc6873630c668da26aa834139a063b5fb73a46ebc0dbd217b587",
+  "overrideCommand": true,
+  "remoteUser": "root",
+  "postCreateCommand": "bash tools/cloud.sh",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "files.exclude": { "**/build-sim": true, "**/managed_components": true },
+        "explorer.excludeGitIgnore": false,
+        "git.openRepositoryInParentFolders": "never"
+      }
+    }
+  }
+}

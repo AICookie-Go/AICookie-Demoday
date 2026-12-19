@@ -2,13 +2,15 @@
 
 **[网页试玩](https://aicookie-play.ethanc2025.chatgpt.site/)　[共创指南](https://aicookie-play.ethanc2025.chatgpt.site/guide/)　[上游基线 38b6904](https://github.com/AICookie-Go/aicookie-starter-public/tree/38b6904f85a1be44fc63029299713ff6f5ee9722)**
 
-先在电脑上点一下模拟器画面。回车或 X 进入 2048，方向键移动，Z 返回。只试玩无需安装。活动目标是在 60 分钟里做一款可以让别人独立开始、玩完和重开的小游戏。
+每人独立做一款带圣诞元素的游戏，玩法由你决定。先用[参与指南](START.md)检查现有进度。网页试玩无需安装开发工具，X 进入，方向键移动，Z 返回。
 
-## 把仓库交给 AI
+## 选一种编译方式
 
-把[共创指南链接](https://aicookie-play.ethanc2025.chatgpt.site/guide/)发给能操作本机工程的 AI 编程助手。若它只做摘要，补一句「按指南带我在本机跑通，先打开模拟器」。AI 已在仓库中时，可直接读 [START.md](START.md)，从未完成的步骤继续。
+- **本机已经能编译**　继续用自己的终端和下面的命令。已有工程无需重复克隆。
+- **主办方共享编译**　仅在拿到现场网址和邀请码时可用。个人确认后提交一份 [C 源码](templates/minimal-play/play_main.c)，无需上传整个仓库。
+- **个人云端**　[用浏览器打开 GitHub Codespaces](https://codespaces.new/AICookie-Go/AICookie-Demoday)。需本人登录、检查使用额度并确认创建。新建后按配置加载官方 ESP-IDF 6.0.1 镜像并执行 `bash tools/cloud.sh`。请提前等待初始化。修改 `main/plays/cookie-catch.c` 后保存，在云端终端重跑同一命令。下载 `preview/s3-sim-merged.bin` 拖进网页模拟器。关闭前保存源码，停止不使用的工作区。若 AI 工具只有本机终端，可以让它写好文件后手动复制到浏览器中的工作区。
 
-手动准备时，在新目录执行以下命令。已有工程请直接打开，Git 不可用时可解压[备用源码包](https://aicookie-play.ethanc2025.chatgpt.site/AICookie-Starter-1220.zip)。
+本机需要新工程时才执行以下命令。没有 Git 可解压[备用源码](https://aicookie-play.ethanc2025.chatgpt.site/AICookie-Starter-1220.zip)。
 
 ```sh
 git clone https://github.com/AICookie-Go/AICookie-Demoday.git
@@ -17,7 +19,7 @@ cd AICookie-Demoday
 
 ## 用自己的工程替换示例
 
-使用能打开本地项目并运行终端命令的任意 AI 编程工具。用本目录作为项目根目录。第一次构建请按[环境准备](docs/development/engineering/environment-setup.md)激活 ESP-IDF 6.0.1 和 ESP32-S3 工具链。首次编译可能需要联网取得 LVGL 8.4.0。仅有云端执行权限的 AI 请提供网址和本机命令。
+使用能打开本地项目并运行终端命令的任意 AI 编程工具。用本目录作为项目根目录。第一次构建请按[环境准备](docs/development/engineering/environment-setup.md)激活 ESP-IDF 6.0.1 和 ESP32-S3 工具链。首次编译可能需要联网取得 LVGL 8.4.0。云端模式请使用上面的 cloud.sh。
 
 ```sh
 python tools/new_play.py cookie-catch
@@ -31,7 +33,7 @@ python tools/preview.py --build
 
 ## 让同伴试玩
 
-参考[最小模板](templates/minimal-play/README.md)。例如做《接住曲奇》，用左右键移动篮子，接住曲奇加分，碰到雪球扣心，三颗心用完显示得分，按 X 重来。换个人试一局，记录他第一次停下来的位置，再改一次。
+参考[最小模板](templates/minimal-play/README.md)。圣诞元素和游戏类型以外，题材与机制都由作者决定。换个人试一局，记录他第一次停下来的位置，再改一次。
 
 ## 范围与维护
 
