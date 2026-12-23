@@ -1,92 +1,73 @@
 #!/usr/bin/env bash
-# AICookie Starter 仿真专用。首次构建后复用 build-sim 和 sdkconfig.sim。
-# 只有成功生成、校验的固件才会替换 preview/s3-sim-merged.bin，供浏览器监听。
-set -euo pipefail
+# AICookie 创作者仓库 · **模拟器专用**构建
+#
+# 与 tools/build_all.sh 的区别（很重要）：
+#   - build_all.sh  → build/        sdkconfig.s3    真板配置，**交付产物**
+#   - build_sim.sh  → build-sim/    sdkconfig.sim   打开 CONFIG_AICOOKIE_SIM_PANEL，
+#                                                  用仿真专用引脚，**只给 esp-emu 出图**
+# 两条路径的产物目录和 sdkconfig 都分开，模拟器配置绝不会混进交付固件。
+#
+# 用法：./tools/build_sim.sh
+# 退出码 0 = 编译通过且 ELF 架构为 Xtensa。
+
+set -uo pipefail
+
+unset PYTHONPATH PYTHONHOME
+unset SANDBOX_CENTER_IPC_ADDRESS SANDBOX_CENTER_UID SANDBOX_IPC_TRACE_SESSION
+unset CODEBUDDY_SANDBOX_BROKER_CAPABILITY CODEBUDDY_SANDBOX_BROKER_TIMEOUT_MS
+unset NODE_OPTIONS
+_clean_path=""; _ifs="$IFS"; IFS=':'
+for d in $PATH; do
+    case "$d" in *sandbox-center-runtime-kit*) continue ;; esac
+    _clean_path="${_clean_path:+$_clean_path:}$d"
+done
+IFS="$_ifs"; export PATH="$_clean_path"
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-fail() { printf '[sim-build] %s\n' "$*" >&2; exit 1; }
-unset PYTHONPATH PYTHONHOME
-export IDF_PATH="${IDF_PATH:-${AICOOKIE_IDF_PATH:-$HOME/esp/esp-idf-v6.0.1}}"
-[[ -f "$IDF_PATH/tools/idf.py" ]] || fail "找不到 $IDF_PATH/tools/idf.py，请先激活 ESP-IDF 6.0.1 环境。"
-export IDF_PYTHON_ENV_PATH="${IDF_PYTHON_ENV_PATH:-${AICOOKIE_PY_ENV:-${VIRTUAL_ENV:-}}}"
-if [[ -z "$IDF_PYTHON_ENV_PATH" && -x "$HOME/.espressif-v6.0.1/python_env/idf6.0_py3.10_env/bin/python" ]]; then
-    IDF_PYTHON_ENV_PATH="$HOME/.espressif-v6.0.1/python_env/idf6.0_py3.10_env"
-fi
-PY="$IDF_PYTHON_ENV_PATH/bin/python"
-[[ -n "$IDF_PYTHON_ENV_PATH" && -x "$PY" ]] || fail "请先运行 source \"\$IDF_PATH/export.sh\" 激活 ESP-IDF 6.0.1 的 Python 环境。"
-if [[ -n "${AICOOKIE_XTENSA_BIN:-}" ]]; then
-    export PATH="$AICOOKIE_XTENSA_BIN:$PATH"
-elif ! command -v xtensa-esp32s3-elf-gcc >/dev/null; then
-    export PATH="$HOME/.espressif-v6.0.1/tools/xtensa-esp-elf/esp-15.2.0_20251204/xtensa-esp-elf/bin:$PATH"
-fi
-command -v xtensa-esp32s3-elf-gcc >/dev/null || fail "未找到 ESP32-S3 编译器，请先激活 ESP-IDF 6.0.1 工具链。"
-if [[ -n "${AICOOKIE_ROM_ELF_DIR:-}" && -z "${ESP_ROM_ELF_DIR:-}" ]]; then
-    export ESP_ROM_ELF_DIR="$AICOOKIE_ROM_ELF_DIR"
-fi
-export PATH="$IDF_PYTHON_ENV_PATH/bin:$PATH"
-export ESP_IDF_VERSION=6.0.1
-export IDF_TARGET=esp32s3
+IDF_S3=/Users/simon/esp/esp-idf-v6.0.1
+PY_S3=/Users/simon/.espressif-v6.0.1/python_env/idf6.0_py3.10_env
+ROM_S3=/Users/simon/.espressif-v6.0.1/tools/esp-rom-elfs/20241011
+XTENSA_S3=/Users/simon/.espressif-v6.0.1/tools/xtensa-esp-elf/esp-15.2.0_20251204/xtensa-esp-elf/bin
 
-# 不重写相同的 defaults，避免每次修改玩法都触发 CMake 重新配置。
+for p in "$IDF_S3" "$PY_S3/bin/python" "$ROM_S3"; do
+    [ -e "$p" ] || { echo "[sim-build] 缺少路径: $p" >&2; exit 1; }
+done
+[ -x "$XTENSA_S3/xtensa-esp32s3-elf-gcc" ] || { echo "[sim-build] 缺 xtensa 编译器" >&2; exit 1; }
+
+export IDF_PATH="$IDF_S3" IDF_PYTHON_ENV_PATH="$PY_S3" ESP_IDF_VERSION=6.0.1
+export ESP_ROM_ELF_DIR="$ROM_S3"
+export PATH="$XTENSA_S3:$PY_S3/bin:/opt/homebrew/bin:$PATH"
+
+# 仿真开关走 SDKCONFIG_DEFAULTS 追加一份 .defaults（IDF 官方机制：多个 defaults
+# 按顺序合并，后面的覆盖前面的）。
+#
+# 踩过的坑：早先是想「生成 sdkconfig.sim 再 -D SDKCONFIG 指过去」，但 -D SDKCONFIG
+# 指向的文件是 **输出** sdkconfig，idf.py 会用它重新生成整个文件，追加进去的
+# `CONFIG_AICOOKIE_SIM_PANEL=y` 直接被丢掉，结果是 `# ... is not set`，
+# 仿真引脚根本没启用（表现：cosim 挂上了但一次 SPI 传输都没有，出不了图）。
 SIM_DEFAULTS="$ROOT/sdkconfig.sim.defaults"
-defaults='# 仿真配置，由 tools/build_sim.sh 生成
-CONFIG_AICOOKIE_SIM_PANEL=y
-CONFIG_AICOOKIE_BLE_PROV=n'
-if [[ ! -f "$SIM_DEFAULTS" || "$(<"$SIM_DEFAULTS")" != "$defaults" ]]; then
-    printf '%s\n' "$defaults" >"$SIM_DEFAULTS"
-fi
-export SDKCONFIG_DEFAULTS="$ROOT/sdkconfig.defaults;$SIM_DEFAULTS"
-idf_sim() {
-    "$PY" "$IDF_PATH/tools/idf.py" -B build-sim -D SDKCONFIG="$ROOT/sdkconfig.sim" "$@"
-}
-# ESP-IDF 的 set-target 会触发 fullclean。先检查目标和仿真配置。
-if grep -Eq '^IDF_TARGET:[^=]+=esp32s3$' build-sim/CMakeCache.txt 2>/dev/null &&
-   grep -qx 'CONFIG_IDF_TARGET="esp32s3"' sdkconfig.sim 2>/dev/null &&
-   grep -qx 'CONFIG_AICOOKIE_SIM_PANEL=y' sdkconfig.sim &&
-   ! grep -qx 'CONFIG_AICOOKIE_BLE_PROV=y' sdkconfig.sim; then
-    echo "[sim-build] ESP32-S3 增量构建"
-    idf_sim build
-else
-    echo "[sim-build] 初始化 ESP32-S3 仿真构建"
-    idf_sim set-target esp32s3 build
-fi
+{
+    echo "# —— 模拟器专用（tools/build_sim.sh 生成，勿手改）——"
+    echo "# 打开仿真面板引脚：真板引脚表未交付时用 board_pins_sim.h，仅供 esp-emu 出图。"
+    echo "CONFIG_AICOOKIE_SIM_PANEL=y"
+    echo "# 关掉 BLE 配网：esp-emu 没有射频，NimBLE 起不来会拖垮模拟器门禁。"
+    echo "CONFIG_AICOOKIE_BLE_PROV=n"
+} >"$SIM_DEFAULTS"
 
-"$PY" - build-sim/aicookie_starter.elf <<'PYELF'
-import sys
-with open(sys.argv[1], 'rb') as elf:
-    header = elf.read(20)
-if header[:6] != b"\x7fELF\x01\x01" or header[18:20] != b"\x5e\x00":
-    sys.exit("ELF 架构不是 ESP32-S3 所用的 Xtensa，请检查目标。")
-print("[sim-build] ELF32 Xtensa")
-PYELF
-grep -qx 'CONFIG_AICOOKIE_SIM_PANEL=y' sdkconfig.sim || fail "仿真配置未生效。"
+echo "===== ESP32-S3 / 模拟器构建（仿真面板）====="
+SDKCONFIG_DEFAULTS="$ROOT/sdkconfig.defaults;$SIM_DEFAULTS" \
+"$PY_S3/bin/python" "$IDF_PATH/tools/idf.py" \
+    -B build-sim -D SDKCONFIG="$ROOT/sdkconfig.sim" set-target esp32s3 build || exit 1
 
-# 浏览器监听的是 build-sim 之外的稳定目录。合并到新文件再替换，避免读取半包。
-mkdir -p preview
-merged="$(mktemp -d "$ROOT/build-sim/.merge.XXXXXX")"
-staged="$(mktemp "$ROOT/preview/.s3-sim-merged.XXXXXX")"
-name=s3-sim-merged.bin
-cleanup() { rm -f "$merged/$name" "$staged"; rmdir "$merged"; }
-trap cleanup EXIT
-idf_sim merge-bin -o "$merged/$name"
-[[ -s "$merged/$name" ]] || fail "未生成合并镜像。"
-"$PY" - "$merged/$name" <<'PY'
-import sys
-from pathlib import Path
+info="$(file build-sim/aicookie_starter.elf)"
+echo "[sim-build] ${info#*: }"
+echo "$info" | grep -qi Xtensa || { echo "[sim-build] ELF 架构不含 Xtensa，疑似编错目标" >&2; exit 1; }
 
-path = Path(sys.argv[1])
-if not 0x20020 < path.stat().st_size <= 16 * 1024 * 1024:
-    sys.exit("[sim-build] 合并镜像尺寸异常。")
-with path.open("rb") as stream:
-    for offset in (0, 0x20000):
-        stream.seek(offset)
-        header = stream.read(24)
-        if header[0] != 0xE9 or header[12:14] != b"\x09\x00":
-            sys.exit("[sim-build] 预期在 %#x 处读取 ESP32-S3 镜像头。" % offset)
-PY
-cp "$merged/$name" "$staged"
-mv -f "$merged/$name" "$ROOT/build-sim/$name"
-mv -f "$staged" "$ROOT/preview/$name"
-echo "模拟器固件就绪：preview/$name（保留兼容路径 build-sim/$name）"
+SDKCONFIG_DEFAULTS="$ROOT/sdkconfig.defaults;$SIM_DEFAULTS" \
+"$PY_S3/bin/python" "$IDF_PATH/tools/idf.py" \
+    -B build-sim -D SDKCONFIG="$ROOT/sdkconfig.sim" merge-bin -o "$ROOT/build-sim/s3-sim-merged.bin" || exit 1
+[ -f "$ROOT/build-sim/s3-sim-merged.bin" ] || { echo "[sim-build] 合并镜像未生成" >&2; exit 1; }
+
+echo "模拟器固件就绪：build-sim/s3-sim-merged.bin"

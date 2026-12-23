@@ -1,6 +1,6 @@
 # CI 上游同步
 
-`sync-main.yml` 让 fork 的 `main` 与上游 `AICookie-Go/aicookie-starter-public:main` 保持同步。
+`sync-main.yml` 让 fork 的 `main` 与上游 `AICookie-Go/aicookie-starter:main` 保持同步。
 
 ## 为什么需要
 

@@ -1,0 +1,48 @@
+name: build-firmware
+
+on:
+  push:
+    branches: [main, 'feature/**']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    # 交付目标是 ESP32-S3（硬件规格见 docs/hardware-design/specifications.md，
+    # 转写自上游权威页《硬件与底层驱动》）。编译成功后额外校验 ELF 架构，
+    # 防止"编了个别的 target 还报成功"。
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: esp32s3
+            idf: release-v6.0
+            build_dir: build
+            elf_arch: Xtensa
+    runs-on: ubuntu-latest
+    container: espressif/idf:${{ matrix.idf }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: 'recursive'
+      - name: Build for ${{ matrix.target }}
+        shell: bash
+        run: |
+          . $IDF_PATH/export.sh
+          idf.py -B ${{ matrix.build_dir }} set-target ${{ matrix.target }} build
+      - name: Verify ELF architecture (${{ matrix.elf_arch }})
+        shell: bash
+        run: |
+          python3 - "${{ matrix.build_dir }}/aicookie_starter.elf" <<'PY'
+          import sys
+          with open(sys.argv[1], "rb") as elf:
+              header = elf.read(52)
+          if len(header) != 52 or header[:7] != b"\x7fELF\x01\x01\x01":
+              sys.exit("Expected a 32-bit little-endian ELF header")
+          machine = int.from_bytes(header[18:20], "little")
+          if machine != 94:  # EM_XTENSA
+              sys.exit(f"Expected Xtensa, got e_machine={machine}")
+          PY
+      - name: Verify firmware artifacts
+        shell: bash
+        run: python3 tools/verify_firmware.py ${{ matrix.build_dir }}

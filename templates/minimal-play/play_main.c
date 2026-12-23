@@ -1,7 +1,7 @@
 /*
  * play_main.c — 最小可运行玩法（模板）
  *
- * 这是「新建玩法」的起点：一屏、一个计数、A 加一、B 清零、X 换底色，Y 留给玩法自定义。
+ * 这是「新建玩法」的起点：一屏、一个计数、A 加一、B 清零、AUX 换底色。
  *
  * 不初始化 NVS / Wi-Fi / BLE：玩法固件由 Launcher 装进槽位运行，
  * 配网和云端任务都归 Launcher，玩法重复初始化只会抢资源、拖慢启动。
@@ -55,8 +55,8 @@ static void on_key(const input_event_data_t *evt, void *ctx)
         s_count = 0;
         render_count();
         break;
-    case INPUT_KEY_X:
-        /* X 换底色 */
+    case INPUT_KEY_AUX:
+        /* 换底色：证明辅助键也接进来了 */
         lv_obj_set_style_bg_color(lv_scr_act(), lv_color_hex(0xEDEBE2), 0);
         break;
     default:
@@ -67,7 +67,7 @@ static void on_key(const input_event_data_t *evt, void *ctx)
 
 /* ===== 改这里 ②：页面长什么样 =====
  * 字体用 LVGL 内置 ASCII，避免中文字库缺字。要中文见
- * docs/development/engineering/coding-conventions.md。 */
+ * docs/development/engineering/chinese-font.md。 */
 static void build_ui(void)
 {
     lv_obj_t *scr = lv_scr_act();
@@ -87,7 +87,7 @@ static void build_ui(void)
     lv_obj_align(s_count_label, LV_ALIGN_CENTER, 0, -10);
 
     s_hint_label = lv_label_create(scr);
-    lv_label_set_text(s_hint_label, "A +1    B reset    X color");
+    lv_label_set_text(s_hint_label, "A +1    B reset    AUX color");
     lv_obj_set_style_text_color(s_hint_label, lv_color_hex(0xE85418), 0);
     lv_obj_align(s_hint_label, LV_ALIGN_BOTTOM_MID, 0, -14);
 }
@@ -113,8 +113,8 @@ void app_main(void)
     input_config_t cfg = input_config_default();
     cfg.keys[INPUT_KEY_A].gpio      = BOARD_KEY_A;
     cfg.keys[INPUT_KEY_B].gpio      = BOARD_KEY_B;
-    cfg.keys[INPUT_KEY_X].gpio    = BOARD_KEY_X;
-    cfg.keys[INPUT_KEY_Y].gpio   = BOARD_KEY_Y;
+    cfg.keys[INPUT_KEY_AUX].gpio    = BOARD_KEY_AUX1;
+    cfg.keys[INPUT_KEY_AUX2].gpio   = BOARD_KEY_AUX2;
     cfg.keys[INPUT_KEY_UP].gpio     = BOARD_KEY_UP;
     cfg.keys[INPUT_KEY_DOWN].gpio   = BOARD_KEY_DOWN;
     cfg.keys[INPUT_KEY_LEFT].gpio   = BOARD_KEY_LEFT;
@@ -125,12 +125,12 @@ void app_main(void)
     if (!BOARD_PINS_READY) {
         cfg.keys[INPUT_KEY_A].gpio     = BOARD_SIM_KEY_A;
         cfg.keys[INPUT_KEY_B].gpio     = BOARD_SIM_KEY_B;
-        cfg.keys[INPUT_KEY_X].gpio   = BOARD_SIM_KEY_X;
+        cfg.keys[INPUT_KEY_AUX].gpio   = BOARD_SIM_KEY_AUX;
         cfg.keys[INPUT_KEY_UP].gpio    = BOARD_SIM_KEY_UP;
         cfg.keys[INPUT_KEY_DOWN].gpio  = BOARD_SIM_KEY_DOWN;
         cfg.keys[INPUT_KEY_LEFT].gpio  = BOARD_SIM_KEY_LEFT;
         cfg.keys[INPUT_KEY_RIGHT].gpio = BOARD_SIM_KEY_RIGHT;
-        cfg.keys[INPUT_KEY_Y].gpio  = -1;
+        cfg.keys[INPUT_KEY_AUX2].gpio  = -1;
         cfg.log_events = true;
     }
 #endif

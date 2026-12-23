@@ -1,6 +1,6 @@
 # 按键输入抽象层
 
-把 A、B、Y、X 和方向键转换为 LVGL 的 keypad 输入。正面四个动作键从右到左为 A、B、Y、X，电脑键盘按同名字母。
+把 A/B/AUX/方向键等物理按键变成 LVGL 能用的 keypad 输入。
 
 真机是 **ESP32-S3**，**产品没有触摸**（上游《硬件与底层驱动》第 1 节未列触摸），按键是唯一输入。所以这一层同时保留**代码注入**接口（`input_inject_key()`）：在没有硬件时就能把整套焦点导航逻辑跑通，等引脚表到位后直接填 GPIO 即可，不用改上层代码。
 
@@ -76,19 +76,18 @@ I (1314) input_abstraction: A            CLICK        dur=80   ms rep=0 @1314
 ```bash
 idf.py menuconfig
 # Component config → Input abstraction layer
-#   Key A GPIO / Key B GPIO / Key Y GPIO / Key X GPIO
+#   Key A GPIO / Key B GPIO / Aux key GPIO
 ```
 
 **默认全是 `-1`（禁用）**。引脚表由硬件给出（上游第 4 节要求「按全部配置出一版引脚表」），**本仓库不自行定义引脚**。定案后填进去，组件会自动配上拉、消抖。低电平按下（接 GND）是最常见接法，默认已按这个配。
 
-Starter 模板使用 `main/board_pins.h` 里的板级宏绑定四个动作键。
+也可以代码里覆盖：
 
 ```c
 input_config_t cfg = input_config_default();
-cfg.keys[INPUT_KEY_A].gpio = BOARD_KEY_A;
-cfg.keys[INPUT_KEY_B].gpio = BOARD_KEY_B;
-cfg.keys[INPUT_KEY_Y].gpio = BOARD_KEY_Y;
-cfg.keys[INPUT_KEY_X].gpio = BOARD_KEY_X;
+cfg.keys[INPUT_KEY_A].gpio   = 4;
+cfg.keys[INPUT_KEY_B].gpio   = 5;
+cfg.keys[INPUT_KEY_AUX].gpio = 6;
 input_init(&cfg);
 ```
 
@@ -129,7 +128,7 @@ lv_obj_add_event_cb(obj, on_touch_focus, LV_EVENT_CLICKED, NULL);
 // on_touch_focus 里：input_lvgl_focus_obj(obj);
 ```
 
-A、B、Y、X 默认分别映射 `LV_KEY_ENTER`、`LV_KEY_ESC`、`LV_KEY_NEXT`、`LV_KEY_HOME`，方向键映射到对应方向。
+A/B/AUX 默认映射 `LV_KEY_ENTER` / `LV_KEY_ESC` / `LV_KEY_HOME`，方向键映射到对应方向。
 
 ### 没有物理键时：触摸虚拟键
 
@@ -137,7 +136,7 @@ A、B、Y、X 默认分别映射 `LV_KEY_ENTER`、`LV_KEY_ESC`、`LV_KEY_NEXT`�
 input_lvgl_create_touch_keys(lv_scr_act(), 240, 56);
 ```
 
-在屏幕底部从左到右显示 X、Y、B、A 四个调试用虚拟按钮，点击时调用 `input_inject_key()`。用来在真机到货前验证导航逻辑。这些虚拟按钮**不会**被加进焦点组，不会干扰按键循环。
+在屏幕底部放 A / B / AUX 三个按钮，点击时调用 `input_inject_key()`。用来在真机到货前验证导航逻辑。这些虚拟按钮**不会**被加进焦点组，不会干扰按键循环。
 
 ## 事件说明
 

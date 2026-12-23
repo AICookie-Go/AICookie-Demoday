@@ -8,6 +8,18 @@
 # 只改 main/CMakeLists.txt 的一行（AICOOKIE_PLAY_SRC），不删任何文件。
 set -uo pipefail
 
+# 剥掉 WorkBuddy 沙箱注入（独立 session 里 broker 已关闭，Python/sed 读文件会报错）
+unset PYTHONPATH PYTHONHOME
+unset SANDBOX_CENTER_IPC_ADDRESS SANDBOX_CENTER_UID SANDBOX_IPC_TRACE_SESSION
+unset CODEBUDDY_SANDBOX_BROKER_CAPABILITY CODEBUDDY_SANDBOX_BROKER_TIMEOUT_MS
+unset NODE_OPTIONS
+_clean_path=""; _ifs="$IFS"; IFS=':'
+for d in $PATH; do
+    case "$d" in *sandbox-center-runtime-kit*) continue ;; esac
+    _clean_path="${_clean_path:+$_clean_path:}$d"
+done
+IFS="$_ifs"; export PATH="$_clean_path"
+
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
@@ -25,7 +37,7 @@ case "${1:-}" in
 --reset)
     set_play_src "$DEMO_SRC"
     echo "已切回演示玩法：main/$DEMO_SRC"
-    echo "重新预览请运行 python tools/preview.py --build"
+    echo "重新构建：./tools/build_all.sh"
     exit 0
     ;;
 --list)
@@ -69,9 +81,10 @@ set_play_src "plays/$NAME.c"
 echo "已创建：$OUT"
 echo "已切换入口：main/CMakeLists.txt → plays/$NAME.c"
 echo
-echo "先运行 python tools/preview.py --build，打开网页版模拟器。"
-echo "授权 preview/ 目录，或拖入 preview/s3-sim-merged.bin。"
-echo "按 A 加 1、B 清零、X 换底色，Y 留给玩法自定义。"
-echo "编辑 $OUT 中的 on_key 和 build_ui 后，运行 python tools/preview.py --build --no-open。"
-echo "若未监听目录，请重新拖入镜像。活动只做仿真，不烧录。"
-echo "查看当前入口用 python tools/new_play.py --list，切回演示用 python tools/new_play.py --reset。"
+echo "下一步："
+echo "  1) 编辑 $OUT 里标了「改这里」的两段（on_key / build_ui）"
+echo "  2) 编译并验证：./tools/build_all.sh && ./tools/validate.sh"
+echo "  3) 没有真板时先看画面：./tools/build_sim.sh && ./tools/sim_ui_shot.sh build/ui.png"
+echo "  4) 有真板再烧：idf.py -B build -p /dev/cu.usbmodem* flash monitor"
+echo
+echo "切回演示玩法：./tools/new_play.sh --reset"

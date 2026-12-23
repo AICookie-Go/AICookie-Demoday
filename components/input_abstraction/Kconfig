@@ -2,7 +2,7 @@ config INPUT_ABSTRACTION_ENABLE
     bool "Input abstraction layer (physical keys -> LVGL keypad)"
     default y
     help
-        Provide debounced A/B/Y/X key input with click/double/long/repeat
+        Provide debounced A/B/AUX key input with click/double/long/repeat
         events and an LVGL keypad indev. Disable if the board has no keys
         and no keypad navigation is needed.
 
@@ -36,23 +36,23 @@ config INPUT_KEY_B_ACTIVE_LOW
     default y
 
 config INPUT_KEY_AUX_GPIO
-    int "Key X GPIO (-1 = disabled)"
+    int "Aux key 1 GPIO (-1 = disabled)"
     default -1
 
 config INPUT_KEY_AUX_ACTIVE_LOW
-    bool "Key X is active-low (pressed = GND)"
+    bool "Aux key 1 is active-low (pressed = GND)"
     default y
 
 config INPUT_KEY_AUX2_GPIO
-    int "Key Y GPIO (-1 = disabled)"
+    int "Aux key 2 GPIO (-1 = disabled)"
     default -1
     help
-        Key Y (BOARD_KEY_Y, GPIO18 on the S3 board).
+        Second aux key (BOARD_KEY_AUX2, GPIO18 on the S3 board).
         Part of the 8 player-visible keys; side keys and power stay
         outside this component on purpose.
 
 config INPUT_KEY_AUX2_ACTIVE_LOW
-    bool "Key Y is active-low (pressed = GND)"
+    bool "Aux key 2 is active-low (pressed = GND)"
     default y
 
 config INPUT_ABSTRACTION_POLL_MS

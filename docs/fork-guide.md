@@ -18,7 +18,7 @@ sdkconfig.defaults     可复现的 ESP32-S3 默认配置（16 MB Flash）
 
 ## Fork 规则
 
-- fork 的 `main` 与 `AICookie-Go/aicookie-starter-public:main` 保持同步。
+- fork 的 `main` 与 `AICookie-Go/aicookie-starter:main` 保持同步。
 - **开始新玩法前，从与上游对齐的基线开 `feature/*` 分支**：用最新的上游 `main` 作为分叉点（先 fetch upstream，再从 `upstream/main` 开分支），不要从 fork 自己的 `main` 开——fork 的 `main` 可能过期或同步失败。
 - fork 的 `main` 上，fork 自有内容仅限一份根 `README.md` 和 `docs/assets/`；固件与其他改动在 `feature/*` 分支开发，通过 PR 合回。
 - fork 后需**手动启用 GitHub Actions**——上游同步 workflow 默认被 GitHub 禁用，直到 fork 主人启用。

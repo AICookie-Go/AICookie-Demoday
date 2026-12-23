@@ -1,0 +1,15 @@
+{
+  "reference": "Pulse Drop v1",
+  "source_base": "3881f21",
+  "idf": "6.0.1",
+  "app_sha256": "cb15680ad921162a0559492325c81c7488168e5a8f45cb83dc323c7a7533d5ca",
+  "windows": 107,
+  "seconds": 107.585895,
+  "updates": 6456,
+  "max_gap_us": 18790,
+  "presses": 25,
+  "median_us": 3642,
+  "p95_us": 4024,
+  "max_us": 4063,
+  "pcm_blocks": 53796
+}

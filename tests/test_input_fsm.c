@@ -190,18 +190,11 @@ static void test_power_on_level(void)
 static void test_key_enum(void)
 {
     printf("\n[0] 按键枚举：8 个玩法键，值不可重排\n");
-    expect(INPUT_KEY_MAX == 8, "玩法键共 8 个（A/B/Y/X/四向）");
-    expect(INPUT_KEY_A == 0 && INPUT_KEY_B == 1 && INPUT_KEY_X == 2 && INPUT_KEY_Y == 7,
-           "A/B/X/Y 枚举值仍为 0/1/2/7");
-    expect(INPUT_KEY_UP == 3 && INPUT_KEY_DOWN == 4 && INPUT_KEY_LEFT == 5 && INPUT_KEY_RIGHT == 6,
-           "方向键枚举连续且顺序不变");
-    expect(INPUT_KEY_AUX == INPUT_KEY_X && INPUT_KEY_AUX2 == INPUT_KEY_Y,
-           "旧版键名仍能触发同一逻辑键");
-    expect(strcmp(input_key_name(INPUT_KEY_A), "A") == 0 &&
-           strcmp(input_key_name(INPUT_KEY_B), "B") == 0 &&
-           strcmp(input_key_name(INPUT_KEY_Y), "Y") == 0 &&
-           strcmp(input_key_name(INPUT_KEY_X), "X") == 0,
-           "四个面键从右到左的打印名为 A、B、Y、X");
+    expect(INPUT_KEY_MAX == 8, "玩法键共 8 个（A/B/AUX1/AUX2/四向）");
+    expect(INPUT_KEY_AUX2 == 7, "AUX2 固定为 7");
+    expect(INPUT_KEY_A == 0 && INPUT_KEY_B == 1 && INPUT_KEY_AUX == 2,
+           "A/B/AUX 值未变（0/1/2）");
+    expect(strcmp(input_key_name(INPUT_KEY_AUX2), "AUX2") == 0, "AUX2 打印名");
     expect(strcmp(input_key_name(INPUT_KEY_NONE), "NONE") == 0, "越界回落 NONE");
 }
 

@@ -5,14 +5,14 @@
 #   cosim press 拉低 GPIO → input_abstraction 轮询+消抖 → FSM 合成事件
 #   → 事件队列 → GUI task → LVGL 焦点移动 / 页面切换
 #
-# 剧本：首页 → 按 X 把焦点移到「Beyond Orbit」→ 按 A 进入 → 截图。
+# 剧本：首页 → 按 AUX 把焦点移到「Beyond Orbit」→ 按 A 进入 → 截图。
 #       两张图对比（进入前 / 进入后）就是「按键真的生效了」的证据。
 #
 # 前提：构建时打开 CONFIG_AICOOKIE_SIM_PANEL（tools/build_sim.sh 已含），
 #       它会启用 board_pins_sim.h 里的仿真按键脚。
 #
 # 用法：./tools/sim_key_demo.sh [输出目录]     默认 build/sim-keys
-# 退出码 0 = 两张图都出了，且日志里能看到 X/A 的按键事件。
+# 退出码 0 = 两张图都出了，且日志里能看到 AUX/A 的按键事件。
 
 set -uo pipefail
 
@@ -38,7 +38,7 @@ COSIM="$ROOT/tools/cosim-tcp.py"
 CS="$(python3 "$ROOT/tools/pins_from_header.py" cs)"
 DC="$(python3 "$ROOT/tools/pins_from_header.py" dc)"
 PIN_A="$(python3 "$ROOT/tools/pins_from_header.py" key A)"
-PIN_X="$(python3 "$ROOT/tools/pins_from_header.py" key X)"
+PIN_AUX="$(python3 "$ROOT/tools/pins_from_header.py" key AUX)"
 PORT=5591; CTRL=5592
 
 ESP_EMU="${ESP_EMU:-$HOME/.local/bin/esp-emu}"
@@ -70,8 +70,8 @@ printf 'reset\n' | nc 127.0.0.1 "$CTRL" >/dev/null 2>&1
 sleep 4
 cp "$OUTDIR/page.png" "$OUTDIR/1-home.png" 2>/dev/null || true
 
-echo "[keys] 按 X (GPIO ${PIN_X}) -> 焦点下移"
-python3 "$COSIM" "$PORT" press --pin "$PIN_X" --ms 200 >>"$OUTDIR/cosim.log" 2>&1
+echo "[keys] 按 AUX (GPIO ${PIN_AUX}) -> 焦点下移"
+python3 "$COSIM" "$PORT" press --pin "$PIN_AUX" --ms 200 >>"$OUTDIR/cosim.log" 2>&1
 sleep 2
 cp "$OUTDIR/page.png" "$OUTDIR/2-focus-moved.png" 2>/dev/null || true
 

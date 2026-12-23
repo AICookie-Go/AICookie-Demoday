@@ -7,16 +7,16 @@
 
 ## 贡献者
 
-### 社区示例
+### （示例）simon
 
 **经验条目：**
 
-- [三键输入的语义：只有单击与长按算用户意图](community/three-key-input-semantics.md) —— 长按开关为何被自己的抬起事件关掉、按键时序常量、共享定时器任务里的回调纪律。
-- [无 PSRAM 板子的资源包预算](community/asset-pack-budget-without-psram.md) —— 预算按「最大连续空闲块」而非空闲堆算。
+- [三键输入的语义：只有单击与长按算用户意图](simon/three-key-input-semantics.md) —— 长按开关为何被自己的抬起事件关掉、按键时序常量、共享定时器任务里的回调纪律。
+- [无 PSRAM 板子的资源包预算](simon/asset-pack-budget-without-psram.md) —— 预算按「最大连续空闲块」而非空闲堆算。
 
 **应用档案：**
 
-- [失业模拟器](community/unemployment-simulator/README.md) —— 苦中作乐的一天一天过。
+- [失业模拟器](simon/unemployment-simulator/README.md) —— 苦中作乐的一天一天过。
 
 ## 新增经验条目
 

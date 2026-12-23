@@ -32,7 +32,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TARGET="${1:-all}"
 
 # 环境路径：**优先用环境变量**，所以外部先 `source $IDF_PATH/export.sh` 就能直接用，
-# 不需要改脚本。只有都没设时才回落到用户目录下的示例路径。
+# 不需要改脚本。只有都没设时才回落到作者本机的默认路径。
 #   IDF_S3   ← $IDF_PATH
 #   PY_S3    ← $IDF_PYTHON_ENV_PATH
 #   ROM_S3   ← $ESP_ROM_ELF_DIR
@@ -40,15 +40,15 @@ TARGET="${1:-all}"
 #
 # 注意：IDF 6.0.1 对 xtensa 工具链做版本校验，必须是 esp-15.2.0_20251204，
 #       不能用别的 .espressif 目录里更高版本的 xtensa（会报 "Tool doesn't match"）。
-IDF_S3="${IDF_PATH:-${AICOOKIE_IDF_PATH:-$HOME/esp/esp-idf-v6.0.1}}"
-PY_S3="${IDF_PYTHON_ENV_PATH:-${AICOOKIE_PY_ENV:-$HOME/.espressif-v6.0.1/python_env/idf6.0_py3.10_env}}"
-ROM_S3="${ESP_ROM_ELF_DIR:-${AICOOKIE_ROM_ELF_DIR:-$HOME/.espressif-v6.0.1/tools/esp-rom-elfs/20241011}}"
+IDF_S3="${IDF_PATH:-${AICOOKIE_IDF_PATH:-/Users/simon/esp/esp-idf-v6.0.1}}"
+PY_S3="${IDF_PYTHON_ENV_PATH:-${AICOOKIE_PY_ENV:-/Users/simon/.espressif-v6.0.1/python_env/idf6.0_py3.10_env}}"
+ROM_S3="${ESP_ROM_ELF_DIR:-${AICOOKIE_ROM_ELF_DIR:-/Users/simon/.espressif-v6.0.1/tools/esp-rom-elfs/20241011}}"
 if [ -n "${AICOOKIE_XTENSA_BIN:-}" ]; then
     XTENSA_S3="$AICOOKIE_XTENSA_BIN"
 elif _gcc="$(command -v xtensa-esp32s3-elf-gcc 2>/dev/null)"; then
     XTENSA_S3="$(dirname "$_gcc")"
 else
-    XTENSA_S3="$HOME/.espressif-v6.0.1/tools/xtensa-esp-elf/esp-15.2.0_20251204/xtensa-esp-elf/bin"
+    XTENSA_S3="/Users/simon/.espressif-v6.0.1/tools/xtensa-esp-elf/esp-15.2.0_20251204/xtensa-esp-elf/bin"
 fi
 
 check_env() {

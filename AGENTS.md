@@ -2,32 +2,28 @@
 
 > 本文件是本仓库**唯一强制入口**。任何 AI 辅助开发都先读这里，再按下方**任务路由表**只加载当前任务需要的文档——**不要默认通读所有 README**。
 
-## 一、12.20 活动模式
+## M1 原创玩法入口
 
-**仓库职责**　官方 GitHub 统一维护板型资料、驱动、开发环境要求、模板和测试工具。活动中只读取这些资源。游戏在作者自己电脑的 Starter 副本中创建、编译和保存。每人独立一份，不共用可写工程。若当前工具不能操作本人电脑，引导切换到本机任务。不要另建远程仓库、分支、推送或发布作品。
+WorkBuddy 一句话创作先按 WORKBUDDY.md 在本地试玩。此路径直接读取仓库内技能，不安装全局技能、不联网更新、不需要 SDK。下方固件配置步骤仅在进入固件流程时执行。用户描述新玩法时先读取 `skills/m1-create/SKILL.md`。由 Agent 编写独立 C 逻辑，保留用户的规则与交互。只有明确要求编辑现成飞行关卡时才选择 m1-flight。
 
-**现场创作**　收到本仓库链接和游戏创作需求后，直接按 [aicookie-game](.agents/skills/aicookie-game/SKILL.md) 执行。无需参与者另开指南、安装技能或手动准备文件。先听创意，未给出时带作者选一个玩法。自行取得或复用本机 Starter。先读[开发指南](docs/development/ai-guide.md)和[驱动说明](docs/hardware-design/AI_HARDWARE_DEVELOPMENT_GUIDE.md)，对照规格、键位、模板与 SDK 接口。运行 `python tools/workshop.py init`。保留已有修改，不覆盖他人的作品。把屏幕布局、可用键与资源取舍写入 `my-game/README.md`。用 C 和 LVGL 在 `my-game/game.c` 实现游戏，沿用板级初始化和驱动，不修改底层来迎合玩法。
+## 一、必需 AI 技能
 
-**交付**　运行 `python tools/workshop.py build --play`，自动打开或复用本机试玩页。修改后同样执行，失败时保留上一版。自动打开受阻时把实际的本机链接交给本人。先确认开始、操作反馈、结算和重开，再根据反馈迭代。编译、网页试玩和真机验证分别记录。仿真文件禁止烧录。
+以下五个技能是本仓库 AI 辅助开发的必需项：
 
-正面四个动作键从右到左为 A、B、Y、X，电脑键盘按同名字母。界面、玩法说明和按键提示使用同一套名称。A 确认，B 返回。计数模板中 Y 预留，X 换色。编写玩法使用 `INPUT_KEY_A`、`INPUT_KEY_B`、`INPUT_KEY_Y`、`INPUT_KEY_X`，不要按位置重排枚举值。
+`play-develop`、`play-setup`、`play-build`、`play-device-test`、`play-debug`
 
-### 仅供会前准备
+维护源在 `skills/`。开发前，AI **必须自行检查**五个技能在当前环境是否可用；缺哪个就**自行选择合适方式安装并验证**，不要把安装准备或命令选择交给作者。**五个都可用 ≠ 每个任务都加载五个**——只加载匹配的技能。烧录、Git 写入、发布各自的授权要求仍然单独成立。
 
-收到会前准备任务时按 [START.md](START.md) 执行以下步骤。现场只有实际缺少工具或工程时才回到[会前指南](https://aicookie-play.ethanc2025.chatgpt.site/guide/)处理。
-
-1. **本机检查。** 确认本机终端和工程读写权限，优先用现有工程。按[环境准备](docs/development/engineering/environment-setup.md)运行 `python3 tools/check_env.py` 或 `py -3 tools/check_env.py`。缺少依赖时，告知安装范围、位置和下载量，经本人同意只补缺项。保留其他版本和缓存。
-2. **本机编译。** 在已激活的 ESP-IDF 6.0.1 本地终端运行 `python tools/new_play.py --list`。需要新练习时执行 `python tools/new_play.py cookie-catch`，已有同名练习用 `python tools/new_play.py --select cookie-catch`。执行 `python tools/preview.py --build --play`。
-3. **本人确认。** 会前测试计数器时核对 A 加一、B 清零并改成加二。已有个人作品只验证约定的可见变化。保留源码和最新镜像，编译、网页加载和实体键盘分别报告。没有确认的写待验证。活动不做推送、烧录或硬件门禁。掌机约束同样适用于现场开发。正式上板验收另外进行。
+发布后还有两个**按需**技能：`plays-archive`（归档玩法到 `docs/reference/`）、`experience-pr`（把踩坑经验提 PR 回上游）。
 
 ## 二、项目与安全基线
 
-- 目标：**ESP32-S3**（带 PSRAM），**外挂 16 MB Flash**，屏幕 **320×240 横屏 SPI**，按键 **11 键**（开关机 1、四向 4、A、B、Y、X 各 1、侧键 2），音频为 ES8311 类 Codec + ≥2 W 功放。板型细节以 `docs/hardware-design/specifications.md` 为准；该页提供当前公开硬件规格。
-- **真机是 S3。** 唯一交付目标是 S3，用 **ESP-IDF 6.0.x**（6.0.1 自带 `xtensa-esp32s3-elf` 工具链）。正式硬件交付的组件改动需要通过 `./tools/build_all.sh`，它会校验 ELF 架构（S3 = Xtensa），防止编错目标却报成功。
-- **上游权威页优先**：`docs/hardware-design/specifications.md` 提供当前公开硬件规格。与上游冲突时以上游为准；上游未定义的硬件细节**先问作者，不要猜**。
+- 目标：**ESP32-S3**（带 PSRAM），**外挂 16 MB Flash**，屏幕 **320×240 横屏 SPI**，按键 **11 键**（开关机 1、四向 4、A 1、B 1、辅助 2、侧键 2），音频为 ES8311 类 Codec + ≥2 W 功放。板型细节以 `docs/hardware-design/specifications.md` 为准；该页转写自上游权威页《硬件与底层驱动》。
+- **真机是 S3。** 唯一交付目标是 S3，用 **ESP-IDF 6.0.x**（6.0.1 自带 `xtensa-esp32s3-elf` 工具链）。任何组件改动都要过 `./tools/build_all.sh`，它会校验 ELF 架构（S3 = Xtensa），防止编错目标却报成功。
+- **上游权威页优先**：`docs/hardware-design/specifications.md` 转写自飞书《硬件与底层驱动》。与上游冲突时以上游为准；上游未定义的硬件细节**先问作者，不要猜**。
 - 分区表保持最小：NVS + PHY + 一个 factory 应用。派生玩法可自行改布局，但**必须验证结果表**；不要把产品专属分区变成强制模板契约。
 - 玩法核心只通过**官方模板/SDK** 与硬件打交道，不直接操作寄存器、不按固定地址读写闪存。
-- **保留作者已有改动**：Git 工程开工先运行 `git status --short --branch`，ZIP 工程先检查已有文件。绝不覆盖或清理无关文件。
+- **保留作者已有改动**：开工先 `git status --short --branch`，绝不覆盖或清理无关文件。
 - 烧录新固件**不要求**先备份设备原有固件；但合并烧录可能重置已存数据，且不代表获得全片擦除授权。见 `docs/development/engineering/firmware-layout.md`。
 - **硬件事实优先级**：产品规格 / 实测 > 板型配置头文件 > BSP 头文件与实现 > 硬件指南 > README 与示例。缺少定义的硬件细节**先问作者，不要猜**。
 - 派生玩法**必须自行重新设计 UI**：禁止沿用官方示例的菜单、页面或界面外壳；改名、换色、加一个功能页都不算重新设计。模板接口与非 UI 逻辑可复用。
@@ -42,7 +38,7 @@
 | 我要做什么 | 先读 |
 |---|---|
 | **任何代码改动** | `docs/development/ai-guide.md`、相关头文件与邻近实现 |
-| 玩法开发流程 / 核心技能准备 | `skills/README.md`；按需读取，不要求安装 |
+| 玩法开发流程 / 核心技能准备 | `skills/README.md`；确认五个技能可用，只用匹配的那个 |
 | 环境准备 / 缺工具链 | `docs/development/engineering/environment-setup.md` |
 | 板型、按键、屏幕、音频、NFC | `docs/hardware-design/specifications.md`、`docs/hardware-design/AI_HARDWARE_DEVELOPMENT_GUIDE.md` |
 | 示例玩法 / 菜单 | `docs/reference/README.md`、`main/` 下示例实现 |
@@ -59,7 +55,7 @@
 
 > 产品总览与文档索引见 `docs/README.md`。AI 开发的详细工作流（上下文建立、事实来源、应用/BSP 边界、运行时不可破坏规则、素材放置、交付格式）见 `docs/development/ai-guide.md`。
 
-## 四、正式硬件任务的验证与交付
+## 四、必需验证与交付
 
 迭代时跑最小相关检查，交付前跑完整门禁：
 
@@ -79,7 +75,7 @@ Device tests: PASS / FAIL / NOT RUN
 Unverified: 仍需板卡、仪器或用户确认的事项
 ```
 
-仅在用户另行发起正式硬件任务且板型已核实时，**主动询问是否烧到设备测试**，不要等发布请求。未检测到设备时，请作者开机并用数据线连电脑 USB。**检测到设备不等于获得烧录授权。**
+每次完整实现用户要求的固件改动后，**主动询问是否烧到设备测试**，不要等发布请求。未检测到设备时，请作者开机并用数据线连电脑 USB。**检测到设备不等于获得烧录授权。**
 
 提交与推送仅在用户要求或当前工作流明确要求时进行。普通玩法与文档 PR **不要**改 `docs/CHANGELOG.md`；在 PR 描述里说明用户可见行为、兼容性与发布影响。
 
@@ -92,3 +88,5 @@ Unverified: 仍需板卡、仪器或用户确认的事项
 - 参考（经验与档案）：`docs/reference/README.md`
 - 协作规范：`docs/contribution/README.md`
 - 变更记录：`docs/CHANGELOG.md`
+
+- 正式 M1 的性能优化优先复用 `AICookie-Go/aicookie` 主仓库 `firmware/examples/m1_latency_counter` 中经真机初测的 C 玩法及现有 ESP-IDF 6.0.1。使用正式四槽 SDK 和原 S3 模拟器进行同源验证。本 Starter 的板型配置必须单独核对。

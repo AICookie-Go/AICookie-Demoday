@@ -27,12 +27,4 @@ tests/build/
 *.key
 *.bin
 !assets/**/*.bin
-
-# 仅保存本地预览
-preview/
-
-# 个人演示材料，源码在工作区中保留可见
-/my-game/demo/
-
-# 本机预览服务的浏览器资源、私有地址和日志
-/.aicookie-preview/
+/ideas/

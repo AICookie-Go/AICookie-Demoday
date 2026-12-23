@@ -32,12 +32,7 @@ KEY_MAP = {
     "SIDE1": "BOARD_KEY_SIDE1",
     "SIDE2": "BOARD_KEY_SIDE2",
     "POWER": "BOARD_KEY_POWER",
-    "X": "BOARD_KEY_X",
-    "Y": "BOARD_KEY_Y",
-    # Legacy scripts may still pass the original helper keys.
-    "AUX": "BOARD_KEY_X",
-    "AUX1": "BOARD_KEY_X",
-    "AUX2": "BOARD_KEY_Y",
+    "AUX": "BOARD_KEY_AUX1",
 }
 
 
@@ -74,7 +69,7 @@ def main() -> int:
         print(get("BOARD_LCD_DC"))
     elif what == "key":
         if len(args) < 2:
-            print("用法: pins_from_header.py key <A|B|Y|X|UP|DOWN|LEFT|RIGHT|SIDE1|SIDE2|POWER>",
+            print("用法: pins_from_header.py key <A|B|UP|DOWN|LEFT|RIGHT|SIDE1|SIDE2|POWER|AUX>",
                   file=sys.stderr)
             return 2
         name = KEY_MAP.get(args[1].upper())

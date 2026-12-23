@@ -48,8 +48,19 @@ run_static() {
   done
   [ "$missing" -eq 0 ] && pass "必需目录与文件齐全"
 
-  # 2. 主机测试（纯 C，不需要 IDF）
+  # 2. 主机测试（C 和 Python，不需要 IDF）
   echo "== 主机测试 =="
+  python3 -m unittest discover -s tools/m1_play || fail0 "M1 玩法回归失败"
+  if (set -e
+      tmp="$(mktemp -d)" || exit 1
+      trap 'rm -f "$tmp/runtime"; rmdir "$tmp"' EXIT
+      cc -std=c11 -Wall -Wextra -Werror -Imain tests/test_play_runtime.c -o "$tmp/runtime" &&
+        "$tmp/runtime"
+  ); then
+    pass "玩法输入、资源读取和 PCM 队列测试通过"
+  else
+    fail0 "玩法运行时测试失败"
+  fi
   if [ -f tests/test_input_fsm.c ]; then
     local out; out="$(mktemp -d)/test_fsm"
     if cc -std=c11 -Wall -Wextra \
@@ -138,13 +149,8 @@ run_firmware() {
   echo "== 模拟器交互门禁 =="
   if [ -x tools/build_sim.sh ] && [ -x tools/sim_key_demo.sh ]; then
     if bash tools/build_sim.sh >/tmp/fw_simbuild.log 2>&1; then
-      if grep -q '^set(AICOOKIE_PLAY_SRC "landscape_ui.c")' main/CMakeLists.txt; then
-        key_test="tools/sim_key_demo.sh"
-      else
-        key_test="${AICOOKIE_SIM_KEY_TEST:-tools/sim_press_demo.sh}"
-      fi
-      if bash "$key_test" >/tmp/fw_keys.log 2>&1; then
-        pass "模拟器交互门禁通过（$key_test）"
+      if bash tools/sim_key_demo.sh >/tmp/fw_keys.log 2>&1; then
+        pass "按键导航链路通过（含「A 键无双重激活」回归断言）"
       else
         fail0 "按键导航门禁失败（见 /tmp/fw_keys.log）"
       fi

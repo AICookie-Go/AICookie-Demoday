@@ -38,8 +38,7 @@
  */
 #define BOARD_SIM_KEY_A     4
 #define BOARD_SIM_KEY_B     5
-#define BOARD_SIM_KEY_X     6
-#define BOARD_SIM_KEY_AUX   BOARD_SIM_KEY_X
+#define BOARD_SIM_KEY_AUX   6
 #define BOARD_SIM_KEY_UP    7
 #define BOARD_SIM_KEY_DOWN  8
 #define BOARD_SIM_KEY_LEFT  15
