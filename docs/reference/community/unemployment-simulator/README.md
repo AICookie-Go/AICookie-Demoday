@@ -1,6 +1,6 @@
 # 失业模拟器（Unemployment Simulator）
 
-> 贡献者：simon · 状态：示例档案
+> 贡献者：社区创作者 · 状态：示例档案
 
 ## 一句话
 

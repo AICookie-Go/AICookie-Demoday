@@ -14,16 +14,6 @@
 # 退出码 0 = 按键确实改变了画面。
 set -uo pipefail
 
-unset PYTHONPATH PYTHONHOME
-unset SANDBOX_CENTER_IPC_ADDRESS SANDBOX_CENTER_UID SANDBOX_IPC_TRACE_SESSION
-unset CODEBUDDY_SANDBOX_BROKER_CAPABILITY CODEBUDDY_SANDBOX_BROKER_TIMEOUT_MS
-unset NODE_OPTIONS
-_clean_path=""; _ifs="$IFS"; IFS=':'
-for d in $PATH; do
-    case "$d" in *sandbox-center-runtime-kit*) continue ;; esac
-    _clean_path="${_clean_path:+$_clean_path:}$d"
-done
-IFS="$_ifs"; export PATH="$_clean_path"
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
@@ -32,17 +22,18 @@ OUTDIR="${1:-build/sim-press}"
 MERGED="build-sim/s3-sim-merged.bin"
 ELF="build-sim/aicookie_starter.elf"
 COSIM="$ROOT/tools/cosim-tcp.py"
-CS="$(python3 "$ROOT/tools/pins_from_header.py" cs)"
-DC="$(python3 "$ROOT/tools/pins_from_header.py" dc)"
-PIN_A="$(python3 "$ROOT/tools/pins_from_header.py" key A)"
+CS="$(python3 "$ROOT/tools/pins_from_header.py" cs)" || exit 1
+DC="$(python3 "$ROOT/tools/pins_from_header.py" dc)" || exit 1
+PIN_A="$(python3 "$ROOT/tools/pins_from_header.py" key A)" || exit 1
 PORT=5601; CTRL=5602
 
 ESP_EMU="${ESP_EMU:-$HOME/.local/bin/esp-emu}"
 [ -x "$ESP_EMU" ] || { echo "[press] 找不到 esp-emu（curl -fsSL https://raw.githubusercontent.com/espressif/esp-emulator/main/install.sh | sh）"; exit 3; }
 [ -f "$MERGED" ] || { echo "[press] 缺少 $MERGED，先跑 ./tools/build_sim.sh"; exit 2; }
 
-mkdir -p "$OUTDIR"
-rm -f "$OUTDIR"/*.png
+mkdir -p "$OUTDIR" || exit 1
+OUTDIR="$(mktemp -d "$OUTDIR/run.XXXXXXXX")" || exit 1
+echo "本次证据 $OUTDIR"
 LOG="$OUTDIR/emu.log"
 
 "$ESP_EMU" --chip esp32s3 --firmware "$MERGED" --elf "$ELF" \
@@ -99,7 +90,8 @@ fi
 if grep -qE "key ?= ?A|key=A|PRESS.*A" "$LOG"; then
     echo "[press] PASS 断言2：固件日志里有 A 键事件"
 else
-    echo "[press] WARN 断言2：日志里没抓到 A 键事件（画面已变，可能只是日志级别问题）"
+    echo "[press] FAIL 断言2：日志里没有实际 A 键事件" >&2
+    fail=1
 fi
 
 echo

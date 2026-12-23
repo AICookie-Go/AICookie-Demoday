@@ -28,3 +28,19 @@ tests/build/
 *.bin
 !assets/**/*.bin
 /ideas/
+
+# Personal projects, tool state, device fixtures and distributable packages
+.env
+.env.*
+.venv/
+.vscode/
+.idea/
+*.zip
+*.elf
+*.map
+*.log
+*.orig
+private/
+game_sdk/
+.run/
+dist/

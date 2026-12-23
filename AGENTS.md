@@ -1,92 +1,28 @@
-# AICookie 创作者仓库 · AI Agent 必读入口
+# AICookie 创作与工程协作
 
-> 本文件是本仓库**唯一强制入口**。任何 AI 辅助开发都先读这里，再按下方**任务路由表**只加载当前任务需要的文档——**不要默认通读所有 README**。
+先识别作者在做什么，再选一条路径。默认在本机完成原创作品，保留作者写过的内容。使用当前检出的文档与技能，无需全局安装。Git 工程先检查 `git status --short --branch`，离线包先看已有文件和作品目录。
 
-## M1 原创玩法入口
+## 按任务选择入口
 
-WorkBuddy 一句话创作先按 WORKBUDDY.md 在本地试玩。此路径直接读取仓库内技能，不安装全局技能、不联网更新、不需要 SDK。下方固件配置步骤仅在进入固件流程时执行。用户描述新玩法时先读取 `skills/m1-create/SKILL.md`。由 Agent 编写独立 C 逻辑，保留用户的规则与交互。只有明确要求编辑现成飞行关卡时才选择 m1-flight。
+| 任务 | 先读 | 动手位置 |
+| --- | --- | --- |
+| 一句话创作、继续改自己的玩法、小工具 | [创作流程](create/index.md)、[m1-create](skills/m1-create/SKILL.md)、[头文件](tools/m1_play/open/play.h) | `ideas/<作品名>.c` |
+| 用户明确要求改已有双轨关卡 | [m1-flight](skills/m1-flight/SKILL.md) | 指定标题和关卡数据，仅在配套环境验证 |
+| 新增资源、按键、显示、音频、联网能力 | [接口清单](docs/sdk.md)、[组件](components/README.md)、[开发规范](docs/development/ai-guide.md) | 先确认宿主支持，再改所需接口与测试 |
+| 维护根工程或 LVGL 练习 | [练习模板](templates/minimal-play/README.md)、[工程规范](docs/development/engineering/README.md) | `main/` 和 `components/` |
+| 正式 M1 工程与设备验证 | [构建说明](tools/m1_play/README.md)、[交付条件](docs/platform/内容包格式与上架.md) | 独立、授权且版本匹配的 SDK 工作区 |
+| 排错、开发环境、贡献或归档 | [技能索引](skills/README.md)、[协作入口](.github/CONTRIBUTING.md) | 对应文档与最小复现 |
 
-## 一、必需 AI 技能
+## 交给创作者前
 
-以下五个技能是本仓库 AI 辅助开发的必需项：
+- 优先能操作的一小局。先确定首屏、第一次动作、反馈、目标和重开。用户给出了规则就按规则实现。重新设计玩法时重新组织画面和交互，保留明确要保留的内容。
+- 首次使用 `python3 tools/creator.py doctor`。用 `list` 找已有作品，`new` 安全新建，`check` 记录主机编译结果及源文件版本。不要通过根目录固件模板来编译单文件作品。
+- 避免阻塞。只使用已声明的接口，按位读取按键，按毫秒差推进。避免读写系统文件、私有存储和设备身份。新增依赖要说明来源、体积和离线影响。
+- 只执行可信、审查过的源码。运行 `python3 workbuddy.py ideas/my-play.c` 时用实际文件名。保存修改后重启自己核实过的预览进程。只有看到新版交互才说试玩成功。
+- 交付时分开报告源文件、主机编译、实际交互、固件构建、真机验证及未测项。没有验证的写“未运行”，失败给出第一处可处理原因。不要把上一个版本的结果带到新版本。
 
-`play-develop`、`play-setup`、`play-build`、`play-device-test`、`play-debug`
+## 交付与贡献边界
 
-维护源在 `skills/`。开发前，AI **必须自行检查**五个技能在当前环境是否可用；缺哪个就**自行选择合适方式安装并验证**，不要把安装准备或命令选择交给作者。**五个都可用 ≠ 每个任务都加载五个**——只加载匹配的技能。烧录、Git 写入、发布各自的授权要求仍然单独成立。
+练习包不可提交给 M1。个人作品默认保存在本机。登录、上传、指定设备安装、公开发布与 GitHub 提交分别依作者授权执行。不要在普通创作任务运行工程机夹具或恢复流程，不提交凭据、设备备份、业务数据及未经许可的素材。
 
-发布后还有两个**按需**技能：`plays-archive`（归档玩法到 `docs/reference/`）、`experience-pr`（把踩坑经验提 PR 回上游）。
-
-## 二、项目与安全基线
-
-- 目标：**ESP32-S3**（带 PSRAM），**外挂 16 MB Flash**，屏幕 **320×240 横屏 SPI**，按键 **11 键**（开关机 1、四向 4、A 1、B 1、辅助 2、侧键 2），音频为 ES8311 类 Codec + ≥2 W 功放。板型细节以 `docs/hardware-design/specifications.md` 为准；该页转写自上游权威页《硬件与底层驱动》。
-- **真机是 S3。** 唯一交付目标是 S3，用 **ESP-IDF 6.0.x**（6.0.1 自带 `xtensa-esp32s3-elf` 工具链）。任何组件改动都要过 `./tools/build_all.sh`，它会校验 ELF 架构（S3 = Xtensa），防止编错目标却报成功。
-- **上游权威页优先**：`docs/hardware-design/specifications.md` 转写自飞书《硬件与底层驱动》。与上游冲突时以上游为准；上游未定义的硬件细节**先问作者，不要猜**。
-- 分区表保持最小：NVS + PHY + 一个 factory 应用。派生玩法可自行改布局，但**必须验证结果表**；不要把产品专属分区变成强制模板契约。
-- 玩法核心只通过**官方模板/SDK** 与硬件打交道，不直接操作寄存器、不按固定地址读写闪存。
-- **保留作者已有改动**：开工先 `git status --short --branch`，绝不覆盖或清理无关文件。
-- 烧录新固件**不要求**先备份设备原有固件；但合并烧录可能重置已存数据，且不代表获得全片擦除授权。见 `docs/development/engineering/firmware-layout.md`。
-- **硬件事实优先级**：产品规格 / 实测 > 板型配置头文件 > BSP 头文件与实现 > 硬件指南 > README 与示例。缺少定义的硬件细节**先问作者，不要猜**。
-- 派生玩法**必须自行重新设计 UI**：禁止沿用官方示例的菜单、页面或界面外壳；改名、换色、加一个功能页都不算重新设计。模板接口与非 UI 逻辑可复用。
-- 按键回调必须非阻塞；音频、存储、联网等慢操作放工作任务。
-- 玩法退出前，先停掉所有可能访问 UI 的任务/定时器/回调，再销毁页面。
-- 中文字体：默认 Montserrat 无中文字形，UTF-8 与编译通过都**不能**证明能显示。上中文前按字体检查清单验证字形覆盖与真机渲染。
-- **不得提交**凭据、设备二维码密钥、私钥、个人数据或未脱敏日志。
-- 每个维护中的 Markdown 文档：默认 `.md` 用中文即可（一期不强制双语）；如需双语，配 `.zh_CN.md` 并保持双向链接。
-
-## 三、任务路由表
-
-| 我要做什么 | 先读 |
-|---|---|
-| **任何代码改动** | `docs/development/ai-guide.md`、相关头文件与邻近实现 |
-| 玩法开发流程 / 核心技能准备 | `skills/README.md`；确认五个技能可用，只用匹配的那个 |
-| 环境准备 / 缺工具链 | `docs/development/engineering/environment-setup.md` |
-| 板型、按键、屏幕、音频、NFC | `docs/hardware-design/specifications.md`、`docs/hardware-design/AI_HARDWARE_DEVELOPMENT_GUIDE.md` |
-| 示例玩法 / 菜单 | `docs/reference/README.md`、`main/` 下示例实现 |
-| 中文字体 / 缺字 | `docs/development/engineering/coding-conventions.md`（中文字体检查清单） |
-| Wi-Fi 配网 / 蓝牙绑定 | `docs/development/engineering/wifi-provisioning.md` |
-| 构建、测试、包体、分区 | `docs/development/engineering/build-and-test.md`、`docs/development/engineering/firmware-layout.md` |
-| **玩法规范（能做什么/不能做什么/怎么上架）** | `docs/platform/玩法规范.md`、`docs/platform/分层判定表.md` |
-| 上传、审核、下发 | `docs/platform/上传审核与下发.md` |
-| 交付与真机验收 | `docs/development/release/交付与验收.md` |
-| Fork 与分支模型 | `docs/fork-guide.md` |
-| CI 流程 | `docs/development/ci/` |
-| 文档约定 | `docs/contribution/doc-conventions.md` |
-| 提交或 PR | `docs/contribution/commit-and-pr.md` |
-
-> 产品总览与文档索引见 `docs/README.md`。AI 开发的详细工作流（上下文建立、事实来源、应用/BSP 边界、运行时不可破坏规则、素材放置、交付格式）见 `docs/development/ai-guide.md`。
-
-## 四、必需验证与交付
-
-迭代时跑最小相关检查，交付前跑完整门禁：
-
-```bash
-./tools/validate.sh --static    # 仓库规则 + 主机测试 + 玩法规范检查
-./tools/validate.sh --firmware  # S3 固件构建 + 包体校验
-./tools/validate.sh             # 完整门禁
-./tools/build_all.sh            # 单独跑固件编译（含 ELF 架构校验）
-```
-
-完整门禁需要已激活的 ESP-IDF 环境；`build_all.sh` 自带各目标的 PATH/venv，换机器只改它顶部的路径常量。**不要把构建成功描述成硬件验收。** 最终交付必须分别报告：
-
-```text
-Build: PASS / FAIL / NOT RUN
-Host tests: PASS / FAIL / NOT RUN
-Device tests: PASS / FAIL / NOT RUN
-Unverified: 仍需板卡、仪器或用户确认的事项
-```
-
-每次完整实现用户要求的固件改动后，**主动询问是否烧到设备测试**，不要等发布请求。未检测到设备时，请作者开机并用数据线连电脑 USB。**检测到设备不等于获得烧录授权。**
-
-提交与推送仅在用户要求或当前工作流明确要求时进行。普通玩法与文档 PR **不要**改 `docs/CHANGELOG.md`；在 PR 描述里说明用户可见行为、兼容性与发布影响。
-
-## 五、文档索引
-
-- 开发指南：`docs/development/README.md`
-- AI 技能：`skills/README.md`
-- 硬件资料：`docs/hardware-design/README.md`
-- 平台规范（玩法规范 / 分层判定表 / 上传审核）：`docs/platform/README.md`
-- 参考（经验与档案）：`docs/reference/README.md`
-- 协作规范：`docs/contribution/README.md`
-- 变更记录：`docs/CHANGELOG.md`
-
-- 正式 M1 的性能优化优先复用 `AICookie-Go/aicookie` 主仓库 `firmware/examples/m1_latency_counter` 中经真机初测的 C 玩法及现有 ESP-IDF 6.0.1。使用正式四槽 SDK 和原 S3 模拟器进行同源验证。本 Starter 的板型配置必须单独核对。
+公共工具改动运行 `python3 tools/aicookie.py test` 和关联的测试。涉及根固件时使用项目规定的 ESP-IDF 版本，构建并复核镜像。更多见[仓库结构](docs/architecture.md)。

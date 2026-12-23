@@ -1,104 +1,46 @@
-# AICookie 创作者仓库（aicookie-starter）
+# AICookie 创作者仓库
 
-> **把它推上掌机，玩起来。** 简单开放，人人可造。
->
-> 本仓库是 AICookie 掌机的**创作者基线**：一个可编译上机的最小固件 + 官方模板 + 一套玩法规范，让创作者（含用 AI 创作的人）能把一个想法变成能推上掌机的玩法。
+把一个想法做成掌机上的游戏或小工具。先在电脑上体验第一版，再和 WorkBuddy 或 Codex 一起改。作品是一份保存在本地的 C 源码。
 
-[玩法运行模块](main/play_runtime/README.md) 提供按键队列策略、只读资源重试和 PCM 缓冲。
+## 复制给 AI，从一句话开始
 
-[WorkBuddy 一句话创作与离线试玩](WORKBUDDY.md) · 支持独立 C 源码、模拟器预览和按版本确认。
-
-## 这是什么
-
-一个 **ESP32-S3** 固件工程。fork 之后**直接编译就能上机**——不需要从零搭环境、不需要猜硬件接口。
-
-```
-components/input_abstraction/   按键输入抽象层（A/B/AUX → LVGL keypad，FSM + 消抖 + 事件总线）
-main/                           LVGL 横屏 UI 示例（320×240）
-tests/                          主机可跑的逻辑测试（不需要硬件）
-docs/                           产品、开发、平台、贡献规范
-skills/                         AI 辅助开发的必需技能（play-*）
-tools/                          门禁脚本（仓库规则 / 主机测试 / 固件构建校验）
-```
-
-> [!IMPORTANT]
-> **真机是 ESP32-S3**（带 PSRAM，外挂 16 MB Flash，屏幕 320×240 横屏 SPI），音频为 ES8311 类 Codec + ≥2 W 功放。
-> 硬件规格以上游权威页《硬件与底层驱动》为准，本仓库转写在 `docs/hardware-design/specifications.md`。
-> 任何组件改动都要过 `./tools/build_all.sh`——它会校验 ELF 架构（S3 = Xtensa），防止编错目标却报成功。
-
-## 正式 M1 的 C 延迟参考玩法
-
-团队已在实际正式 M1（ESP32-S3 四槽）上验证 C 计数器的局部刷新和按键响应。正式 M1 创作时，复用 [主仓库的 C 延迟计数器及准备脚本](https://github.com/AICookie-Go/aicookie/tree/main/firmware/examples/m1_latency_counter)，搭配正式 `game0/game_sdk` SDK 与现有 ESP-IDF 6.0.1。在 [原 S3 模拟器](https://github.com/AICookie-Go/aicookie/blob/main/firmware/emulator/S3_SIMULATOR.md) 中直接加载构建产生的 app-only BIN，无需引入 Rust 工具链或另一套 SDK。
-
-正式 M1 真机工程诊断取得 18 次真实按键电气边沿至数字区 SPI 完成的样本，最大 13.764 ms；完整背景更新及屏幕光学延迟需要另测。普通用户安装仍由 Launcher 管理。临时 USB 工程诊断需要匹配分区、备份与恢复；Starter 的示例构建不得直接当作正式 M1 可安装固件。
-
-## 找到你的起点
-
-| 我想要…… | 从这里开始 |
-|---|---|
-| 让 AI 帮我开发自定义玩法 | `AGENTS.md` · `docs/development/ai-guide.md` · `skills/README.md` |
-| 了解玩法规范（能做什么/不能做什么/怎么上架） | `docs/platform/玩法规范.md` |
-| 准备环境、编译固件 | `docs/development/engineering/environment-setup.md` · `build-and-test.md` |
-| 了解硬件、参与贡献 | `docs/hardware-design/specifications.md` · `docs/contribution/README.md` |
-| **新建一个玩法（空骨架起步）** | `templates/minimal-play/README.md` · `./tools/new_play.sh` |
-| 用 fork 做自己的玩法 | `docs/fork-guide.md` |
-
-> [!IMPORTANT]
-> 本仓库的 `main` 是**最小可运行的硬件测试基线**，不是成品玩法。
-> 二次开发必须**重新设计 UI**，禁止沿用测试菜单与页面；模板接口与非 UI 逻辑仍可复用。
-
-## 快速上手
-
-```bash
-# 1. 取代码
-git clone https://github.com/AICookie-Go/aicookie-starter.git
-cd aicookie-starter
-
-# 2. 环境：ESP-IDF 6.0.x（S3 目标）
-#    已装过的直接 source，脚本读 IDF_PATH / IDF_PYTHON_ENV_PATH，不用改任何路径：
-source $IDF_PATH/export.sh
-#    没装过：docs/development/engineering/environment-setup.md
-
-# 3. 最快验证（不需要硬件）
-./tools/validate.sh --static
-
-# 4. 编译固件（自动校验 ELF 架构为 Xtensa）
-./tools/build_all.sh
-
-# 5. 没有板也能看画面、验按键
-./tools/build_sim.sh
-./tools/sim_ui_shot.sh build/ui.png      # 出 PNG
-./tools/sim_press_demo.sh                # 按 A，断言画面变化
-
-# 6. 有板再烧（需要设备 + 明确授权）
-idf.py -B build -p /dev/tty.usbmodem* flash monitor
-```
-
-> 脚本里的路径常量只在环境变量都没设时才回落到作者本机；
-> 想显式指定可用 `AICOOKIE_IDF_PATH` / `AICOOKIE_PY_ENV` / `AICOOKIE_ROM_ELF_DIR` / `AICOOKIE_XTENSA_BIN`。
-
-## 做一个新玩法
-
-```bash
-./tools/new_play.sh my-game     # 生成 main/plays/my-game.c，并把构建入口切过去
-# 改里面标了「改这里」的两段：on_key() / build_ui()
-./tools/build_all.sh
-```
-
-模板说明（改哪、三个必须知道的点、加东西去哪看）：
-[`templates/minimal-play/README.md`](templates/minimal-play/README.md)。
-
-## 交付格式
-
-每次交付必须分别报告（**不要把构建成功描述成硬件验收**）：
+在编程工具中选一个本机文件夹，复制下面的内容。最后一行换成自己的想法。
 
 ```text
-Build: PASS / FAIL / NOT RUN
-Host tests: PASS / FAIL / NOT RUN
-Device tests: PASS / FAIL / NOT RUN
-Unverified: 仍需板卡、仪器或用户确认的事项
+请阅读 https://raw.githubusercontent.com/AICookie-Go/AICookie-Demoday/main/create/index.md
+在当前本机目录获取或复用 https://github.com/AICookie-Go/AICookie-Demoday
+按仓库里的 AGENTS.md 为我创作一款 AICookie 作品，保留已有文件。
+请完成环境检查、源码编写、编译和本地试玩。告诉我操作方法和实际测试结果。
+先停在试玩，不上传、不推送、不操作设备。
+我的想法是：左右移动篮子接星星，连续接住五颗获得奖励，漏三颗结束，按 A 再来。
 ```
 
-## 许可
+**首次使用**　需要 Python 3.9+、系统 C 编译器和浏览器。试玩不需要 ESP-IDF、AICookie 账号或掌机。只运行自己信任的源码。已有项目可以直接让 AI 继续修改。
 
-见 `LICENSE`。
+[新手指南](WORKBUDDY.md)　[下载整仓 ZIP](https://github.com/AICookie-Go/AICookie-Demoday/archive/refs/heads/main.zip)　[离线包与校验](docs/offline.md)　[给 AI 的执行说明](create/index.md)　[可用接口](docs/sdk.md)
+
+## 先试一个现成作品
+
+下载并解压整个仓库，在根目录选一条命令运行。Windows 把 `python3` 换成 `py -3`。
+
+| 作品 | 可以怎么改 | 运行命令 |
+| --- | --- | --- |
+| [接星星](examples/original/falling_star.c) | 加连击、调速度、改失败条件 | `python3 workbuddy.py examples/original/falling_star.c` |
+| [九宫格点灯](examples/original/glow.c) | 换初始图案，增加步数挑战 | `python3 workbuddy.py examples/original/glow.c` |
+| [像素画板](examples/original/ink.c) | 加颜色、画笔和橡皮擦 | `python3 workbuddy.py examples/original/ink.c` |
+
+完成后按 Ctrl+C 退出。自己的作品放在 `ideas/`，默认不进入 Git。完整操作见[示例目录](examples/README.md)。
+
+## 选择开发路径
+
+| 要做什么 | 从哪里开始 | 能得到什么 |
+| --- | --- | --- |
+| 用 AI 做原创游戏或工具 | [创作入口](create/index.md) 和 [play.h](tools/m1_play/open/play.h) | 一份能在本机继续修改的 C 文件 |
+| 扩展图形、输入和音频 | [接口与能力表](docs/sdk.md) 和 [运行模块](main/play_runtime/README.md) | 现有接口、实现位置与需要补的能力 |
+| 研究 ESP32-S3、LVGL 和板级组件 | [练习模板](templates/README.md) 和 [构建指南](docs/development/engineering/build-and-test.md) | 独立的练习固件，不能安装到正式 M1 |
+| 评估作品上机 | [M1 工程要求](tools/m1_play/README.md) 和 [交付条件](docs/platform/内容包格式与上架.md) | 匹配授权 SDK 后的独立应用候选，真机另验 |
+| 反馈问题或贡献代码 | [支持](.github/SUPPORT.md) 和 [贡献指南](.github/CONTRIBUTING.md) | 可复现的反馈、样例、经验或 PR |
+
+**注意用途。** 根工程编译的是 LVGL 练习项目。要继续开发自己的原创作品，请保留 `ideas/` 中的源码。正式 M1 的按键、首次启动确认和返回 Launcher 仍需同版本真机验证。正式构建依赖对应板型的 SDK 和 Launcher，仓库不附私有 SDK、凭据或设备备份。
+
+[仓库结构](docs/architecture.md)　[完整文档](docs/README.md)　[协作规则](AGENTS.md)　[MIT 许可](LICENSE)

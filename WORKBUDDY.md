@@ -1,23 +1,43 @@
-# 用 WorkBuddy 做第一个玩法
+# 用 WorkBuddy 或 Codex 做第一个作品
 
-在 WorkBuddy 中打开包含 AGENTS.md 和 workbuddy.py 的整个文件夹。第一次请确认本机有 Python 3.9+、系统 C 编译器和现代浏览器。Mac 可用 Xcode 命令行工具，Linux 可用 GCC，Windows 可用 Python 和 MinGW-w64 GCC（命令中将 python3 改为 py -3）。这一步不用安装 ESP-IDF 或连接掌机。
+在编程工具里选一个电脑上的工作目录。已下载仓库时选择同时包含 `AGENTS.md` 和 `workbuddy.py` 的文件夹。已有项目无需再下载。第一次从空目录开始，复制[首页指令](README.md)即可。
 
-直接说一句话，例如「做一个九宫格点灯游戏，方向键移动，A 翻转当前灯和相邻灯，全部亮起就赢，B 重开」。Agent 应当写出新规则、启动模拟器，并告诉你如何操作。如果没有响应，检查 WorkBuddy 模型连接和当前文件夹；如果只返回文字，要求它读取根目录 AGENTS.md 并执行源码试玩。不要把私有 SDK 或设备备份发给模型。
+## 第一次说什么
 
-看到掌机和「本地源码试玩」后，用方向键和 A、B 玩。也可以点机身。继续说想改的地方，Agent 更新源码、重启原预览并刷新页面。关闭预览进程用 Ctrl+C。端口占用时先确认旧进程属于自己的作品。不要关闭其他人的服务。
+> 做一个九宫格点灯游戏，方向键移动，A 翻转当前灯和相邻灯，全部亮起就赢，B 重开。请按 AGENTS.md 直接实现并启动本机试玩。
 
-## GitHub 打不开时
+如果 AI 只给出文字，告诉它“请在这个文件夹里写源码并运行”。想换玩法，直接描述第一步操作、结果和目标。例如让画板记录每天喝水的杯数，或把接星星改成分类回收。
 
-1. 已有本地目录就直接打开，启动脚本不会拉仓库。首次获取可以向活动组织者索取完整离线 ZIP 和独立提供的 SHA-256。组织者在有网电脑上用 git archive --format=zip --prefix=aicookie-starter/ -o ../starter.zip HEAD 打包已提交的版本。不要压缩个人工作目录。
-2. Mac 用 shasum -a 256 starter.zip，Windows 用 Get-FileHash starter.zip，对照可信来源的摘要，一致再解压。中文文件名乱码或解压报错时，用 python3 -m zipfile -e starter.zip 新目录 解压到空目录。保留原包备份。完全离线的机器需提前准备 Python 和编译器。
-3. 模型服务不可用时仍能试玩已有作品。在解压后的根目录运行以下任一命令，看到浏览器自动打开，按方向键操作。一次只开一个。用同一端口重新启动源码预览时，原源码页会自动重载。若从旧固件面板切换，请先手动刷新一次。
+## 如何改第二版
 
-       python3 workbuddy.py examples/original/ink.c
-       python3 workbuddy.py examples/original/glow.c
-       python3 workbuddy.py examples/original/falling_star.c
+> 保留刚才的作品和操作。加入步数显示，赢了以后告诉我用了几步。请在同一份源码上改，重启原试玩页并验证。
 
-接星星用左右方向键移动，漏三颗结束，A 重开。画板用 A 换色、B 清空。点灯用 A 翻转、B 重开。脚本会在本机执行 C 代码，没有沙箱，只运行已审查的可信源码。无需另装同名 npm 包。
+作品在 `ideas/` 下，默认不会提交 Git。把完整项目文件夹留在电脑上。换一个 AI 继续时，把这个文件夹和作品名交给它。只移动源码时也要保留版本、玩法说明和素材授权。
 
-## 想装到掌机时
+## 自己跑一遍
 
-源码试玩模拟绘制、按键和短音，字体、时序、音色与真机会有差异。不会生成设备固件。点击「推送到设备」查看下一步。请让 Agent 按 [M1 固件指南](tools/m1_play/README.md) 检查正式 SDK 和 IDF 6.0.1，构建同一份源码并预览固件。仅在你确认该固件版本和目标设备后执行临时安装，结束后校验恢复。未配齐时停在源码试玩，不要写入其他板型固件。
+首次试玩需要 Python 3.9+、本机 C 编译器和现代浏览器。macOS 可用 Xcode 命令行工具，Linux 可用 GCC，Windows 可尝试 MinGW-w64 GCC，把示例的 `python3` 换为 `py -3`。Windows 的完整交互流程仍待实机验证。不需要账号、设备、ESP-IDF 或额外的 npm 包。
+
+```bash
+python3 tools/creator.py doctor
+python3 tools/creator.py list
+python3 tools/creator.py new my-star --from-example falling_star
+python3 tools/creator.py check ideas/my-star.c
+python3 workbuddy.py ideas/my-star.c
+```
+
+同名时停止，原文件不变。已经创建过的作品从检查命令继续。左右移动接星星，漏三颗结束，按 A 重开。编译和玩法结果分别记录。这个程序直接运行本机 C 代码，没有隔离沙箱，只使用自己信任的源码。
+
+## 常见情况
+
+| 情况 | 处理方式 |
+| --- | --- |
+| GitHub 暂时不可用 | 使用完整[离线包](docs/offline.md)。编译工具须已准备好。模型服务需要单独的网络连接 |
+| 没有自动开网页 | 打开终端实际输出的本机网址，确认能按键和看到变化 |
+| 端口已占用 | 不结束其他人的进程。在命令末尾加 `--port 0`，使用新地址 |
+| 改完仍是旧版 | 保存后在自己的运行终端按 Ctrl+C，再用原命令、同端口加 `--no-open` 启动。原源码页会重新连接。必要时手动刷新 |
+| 缺少硬件能力 | 先看[接口清单](docs/sdk.md)。麦克风、联网和持久化都需要额外接口 |
+
+## 满意后再考虑掌机
+
+原试玩窗口的设备按钮会显示说明。本机源码试玩没有产生可安装固件。下一步要用同一份源码，加上对应版本的 [M1 开发套件](tools/m1_play/README.md)生成独立应用候选。设备安装和公开发布均单独确认。没有正式环境时请保留源码，继续本地开发。

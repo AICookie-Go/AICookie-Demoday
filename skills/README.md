@@ -1,57 +1,31 @@
-# 技能目录（Skills）
+# 给 AI 的任务索引
 
-> 这些技能把仓库工程规范整理为**有明确边界的 AI 工作流**。开发玩法时从 `play-develop` 开始，单项任务直接使用对应技能。
-> 技能引用已有文档和验证门禁，**不再维护另一套规则或构建命令**。
+在 [AICookie 创作入口](../create/index.md)接收需求，先读当前工程的 [AGENTS.md](../AGENTS.md)。直接打开下表对应的 `SKILL.md` 即可，无需安装全局技能、登录平台或连接设备。所有命令从仓库根目录运行。
 
-## 目录约定
+## 创作者
 
-- 每个 skill 一个子目录，目录名即 skill 名称。
-- 每个 skill 目录必须包含 `SKILL.md`，顶部用 YAML frontmatter 标注 `name` 与 `description`，其中 `description` 作为**触发指纹**，说清「何时触发、做什么」。
-- 复杂 skill 可在目录下增加 `references/`、`scripts/`、`assets/`，与主文件分开放。
-- 文档为纯 markdown，不含二进制内容。
+| 作者想做什么 | 读取哪个技能 | 本轮交付 |
+|---|---|---|
+| “做个点灯谜题”“把我的画板改成双人接力” | [m1-create](m1-create/SKILL.md) | 保存在 `ideas/` 的独立 C 源码、操作说明、实际试玩结果 |
+| “只调整原来的双轨飞行关卡” | [m1-flight](m1-flight/SKILL.md) | 符合原规则的标题和关卡，具备配套环境时再验证 |
+| “本机编译器找不到”“要准备哪套环境” | [play-setup](play-setup/SKILL.md) | 分开说明本机试玩、练习固件、正式 M1 的可用条件 |
+| “画面黑屏”“按一次怎么走了两格” | [play-debug](play-debug/SKILL.md) | 复现操作、证据、结论与最小修复建议 |
 
-## 如何添加一个 skill
+先看[本机使用指南](../WORKBUDDY.md)。普通创作默认走 `m1-create`，无需安装 ESP-IDF。新想法里出现“飞行”也可以自己写规则，只有明确修改原双轨关卡时才走专用技能。
 
-1. 在 `skills/` 下新建以 skill 名命名的目录。
-2. 目录内新建 `SKILL.md`，顶部写 `name` + `description` frontmatter。
-3. 视需要增加子目录。
-4. 在本 `README.md` 索引表中登记。
+## 工程与验证
 
-## 现有技能索引
+| 任务 | 读取哪个技能 | 边界 |
+|---|---|---|
+| 修改已有工程、组件或根目录的 LVGL 练习 | [play-develop](play-develop/SKILL.md) | 区分作品逻辑和驱动，保留作者改动 |
+| 确认构建目标、打包及校验 | [play-build](play-build/SKILL.md) | 根目录练习产物不能用于 M1 安装 |
+| 作者明确要求评估真机效果 | [play-device-test](play-device-test/SKILL.md) | 准备验收用例、核对同版证据，分开记录安装与实际运行 |
 
-| 技能 | 功能 |
+## 经验与作品贡献
+
+| 任务 | 读取哪个技能 |
 |---|---|
-| [play-develop](play-develop/SKILL.md) | 将需求落实为玩法、测试及已验证交付，按需协调其余核心技能。 |
-| [play-setup](play-setup/SKILL.md) | 检查并准备 ESP-IDF 环境，不覆盖其他安装，不假定能访问 USB。 |
-| [play-build](play-build/SKILL.md) | 运行统一门禁，保留已校验的合并固件与匹配的 ELF/MAP。 |
-| [play-device-test](play-device-test/SKILL.md) | 获得授权后识别目标、刷写指定固件，区分串口日志与实机验收。 |
-| [play-debug](play-debug/SKILL.md) | 依据日志和匹配符号，诊断崩溃、内存、中文空白及外设故障。 |
+| 整理已发布作品的按键、版本、素材和使用说明 | [plays-archive](plays-archive/SKILL.md) |
+| 整理能被其他开发者复现的通用经验 | [experience-pr](experience-pr/SKILL.md) |
 
-### 发布后（按需）
-
-| 技能 | 功能 |
-|---|---|
-| [plays-archive](plays-archive/SKILL.md) | 玩法公开发布后，把作品档案归档到 `docs/reference/<作者>/<玩法名>/`。 |
-| [experience-pr](experience-pr/SKILL.md) | 把通用踩坑经验整理成笔记，提 PR 回上游。只放对所有人有用的经验，不放作品专属内容。 |
-
-## 必需准备，由 AI 自行完成
-
-上表五个 `play-*` 技能是**必需项，不是可选建议**。遵循 `AGENTS.md#必需-ai-技能`：AI 在开发前自行检查可用性，缺少时自行安装，**用户无需提供安装方法或命令**。
-
-使用本仓库 `skills/` 中维护的源文件。安装后**验证当前 AI 环境确实能发现/读取技能**，不能仅凭文件已创建就宣称可用。
-
-## 使用示例
-
-```text
-使用 $play-develop 开发一个离线中文番茄钟玩法。
-使用 $play-setup 检查开发环境，先不要重新安装任何东西。
-使用 $play-build 打包当前固件，不烧录。
-使用 $play-device-test 测试已校验固件，保留我的设置。
-使用 $play-debug 分析这段崩溃日志，先不要改代码。
-```
-
-安装技能**不等于**授予 USB、联网、Git 或发布权限。没有设备不阻塞写代码和主机测试；构建不授权烧录，诊断不授权修改。
-
-- [m1-flight](m1-flight/SKILL.md) 用于双轨飞行玩法的 WorkBuddy 预览和确认后临时验收。需要本地配套 M1 SDK。
-
-- [m1-create](m1-create/SKILL.md) 为新创意编写独立玩法。m1-flight 仅用于编辑现有飞行示例。
+贡献任务默认先在本地整理。提交、推送及创建 PR 按作者的明确授权执行。新增技能时，以同名目录保存 `SKILL.md`，在文件开头写明 `name` 与 `description`，并在这里登记适用场景。

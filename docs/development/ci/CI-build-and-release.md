@@ -1,32 +1,12 @@
-# CI 流程
+# 自动构建与交付
 
-本仓库的持续集成由 `.github/workflows/` 下的 workflow 驱动。
+[主分支检查记录](https://github.com/AICookie-Go/AICookie-Demoday/actions)按提交号查找。向 main 或 feature 分支推送、提交 PR 或手动触发时分别执行两个任务。工作流只读取仓库，不自动提交或操作设备。
 
-## Workflow 一览
+| 任务 | 做什么 | 产物 |
+| --- | --- | --- |
+| [static-checks](../../../.github/workflows/static-checks.yml) | 主机测试、原工作台回归、归档后解压，编译新作品骨架和三个样例 | main 非 PR 运行保存[源码 ZIP 和摘要](../../offline.md) 14 天 |
+| [build-firmware](../../../.github/workflows/build-firmware.yml) | 在 ESP-IDF 6.0.1 容器编译根目录默认工程，再新建计数器，分别核验练习镜像 | 两份 JSON 报告，保留 7 天 |
 
-| Workflow | 触发 | 做什么 |
-|---|---|---|
-| `static-checks.yml` | push / PR | 跑 `tools/validate.sh --static`：仓库规则、主机测试、玩法规范检查 |
-| `build-firmware.yml` | push / PR | 装 ESP-IDF，编译 `esp32s3` 固件，跑合并镜像校验与包体校验 |
-| `sync-main.yml` | 定时 / 手动 | fork 与上游 `main` 同步（fork 后需手动启用） |
+练习任务只验证公开工程。没有把作者电脑中的个人源码上传到 GitHub，也不产生掌机安装包。正式独立应用候选需要匹配的 [M1 工程](../../../tools/m1_play/README.md)，首启、退出和真机体验都要另行验证。
 
-## 本地复现 CI
-
-```bash
-./tools/validate.sh --static     # 对应 static-checks
-./tools/validate.sh --firmware   # 对应 build-firmware（需 ESP-IDF 环境）
-./tools/validate.sh              # 全部
-```
-
-## 门禁原则
-
-- **P0 失败阻断合并**：语法错误、构建失败、主机测试失败。
-- **P1 警告不阻断但需说明**：包体接近上限、文档链接失效。
-- **不要把构建成功当成硬件验收**——CI 只跑编译与主机测试，真机验收必须人工在设备上完成（见 `docs/development/release/交付与验收.md`）。
-
-## 合并前检查
-
-1. CI 全绿。
-2. 交付格式已填写（Build / Host tests / Device tests / Unverified 四项）。
-3. PR 描述说明了用户可见行为、兼容性与发布影响。
-4. 普通玩法与文档 PR **不改** `docs/CHANGELOG.md`。
+[本地复现](CI-validation.md) · [人工同步](CI-sync-main.md)

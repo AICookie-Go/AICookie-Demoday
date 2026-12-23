@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "kind": "starter-practice",
+  "target": "esp32s3",
+  "esp_idf": "6.0.1",
+  "lvgl": "8.4.0",
+  "practice_factory_bytes": 8388608,
+  "m1_installable": false
+}

@@ -12,9 +12,9 @@
 
 ## 流程
 
-1. 从与上游对齐的基线开 `feature/*` 分支（见 `../fork-guide.md`）。
+1. 从与上游对齐的基线开 `feature/*` 分支（见 [分支指南](../docs/fork-guide.md)）。
 2. 只改与本次贡献相关的内容，不夹带无关改动。
-3. 跑 `./tools/validate.sh --static` 本地门禁。
+3. 跑 `bash tools/validate.sh --static` 本地门禁。
 4. 提交，PR 描述写清：这是什么、对谁有用、怎么验证。
 5. 普通玩法与文档 PR **不要**改 `docs/CHANGELOG.md`。
 

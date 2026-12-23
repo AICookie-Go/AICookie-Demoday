@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HEADER = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "main" / "board_pins.h"
+HEADER = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "main" / "board_pins.h"
 
 # ---- S3 硬约束（来自 soc_caps.h / 模组数据手册，见 board_pins.h 注释）----
 NO_SUCH_GPIO = {22, 23, 24, 25}          # 芯片没有
@@ -81,7 +81,7 @@ def main() -> int:
     # 引脚表是否声称已就绪
     ready_raw = defines.get("BOARD_PINS_READY", "0")
     ready = ready_raw.strip() == "1"
-    print(f"[pins] 校验 {HEADER.relative_to(ROOT)}  BOARD_PINS_READY={ready_raw}")
+    print(f"[pins] 校验 {HEADER.relative_to(ROOT) if HEADER.is_relative_to(ROOT) else HEADER}  BOARD_PINS_READY={ready_raw}")
 
     unassigned = defines.get("BOARD_PIN_UNASSIGNED", "(-1)")
 

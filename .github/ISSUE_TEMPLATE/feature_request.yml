@@ -1,0 +1,15 @@
+name: 能力建议
+description: 说明希望创作什么，以及现有接口缺少什么。
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 想做怎样的作品或工具
+      description: 描述用户的动作、期望的反馈和遇到的限制。
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: 怎样判断功能可用
+      description: 可分别说明本地试玩和真机需要达到的效果，以及依赖的外设或第三方服务。

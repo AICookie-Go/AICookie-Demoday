@@ -1,0 +1,28 @@
+name: 使用问题或缺陷
+description: 描述卡住的步骤和复现方法。请勿公开个人信息或安全问题。
+body:
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 卡在哪一步
+      options:
+        - 下载与环境检查
+        - AI 创作或修改
+        - 编译与本地试玩
+        - LVGL 练习工程
+        - M1 工程对接
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 系统和版本
+      description: 操作系统、Python、C 编译器、仓库提交号或 ZIP 摘要
+  - type: textarea
+    id: repro
+    attributes:
+      label: 操作、预期和实际结果
+      description: 提供可复现的命令、第一条报错或最小代码。先移除个人路径、凭据与设备信息。
+    validations:
+      required: true
