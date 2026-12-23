@@ -1,9 +1,8 @@
-# 开发指南（Development）
+# 开发指南
 
-> 本目录是**强制**工程规则：AI 怎么在本仓库开发对。与 `docs/platform/`（准入门槛）互补。
-
-| 文档 | 内容 |
-|---|---|
-| [AI 开发指南](ai-guide.md) | AI 如何在本仓库工作（上下文、事实来源、边界、运行时规则、交付） |
-| [工程规范](engineering/README.md) | 环境、构建、编码约定、固件布局、配网、中文字体 |
-| [发布流程](release/README.md) | 交付与验收、项目收尾 |
+| 要做什么 | 从哪里开始 |
+| --- | --- |
+| 创建与修改单文件作品 | [AI 开发指南](ai-guide.md)、[工作台](../../WORKBUDDY.md) |
+| 开发根目录 LVGL 工程 | [环境、构建和硬件](engineering/README.md) |
+| 复现自动检查 | [GitHub Actions](ci/CI-build-and-release.md)、[本地命令](ci/CI-validation.md) |
+| 评估安装与发布 | [交付和验收](release/README.md)、[平台与版本](../platform/README.md) |

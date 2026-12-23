@@ -26,6 +26,28 @@ class CreatorTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     creator.create(name, None)
 
+    def test_handoff_only_identifies_author_file_and_api(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "ideas"
+            with patch.object(creator, "ROOT", Path(tmp)), patch.object(creator, "IDEAS", folder):
+                info = creator.create("my-star", "falling_star")
+                source = Path(tmp) / info["path"]
+                prompt = creator.handoff(source)
+                self.assertIn("ideas/my-star.c", prompt)
+                self.assertIn(info["sha256"], prompt)
+                self.assertIn(hashlib.sha256(creator.API.read_bytes()).hexdigest(), prompt)
+                self.assertNotIn(str(folder), prompt)
+                source.write_text("PRIVATE_SOURCE_MARKER")
+                updated = creator.handoff(source)
+                self.assertNotIn("PRIVATE_SOURCE_MARKER", updated)
+                self.assertNotIn(info["sha256"], updated)
+                self.assertEqual(source.read_text(), "PRIVATE_SOURCE_MARKER")
+                self.assertEqual(list(folder.iterdir()), [source])
+                bad = folder / "unsuitable name.c"
+                bad.write_text("preserved")
+                with self.assertRaises(ValueError):
+                    creator.handoff(bad)
+
     @unittest.skipUnless(creator.compiler(), "No host compiler")
     def test_examples_and_blank(self):
         with tempfile.TemporaryDirectory(dir=ROOT) as tmp, patch.object(creator, "IDEAS", Path(tmp)):

@@ -29,7 +29,7 @@
 | [九宫格点灯](examples/original/glow.c) | 换初始图案，增加步数挑战 | `python3 workbuddy.py examples/original/glow.c` |
 | [像素画板](examples/original/ink.c) | 加颜色、画笔和橡皮擦 | `python3 workbuddy.py examples/original/ink.c` |
 
-完成后按 Ctrl+C 退出。自己的作品放在 `ideas/`，默认不进入 Git。完整操作见[示例目录](examples/README.md)。
+完成后按 Ctrl+C 退出。自己的作品放在 `ideas/`，默认不进入 Git。想换一个 AI 继续改？使用 [handoff 生成带版本号的交接指令](WORKBUDDY.md#换一个-ai-继续改)。完整操作见[示例目录](examples/README.md)。
 
 ## 选择开发路径
 
