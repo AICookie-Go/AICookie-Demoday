@@ -21,4 +21,4 @@ description: 核实 AICookie 本地源码试玩、LVGL 练习构建或 M1 固件
 - 端口占用时使用 `--port 0`，记录新地址。没有浏览器访问能力时，提供启动结果并标明交互未验证。
 - 仅进行源码试玩时无需 ESP-IDF、USB 或设备。若需要下载或安装工具，先说明用途、范围和缺项，按作者授权执行。不要索取凭据、设备备份或私有 SDK 文件。
 
-按实际结果报告可用条件、阻塞原因及下一步。检查通过后转 [m1-create](../m1-create/SKILL.md) 或 [play-build](../play-build/SKILL.md)。
+按实际结果报告可用条件、阻塞原因及下一步。排障结束回到原任务。新建或大改用 [m1-create](../m1-create/SKILL.md)，正式构建按 [play-build](../play-build/SKILL.md)。

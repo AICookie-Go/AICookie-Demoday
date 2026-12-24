@@ -1,11 +1,11 @@
 ---
 name: play-develop
-description: 扩展现有玩法工程、LVGL 练习或共享组件时，划分应用与驱动职责并验证变更。原创单文件玩法优先使用 m1-create。
+description: 扩展现有玩法工程、LVGL 练习或共享组件时，划分应用与驱动职责并验证变更。单文件作品的小改直接查看指定源码。
 ---
 
 # 修改已有玩法和工程组件
 
-先读 [AGENTS.md](../../AGENTS.md) 和 [AI 开发指南](../../docs/development/ai-guide.md)。如果作者从一个新想法开始，或正在改 `ideas/` 内的源码，直接使用 [m1-create](../m1-create/SKILL.md)。
+先读 [AGENTS.md](../../AGENTS.md) 和 [AI 开发指南](../../docs/development/ai-guide.md)。单文件新作或大改交互看 [m1-create](../m1-create/SKILL.md)。已有作品的小改按本地规则处理，无需走完整工程流程。
 
 1. **核对现有工程。** Git 工作区先看 `git status --short --branch`。ZIP 工作区直接查看文件。确定构建入口和现有改动，不切走、暂存、重置或覆盖他人修改。
 2. **定义验收动作。** 按需覆盖画面、按键、持久化、联网、音频和失败状态。离线需求不要擅自添加云服务、新接线或付费依赖。

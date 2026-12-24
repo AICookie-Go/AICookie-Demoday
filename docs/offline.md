@@ -4,7 +4,7 @@
 
 1. 优先使用组织者提供的版本 ZIP 和同名 `.sha256` 文件。macOS 在下载目录使用 `shasum -a 256 -c 文件名.zip.sha256`，Linux 使用 `sha256sum -c 文件名.zip.sha256`，Windows 使用 `Get-FileHash 文件名.zip -Algorithm SHA256` 对照摘要。若收到的是 Actions 外层压缩包，先解压一层。
 2. 解压到新目录。已有创作时先备份 `ideas/`，不要把新版本覆盖到旧目录里。打开包含 `workbuddy.py` 的文件夹。
-3. 把[本地创作入口](../create/index.md)和想法交给编程助手，告诉它已解压好，不需要下载仓库。断网也可以用本机终端运行以下两条命令。Windows 用 `py -3` 代替 `python3`。
+3. 直接描述需求，让助手按本地 [README](../README.md) 和 [AGENTS](../AGENTS.md) 接手。已有工程跳过下载和首次教程。断网也可以用本机终端运行以下两条命令。Windows 用 `py -3` 代替 `python3`。
 
 ```sh
 python3 tools/creator.py doctor

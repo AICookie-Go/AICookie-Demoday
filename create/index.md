@@ -1,22 +1,19 @@
-# AICookie 一句话创作入口
+# AICookie 首次创作指南
 
-给可以在作者电脑上操作工作区的 WorkBuddy、Codex 及其他编程助手。使用此入口时，把原始创意连同作者明确的按键、玩法、美术和限制一起保留。
+供尚未准备好工程的编程助手使用。先看作者选定的目录及项目子目录。如果已有工程或解压好的离线包，直接进入其中，按本地 README.md 和 AGENTS.md 继续。已有作品优先保留，避免重新下载。
 
-## 接手工作区
+## 先听创意
 
-1. 先看当前目录。已有 `workbuddy.py`、`AGENTS.md`、`tools/m1_play/open/play.h`、`tools/creator.py` 和 `templates/original/play.c` 就复用这份工程，先确认改动。旧版缺少文件时，在相邻的新目录获取完整版本，保留原作与旧环境。已有离线包也可直接用。不要自动拉取覆盖文件。
-2. 空目录可以在其中执行 `git clone https://github.com/AICookie-Go/AICookie-Demoday.git`，随后进入 `AICookie-Demoday`。没有 Git 时用[完整压缩包](https://github.com/AICookie-Go/AICookie-Demoday/archive/refs/heads/main.zip)，解压到新的子目录。已有同名非项目文件夹时换目录。网络不可用时优先查找作者给的离线包。记录实际提交号或压缩包摘要。
-3. 阅读本地 [AGENTS.md](../AGENTS.md)、[原创技能](../skills/m1-create/SKILL.md) 和 [play.h](../tools/m1_play/open/play.h)，运行 `python3 tools/creator.py doctor`。Windows 使用 `py -3`。只需要 Python 3.9+、可编译 C11 的工具和现代浏览器。缺依赖时只说明缺项、用途、安装范围和下一步，在收到相应授权后操作。无需安装全局 Skill、登录 AICookie、连接设备或配置 ESP-IDF。
+用户没有说明想做什么时，只问“你想用 AICookie 做个什么游戏或小工具？”然后等回答。暂不下载或创建文件。已有需求就沿用原话、交互和限制，关键目标不清时才追问。用户只想讨论时先讨论。
 
-## 创作一份可以继续修改的源码
+## 取得一次工程
 
-- 用户已经描述清楚时直接创作。否则先问希望玩家第一下做什么。用一句话交代开始画面、操作反馈、目标和重试方式。
-- 先用 `python3 tools/creator.py list` 查看已有作品。新作在 `ideas/` 中使用独立英文文件名，运行 `python3 tools/creator.py new my-play` 可生成空骨架。已有作品保留原路径，编辑前留好可恢复版本。只有明确要求改编示例时才复制示例。不要依赖旧飞行模板。
-- 实现 `play_init` 和 `play_tick`。使用 [SDK 接口表](../docs/sdk.md)，按时间差更新，避免阻塞。至少完成一轮可操作的流程。涉及语音、联网或存储先核对能力，未提供接口时说明缺口。
-- 先审查代码，再运行 `python3 tools/creator.py check ideas/my-play.c`。将命令中的 my-play 换成实际作品名。主机检查通过后运行 `python3 workbuddy.py ideas/my-play.c`，用终端输出的地址打开页面。已有同一作品的进程时按[新手指南](../WORKBUDDY.md)处理。源码会在作者电脑上原生执行，只运行可信内容。
+1. 没有工程时，由助手在作者的工作目录运行 `git clone https://github.com/AICookie-Go/AICookie-Demoday.git`。没有 Git 可用[源码 ZIP](https://github.com/AICookie-Go/AICookie-Demoday/archive/refs/heads/main.zip)。使用新的子目录，不覆盖同名文件或已有工程。网络不通就优先用作者提供的可信离线包。
+2. 确认根目录含 `workbuddy.py`、`AGENTS.md` 和 `tools/creator.py`。记录实际提交号或 ZIP 摘要。遇到旧版或仅有个人源码，先保留原件，按匹配版本在旁边准备工程。
+3. 进入本地工程，明确读取 README.md 入口表和 AGENTS.md。按本地版本操作。首次检查 Python 3.9+、C11 编译器和浏览器，使用 `python3 tools/creator.py doctor`（Windows 可用 `py -3`）。复用现有工具，只补缺项。系统安装需要授权时，说明用途和影响。普通试玩无需登录、绑定设备、全局安装技能或配置 ESP-IDF。
 
-## 交给作者试玩
+## 交给本地工程
 
-核对开始状态、至少一个有效输入、得分或状态变化，以及完成与重开。改动后继续使用同一源码，重新编译并复核原页面的新变化。无法操作浏览器就提供地址，注明哪些没有核验。
+按本地规则完成一版可操作的作品。打开原工作台，验证一次输入和反馈，告诉作者源码在哪、怎么玩、哪些未验证。不能操作浏览器时给出实际启动地址，标明交互待验。默认不上传、不发布、不操作设备。
 
-简短汇报作品路径、源码 SHA-256 前 12 位、按键、实测结果和未测内容。默认停在本机。只在作者需要固件时查看 [M1 工程要求](../tools/m1_play/README.md)。不要默认上传源码、提交 Git、更改设备、申请发布或发送作品。
+下一次直接打开同一工程，说“继续改……”或“再做一个……”。无需重复本指南。

@@ -1,14 +1,18 @@
 # 仓库结构与维护边界
 
-[给创作者的说明](../README.md) · [AI 入口](../create/index.md) · [接口表](sdk.md)
+[给创作者的说明](../README.md) · [本地协作](../AGENTS.md) · [接口表](sdk.md)
 
 ## 从一份作者源码出发
 
 以接星星为例。作者把原作复制到 `ideas/my-star.c`，AI 只改这一份。电脑和 M1 工程都消费这份文件，显示、按键、声音的底层实现由各自宿主提供。根目录的 ESP-IDF 工程可以独立构建，供研究 LVGL 和设备组件。
 
 ```text
-创作需求 → create/index.md → AGENTS.md → skills/m1-create/
-                                     ↓
+没有工程 → create/index.md → 获取一次工程
+已有工程 → README.md + AGENTS.md
+            ├─ 小改 → 指定作品与变更
+            ├─ 新建或大改 → skills/m1-create/ + play.h
+            └─ 扩展 → docs/sdk.md + 对应工程组件
+
                         ideas/my-star.c + play.h
                            ├─ workbuddy.py + host/ → 本地 C 程序 → 浏览器
                            └─ tools/m1_play/ + 外部 M1 SDK → 独立应用候选
@@ -20,7 +24,7 @@
 
 | 层次 | 已有内容 | 扩展时如何处理 |
 | --- | --- | --- |
-| 创作者入口 | [README](../README.md)、[WORKBUDDY](../WORKBUDDY.md)、[AI 指令](../create/index.md) | 人看起步和例子，AI 看任务顺序。所有分发渠道引用同一入口 |
+| 创作者入口 | [README](../README.md)、[WORKBUDDY](../WORKBUDDY.md)、[首次指南](../create/index.md) | 仅首次获取工程时读指南。继续开发以本地版本为准 |
 | 作品 | [示例](../examples/README.md)、[模板](../templates/README.md)、[素材](../assets/README.md) | 个人作品留在 ideas。通用示例经授权后加入 examples，补上操作和用例 |
 | API | [play.h](../tools/m1_play/open/play.h)、[运行模块](../main/play_runtime/README.md) | 先写清输入、输出、耗时、内存和缺失时的行为。扩展能力并单独测试 |
 | 宿主 | [本地入口](../workbuddy.py)、[M1 适配器](../tools/m1_play/open/game0_main.c) | 时间、按键位、色序等必须可对照。硬件实现不写进作者文件 |

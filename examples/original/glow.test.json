@@ -1,0 +1,15 @@
+[
+  {"ms": 0, "text": ["LIGHT ALL", "00"]},
+  {"ms": 20, "keys": ["A"], "text": ["01"]},
+  {"ms": 40, "keys": ["UP"]},
+  {"ms": 60, "keys": ["LEFT"]},
+  {"ms": 80, "keys": ["A"], "text": ["02"]},
+  {"ms": 100, "keys": ["DOWN"]},
+  {"ms": 120},
+  {"ms": 140, "keys": ["DOWN"]},
+  {"ms": 160, "keys": ["RIGHT"]},
+  {"ms": 180},
+  {"ms": 200, "keys": ["RIGHT"]},
+  {"ms": 220, "keys": ["A"], "text": ["YOU WIN!", "03"]},
+  {"ms": 240, "keys": ["B"], "text": ["LIGHT ALL", "00"]}
+]

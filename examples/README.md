@@ -1,17 +1,27 @@
-# 三个单文件玩法
+# 按能力找示例
 
-想看一段 C 能做什么，先选一个例子。每个文件都独立实现 [play.h](../tools/m1_play/open/play.h) 的 `play_init` 和 `play_tick`。在仓库根目录运行一条命令即可。本机需要 Python 3.9+、C 编译器和浏览器，无需 ESP-IDF 或设备。程序直接在本机执行，只运行已审查的可信源码。
+每个例子是一个独立的 C 文件，复用同一份 [play.h](../tools/m1_play/open/play.h)。新建作品时只参考需要的逻辑，保留当前工程的硬件初始化和作者已有的设计。
 
-| 作品 | 从根目录运行 | 试一试 | 可以学到什么 |
-| --- | --- | --- | --- |
-| [画板](original/ink.c) | `python3 workbuddy.py examples/original/ink.c` | 点按方向键留下轨迹，A 切换颜色，B 清空 | 保存位置和当前颜色，只提交变动的小区域 |
-| [九宫格点灯](original/glow.c) | `python3 workbuddy.py examples/original/glow.c` | 方向键移动，A 翻转当前格和相邻格，B 重来 | 用 9 个二进制位表示灯的状态，按一次只计一步 |
-| [接星星](original/falling_star.c) | `python3 workbuddy.py examples/original/falling_star.c` | 按住左右键移动篮子，漏三颗结束，A 重开 | 用毫秒差累积位移，更新新旧位置，处理得分、难度和结算 |
+| 想复用的能力 | 示例和代码位置 | 最小验证 |
+| --- | --- | --- |
+| 工具、计时、暂停恢复 | [秒表](original/stopwatch.c) 的 `advance` 独立处理时间差，`draw_dial` 分区更新 | A 启动，运行时 B 不清零。A 暂停后再按 A 续计，暂停时 B 清零。[用例](original/stopwatch.test.json) |
+| 按键边沿、状态切换 | [点灯](original/glow.c) 的 `cross` 与 `play_tick` 用 9 位记录灯光，单次按下计一步 | A、上、左、A、下、下、右、右、A 后胜利，共 03 步。B 重置。[用例](original/glow.test.json) |
+| 绘图、颜色和局部刷新 | [画板](original/ink.c) 的 `tile` 画 6×6 色块，只提交变化区域 | 右移一格，A 换色，B 清空后回到中心。[用例](original/ink.test.json) |
+| 连续移动、碰撞、计分与结算 | [接星星](original/falling_star.c) 的 `play_tick` 按经过时间累计位移，`reset_game` 重置状态 | 左右键移动，接住一颗加一分，漏三颗结束，A 重开。[用例](original/falling_star.test.json) |
 
-**可复现的小测试**　点灯初始选中正中。依次按 A、上、左、A、下、下、右、右、A。按规则，这三次翻转应使九盏灯全亮，出现 `YOU WIN!` 且步数为 03。按 B 应回到 00。这里给出的是源码推导的预期，实际验收请记录所测版本和画面。
+## 看一份示例
 
-## 把想法交给 AI
+从仓库根目录执行。Windows 将 `python3` 换成 `py -3`。本机需要 Python 3.9+、C11 编译器，打开工作台还需要浏览器。只运行已审查的可信源码。两个命令可独立使用。
 
-> 在 ideas/ 下新建一个独立的专注计时器。A 开始或暂停，B 归零。每完成一分钟，画一片新叶子并响一声。暂停时不计时。先把每分钟缩短为五秒做测试，验证后恢复原时长。
+```sh
+python3 tools/creator.py test examples/original/stopwatch.c
+python3 workbuddy.py examples/original/stopwatch.c
+```
 
-让 AI 按 [原创玩法说明](../skills/m1-create/SKILL.md) 写新文件，保留示例原件。每次修改都要重新运行对应源码。用 Ctrl+C 结束自己的预览，再在同一端口加 `--no-open` 启动，可沿用原页。端口被其他程序占用时用 `--port 0` 并打开新地址。Windows 把 `python3` 换成 `py -3`。更多操作见 [WorkBuddy 指南](../WORKBUDDY.md)。
+第一条检查[本机行为](../docs/development/behavior-tests.md)，第二条打开浏览器。其他作品将文件名替换为 `glow.c`、`ink.c` 或 `falling_star.c`。
+
+## 从示例改编
+
+指定改编时用 `python3 tools/creator.py new my-watch --from-example stopwatch`。这只复制源码。按新需求另写 `ideas/my-watch.test.json`，保留原例。普通新作从[空骨架](../templates/original/play.c)开始，续改直接看原文件。
+
+需要存档、网络、语音、AI 或传感器时，先看[能力和待接入项](../docs/sdk.md)。新增示例应包含源码、实际依赖、可复用部分、最小操作和预期结果。只有样例数据时说明数据来源，不能据此宣称设备或云服务已接通。

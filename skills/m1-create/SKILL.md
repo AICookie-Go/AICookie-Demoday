@@ -1,11 +1,11 @@
 ---
 name: m1-create
-description: 作者描述新的 AICookie 游戏或互动工具，或想继续改自己的作品时，编写独立 C 文件，用本地源码验证实际交互。
+description: 作者要新建 AICookie 游戏、互动工具或大幅调整交互时使用。小修改只需当前源码和相关接口。
 ---
 
 # 从一句想法做出可操作的作品
 
-[创作入口](../../create/index.md) / [工程规则](../../AGENTS.md) / [本机使用指南](../../WORKBUDDY.md)
+适用于新作或大改。已有工程沿用当前版本。操作范围遵循[工程规则](../../AGENTS.md)。
 
 ## 先确定第一轮体验
 
@@ -13,8 +13,8 @@ description: 作者描述新的 AICookie 游戏或互动工具，或想继续改
 
 ## 只改这份作品
 
-1. 从仓库根目录运行 `python3 tools/creator.py doctor` 和 `python3 tools/creator.py list`，确认已有作品。新作使用 `ideas/<slug>.c`，例如 `ideas/light-box.c`。新建前先检查同名文件，用 `python3 tools/creator.py new light-box` 创建骨架。继续创作时沿用作者指定的源码，先看当前版本并保留可恢复副本。`ideas/` 默认被 Git 忽略，单看 Git 状态找不到全部作品。
-2. 读 [play.h](../../tools/m1_play/open/play.h)，包含 `#include "play.h"`，实现 `play_init` 和 `play_tick`。按需参考 [点灯](../../examples/original/glow.c)、[画板](../../examples/original/ink.c) 或 [接星星](../../examples/original/falling_star.c)。保持原例可用，独立设计布局、规则和反馈。
+1. 首次准备环境、换机器或工具出错时才运行 `python3 tools/creator.py doctor`，已有本次结果就复用。需要确认作品名时运行 `python3 tools/creator.py list`。新作使用 `ideas/<slug>.c`，例如 `ideas/light-box.c`。新建前先检查同名文件，用 `python3 tools/creator.py new light-box` 创建骨架。继续创作时沿用作者指定的源码，先看当前版本并保留可恢复副本。`ideas/` 默认被 Git 忽略，单看 Git 状态找不到全部作品。
+2. 读 [play.h](../../tools/m1_play/open/play.h)，包含 `#include "play.h"`，实现 `play_init` 和 `play_tick`。按需要复用的能力查[示例索引](../../examples/README.md)，只取相关逻辑。保持原例可用，独立设计布局、规则和反馈。
 3. 画布为 320×240，原点在左上。初始化时画完整首屏。之后用 `rect`、`text` 绘制，用 `present(x,y,w,h)` 提交合法的变化区域，同时覆盖移动物体的新旧位置。文字限 ASCII，短音用 `tone`。静止时无需反复提交。
 4. `play_tick(ms, held, pressed)` 接收启动后的毫秒数与按键掩码。单次动作判断 `pressed & KEY_A`，连续移动判断 `held & KEY_LEFT`。用时间差控制节奏，保留小数位移或使用定点数，避免高刷新率下逐帧取整造成停滞。
 5. 回调内不阻塞，不直接操作 GPIO、网络、文件系统或系统命令，不创建后台任务。需要扩展能力时先说明所需的平台接口。
@@ -23,13 +23,15 @@ description: 作者描述新的 AICookie 游戏或互动工具，或想继续改
 
 `workbuddy.py` 编译并执行本机原生代码，没有隔离沙箱。检查源码及其包含文件，只运行可信内容。确认 Python 3.9+ 和本机 C 编译器可用，缺项看 [play-setup](../play-setup/SKILL.md)。
 
-以下命令以刚创建的作品为例，替换为实际文件名。先做主机检查，通过后再启动试玩。
+给新作品补一个[最小行为用例](../../docs/development/behavior-tests.md)，覆盖首次输入与预期变化，按需求补暂停、失败或重新开始。当前回放不能表达的行为给出手动验收步骤。按需求验证，禁止为通过测试篡改预期。
+
+以下命令中的文件名按实际作品替换。有同名用例时 `test` 已含编译，无需再跑 `check`。只需编译时用 `check`。
 
 ```sh
-python3 tools/creator.py check ideas/light-box.c
+python3 tools/creator.py test ideas/light-box.c
 python3 workbuddy.py ideas/light-box.c
 ```
 
 在 Windows 可将 `python3` 换为 `py -3`。保持进程运行，使用终端实际返回的本机地址。修改后只重启自己已核实的预览进程，复用标签页时加 `--no-open`，核对页面已更新。端口被其他工程占用时加 `--port 0`。
 
-验证首屏、第一次操作、完成或失败、重来。交付源码路径、源码 SHA-256 前 12 位、按键、实际变化与未测项。无法操控浏览器时只报告已完成的编译或启动，提供终端地址，不把监听端口当试玩通过。默认停在本机，只有作者提出固件需求时才转 [play-build](../play-build/SKILL.md)。
+按作品目的验证首屏和关键动作，工具类按输入、结果和恢复验证。交付源码路径、源码 SHA-256 前 12 位、按键、实际变化与未测项。无法操控浏览器时只报告已完成的编译或启动，提供终端地址，不把监听端口当试玩通过。默认停在本机，只有作者提出固件需求时才转 [play-build](../play-build/SKILL.md)。

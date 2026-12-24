@@ -1,14 +1,15 @@
 # AI 开发指南
 
-[创作入口](../../create/index.md) · [工程规则](../../AGENTS.md) · [WorkBuddy 与本机使用](../../WORKBUDDY.md) · [技能索引](../../skills/README.md)
+[首次获取工程](../../create/index.md) · [工程规则](../../AGENTS.md) · [WorkBuddy 与本机使用](../../WORKBUDDY.md) · [技能索引](../../skills/README.md)
 
 ## 先识别本次的源码和目标
 
-在作者选择的本地目录工作。Git 项目先看 `git status --short --branch`，ZIP 工程直接检查文件。再用 `python3 tools/creator.py list` 检查 `ideas/`，该目录的作品默认不在 Git 跟踪范围内。已有作品先备份再修改，不覆盖同名文件。只读与当前任务匹配的仓库内技能，无需全局安装。
+在作者选择的本地目录工作。Git 项目先看 `git status --short --branch`，ZIP 工程直接检查文件。作品不明确时才用 `python3 tools/creator.py list` 检查 `ideas/`，该目录的作品默认不在 Git 跟踪范围内。已有作品先备份再修改，不覆盖同名文件。只读与当前任务匹配的仓库内技能，无需全局安装。
 
 | 作者的需求 | 源码和接口 | 负责的流程 |
 |---|---|---|
-| 从创意开始、改已有作品、快速试玩 | `ideas/<slug>.c` 和 [play.h](../../tools/m1_play/open/play.h) | [m1-create](../../skills/m1-create/SKILL.md) |
+| 小改已有作品 | 先读指定源码和最近变化 | 按[本地规则](../../AGENTS.md)验证受影响的行为 |
+| 新建作品或大幅调整交互 | `ideas/<slug>.c` 和 [play.h](../../tools/m1_play/open/play.h) | [m1-create](../../skills/m1-create/SKILL.md) |
 | 只改已有双轨飞行示例的标题或关卡 | [关卡校验逻辑](../../tools/m1_play/flow.py) | [m1-flight](../../skills/m1-flight/SKILL.md) |
 | 维护根目录 LVGL 练习或组件 | [构建入口](../../main/CMakeLists.txt) 和同版头文件 | [play-develop](../../skills/play-develop/SKILL.md) |
 | 构建同一份源码的 M1 独立应用 | 已验证的作品源码和匹配的 [M1 配套工程](../../tools/m1_play/README.md) | [play-build](../../skills/play-build/SKILL.md) |
@@ -43,6 +44,7 @@
 
 | 项目 | 有效证据 |
 |---|---|
+| [作品行为回放](behavior-tests.md) | 指定源码与用例的摘要、逐帧输入和绘制断言 |
 | 本机源码试玩 | 本机程序启动、浏览器实际画面与按键反馈 |
 | 主机测试 | 执行的测试、输入与结果。可用 `python3 -m unittest discover -s tools/m1_play` 核对仓库已有用例，新作品需另测 |
 | 固件构建 | 目标、工具版本、实际产物类型、大小和摘要 |
