@@ -28,6 +28,10 @@ python3 tools/creator.py handoff ideas/my-star.c
 
 换电脑时请单独备份自己的源码、同名 `.test.json` 用例、素材与说明，再准备同版仓库。下载官方 ZIP 无法找回作者保存在本机的作品。
 
+## 第一次准备电脑
+
+告诉 AI「请按仓库的环境配置教程检查这台电脑，只准备源码试玩需要的工具，完成后继续刚才的作品」。已有工具可以复用。需要安装时按提示确认系统权限，助手负责复查。没有 Python 也能按 [Mac 和 Windows 教程](docs/development/engineering/environment-setup.md)开始。
+
 ## 自己跑一遍
 
 首次试玩需要 Python 3.9+、本机 C 编译器和现代浏览器。macOS 可用 Xcode 命令行工具，Linux 可用 GCC，Windows 可尝试 MinGW-w64 GCC，把示例的 `python3` 换为 `py -3`。Windows 的完整交互流程仍待实机验证。不需要账号、设备、ESP-IDF 或额外的 npm 包。
@@ -56,4 +60,4 @@ python3 workbuddy.py ideas/my-star.c
 
 ## 满意后再考虑掌机
 
-原试玩窗口的设备按钮会显示说明。本机源码试玩没有产生可安装固件。下一步要用同一份源码，加上对应版本的 [M1 开发套件](tools/m1_play/README.md)生成独立应用候选。设备安装和公开发布均单独确认。没有正式环境时请保留源码，继续本地开发。
+原试玩窗口的设备按钮会显示说明。本机源码试玩没有产生可安装固件。可以让助手用同一份源码[单独生成应用 BIN，或预览已有 BIN](tools/m1_play/README.md)。本版正式 [M1 SDK 与固件预览工具](sdk/README.md)待补齐，不用自己寻找三个路径。设备安装和公开发布均单独确认。没有正式环境时请保留源码，继续本地开发。

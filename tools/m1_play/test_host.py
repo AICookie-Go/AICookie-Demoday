@@ -4,13 +4,15 @@ import sys
 import unittest
 from pathlib import Path
 from urllib.error import HTTPError
-from urllib.request import Request, urlopen
+from urllib.request import ProxyHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
 class HostTest(unittest.TestCase):
     def test_preview(self):
+        # Tests talk only to the child on loopback, including on machines with a system proxy.
+        local = build_opener(ProxyHandler({}))
         for name in ("ink", "glow"):
             cmd = [sys.executable, "workbuddy.py", f"examples/original/{name}.c", "--no-open"]
             with subprocess.Popen(cmd + ["--port", "0"], stdout=subprocess.PIPE, cwd=ROOT) as proc:
@@ -21,20 +23,20 @@ class HostTest(unittest.TestCase):
                                           cwd=ROOT, capture_output=True, timeout=10)
                     self.assertNotEqual(busy.returncode, 0)
                     for asset in ("", "preview.js", "m1-front.png"):
-                        with urlopen(url + asset, timeout=3) as response:
+                        with local.open(url + asset, timeout=3) as response:
                             self.assertGreater(len(response.read()), 500)
                     with self.assertRaises(HTTPError) as denied:
-                        urlopen(Request(url+"tick", b"0 0 0 1"), timeout=3)
+                        local.open(Request(url+"tick", b"0 0 0 1"), timeout=3)
                     self.assertEqual(denied.exception.code, 403)
 
-                    with urlopen(url+"instance", timeout=3) as r:
+                    with local.open(url+"instance", timeout=3) as r:
                         instance = r.read().decode()
 
                     def tick(key=0, reset=0, page="first", version=instance):
                         req = Request(url+"tick", f"10 {key} {key} {reset}".encode(),
                                       {"Origin": url.rstrip("/"), "X-Preview": "1",
                                        "X-Page": page, "X-Instance": version})
-                        with urlopen(req, timeout=3) as response:
+                        with local.open(req, timeout=3) as response:
                             return response.read()
                     with self.assertRaises(HTTPError) as stale:
                         tick(reset=1, version="previous")

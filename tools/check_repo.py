@@ -9,11 +9,14 @@
 import os
 import re
 import sys
+from urllib.parse import unquote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Markdown 相对链接/图片：[text](path) 或 ![alt](path)
 LINK_RE = re.compile(r'!?\[[^\]]*\]\(([^)]+)\)')
+HTML_LINK_RE = re.compile(r'<(?:a|img)\s[^>]*?(?:href|src)="([^"]+)"', re.I)
+HEADING_RE = re.compile(r'^#{1,6}[ \t]+(.+?)$', re.M)
 CODE_PATH_RE = re.compile(r'`((?:tools|main|templates|docs|skills|examples|create)/[^ `<>{}*]+\.(?:sh|py|c|h|md|json|yml))`')
 SKIP_DIRS = {'.git', 'build', 'managed_components', 'node_modules', '__pycache__', 'ideas', '.venv', 'private', '.run', 'dist'}
 
@@ -26,6 +29,15 @@ def iter_md():
                 yield os.path.join(base, f)
 
 
+def has_heading(path, anchor):
+    # The creator routes use plain headings in both English and Chinese.
+    with open(path, encoding="utf-8") as f:
+        headings = HEADING_RE.findall(f.read())
+    return unquote(anchor) in {
+        re.sub(r"[^\w -]", "", title.strip().lower()).replace(" ", "-") for title in headings
+    }
+
+
 def check_links():
     bad = 0
     for path in iter_md():
@@ -36,17 +48,18 @@ def check_links():
             print(f'  读取失败 {path}: {e}')
             bad += 1
             continue
-        for m in LINK_RE.finditer(text):
+        for m in [*LINK_RE.finditer(text), *HTML_LINK_RE.finditer(text)]:
             target = m.group(1).strip()
-            # 跳过外链、锚点、绝对路径
-            if target.startswith(('http://', 'https://', 'mailto:', '#', '/')):
+            # 跳过外链与绝对路径，核对仓库内的普通标题锚点
+            if target.startswith(('http://', 'https://', 'mailto:', '/')):
                 continue
-            target = target.split('#')[0].strip()
-            if not target:
-                continue
-            resolved = os.path.normpath(os.path.join(rel_dir, target))
+            filename, _, anchor = target.partition('#')
+            resolved = os.path.normpath(os.path.join(rel_dir, unquote(filename))) if filename else path
             if not os.path.exists(resolved):
                 print(f'  [失效] {os.path.relpath(path, ROOT)} -> {target}')
+                bad += 1
+            elif anchor and resolved.endswith('.md') and not has_heading(resolved, anchor):
+                print(f'  [失效章节] {os.path.relpath(path, ROOT)} -> {target}')
                 bad += 1
         for match in CODE_PATH_RE.finditer(text):
             target = match.group(1)

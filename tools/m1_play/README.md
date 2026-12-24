@@ -1,4 +1,4 @@
-# WorkBuddy 原创玩法
+# M1 独立应用构建与固件预览
 
 在已配置的工作区直接描述要做的事情，例如「做一个九宫格点灯谜题，方向键移动，A 翻转当前灯和上下左右四盏灯，全部点亮获胜，B 重开」。用户只需描述想法。Agent 按 [m1-create](../../skills/m1-create/SKILL.md) 编写独立的 C 文件，负责状态、规则、布局、按键和反馈。工程提供显示、短音、输入、时间和构建入口。
 
@@ -11,25 +11,63 @@
 - `flow.py` 对候选文件检查的槽位上限是 `0x260000`（2,490,368 字节）。[平台说明](../../docs/platform/内容包格式与上架.md)中的四槽方案预算为 2,400,000 字节。槽位能容纳文件不代表符合发布预算。交付前要核对实际 SDK、分区表、Launcher 和平台的全部约束。
 - 逐项验证按键映射、首启确认、正常退出并返回 Launcher、异常恢复。当前 [M1 适配器](open/game0_main.c)及第四槽临时测试都不能证明这些条件已满足。未核验前只保留候选。
 
-## 固件环境配置
+## 按目标准备环境
 
-默认使用 skills/m1-create。复用现有 ESP-IDF 6.0.1 环境和 Python 3。需要以下本机环境变量，使用绝对路径。
+从仓库根目录运行，Windows 可用 `py -3` 代替 `python3`，新入口无需 Bash。首次使用或缺工具时查[环境指南](../../docs/development/engineering/environment-setup.md)。本版已提供检查和入口，[正式套件](../../sdk/README.md)待补齐。预检缺项返回 2，先看各项的 `status`、`detail` 和 `next`。无需手填三个路径。
 
-|变量|指向|
-|---|---|
-|M1_KIT|团队提供的四槽 M1 工程，含 game0 配置、game_sdk、partitions.csv，要求提供局部刷新 game_display_flush_rect 和已验证的 staging 实现|
-|M1_PANEL|aicookie 主仓库 870d3a6 或兼容版本的 firmware/emulator/s3_simulator.py|
-|M1_RUNTIME|配套 aicookie-web 的 proto/assets/emu 目录|
-|M1_OUTPUT|可选，默认在用户主目录下的 .aicookie/plays 保存独立工程，须在仓库外|
-|M1_PREVIEW_PORT|可选，默认 56997。已打开原页签时设置 M1_REUSE_TAB=1，启动后刷新该页签|
+| 目标 | 检查命令 | 只依赖 |
+| --- | --- | --- |
+| 构建候选 | `python3 tools/m1_play/flow.py doctor --target build` | Python、匹配的 ESP-IDF 6.0.1 与 S3 工具、[四槽 SDK](../../sdk/m1/README.md)和组件 |
+| 预览候选 | `python3 tools/m1_play/flow.py doctor --target preview` | Python、[面板与运行时](../../sdk/preview/README.md)。只预览不用检查 IDF |
+| 同时诊断 | `python3 tools/m1_play/flow.py doctor` | 检查两组，仅用于完整诊断。缺预览工具不影响上面的独立构建 |
+
+`FOUND` 表示结构预检或工具检查通过，不代表源码已经编译或板型已经适配。正式 SDK 待提供时保留本机试玩。若只有旧 SDK，先报缺少的能力，勿自动修改其源码。面板及 SDK 会执行本地代码，只使用可信版本。
+
+## 三种用法
+
+文件名换成作者实际确认的源码或应用。三种方式按需选一种，避免反复出包。
+
+### 只生成 BIN
+
+对照已试玩的源码摘要。只检查构建环境，不要求预览面板。若构建工具缺失，按[环境技能](../../skills/play-setup/SKILL.md)补齐后从这里继续。
 
 ```sh
-bash tools/m1_play/create.sh --source "$PWD/ideas/my_play.c"
+python3 tools/m1_play/flow.py build --source ideas/light-box.c
 ```
 
-只有调整旧关卡时才运行 `bash tools/m1_play/create.sh "COOKIE DODGE" "0011011010100101"`。
+### 预览已有 BIN
 
-预览先生成 app-only BIN，启动原模拟器服务并核对下载字节。输出目录、URL 和 SHA-256。默认请求打开系统浏览器。若端口已有旧服务，请仅停止确认属于自己工程的服务。构建失败可查输出目录，首次下载组件可能耗时。
+确认是来源可信的 M1 独立应用。只检查面板和运行时，不需要源码、编译器或设备。缺少配套工具时保留原 BIN，见[预览套件](../../sdk/preview/README.md)。
+
+```sh
+python3 tools/m1_play/flow.py preview --bin "/path/to/authored_play.bin" --open
+```
+
+### 构建并预览
+
+```sh
+python3 tools/m1_play/flow.py build --source ideas/light-box.c --preview --open
+```
+
+- 默认工程放在用户目录 `.aicookie/plays/` 下。每次生成独立目录，保持原 SDK 和作品不变。首次编译可能下载组件。输出 `build-report.json`，包含作品源码摘要（独立 C 作品）、分区表摘要、目标、镜像路径、大小和 SHA-256。构建日志留在工程内。不要照原始日志中的通用整机写入提示烧录。
+- 验证 ESP32-S3 应用结构、校验和及摘要，拒绝已知练习工程。结构通过仍须核对来源、板型和 Launcher。组合任务在构建成功后才检查面板。预览失败时保留原文件和报告，修复后运行第二条即可。
+- 默认尝试 56997，忙时选择其他可用端口，不关闭原源码试玩。可用 `--port 0` 自动选端口。仅需服务地址时省略 `--open`。回读 `/device/app` 和本地 BIN 摘要一致后输出地址。网页首屏和按键仍需观察。独立预览的日志和摘要另存，不给原工程写入设备验收许可。
+- 旧命令 `bash tools/m1_play/create.sh --source "$PWD/ideas/light-box.c"` 仍为组合任务。可在 `--source` 前加 `--build-only`。只有指定原双轨飞行示例时才用 `bash tools/m1_play/create.sh "COOKIE DODGE" "0011011010100101"`，另需原工程的 profile、启动、电池、配置、存储、IMU 和日志接口。
+
+<details>
+<summary>维护者调试时如何覆盖位置</summary>
+
+优先级为显式参数、当前进程的环境变量、仓库内默认路径。仅对已知可信的兼容安装使用覆盖。环境变量需绝对路径，错误覆盖不会自动退回其他版本。
+
+| 参数 | 可选环境变量 | 默认位置 |
+| --- | --- | --- |
+| `--kit` | `M1_KIT` | `sdk/m1/` |
+| `--panel` | `M1_PANEL` | `sdk/preview/panel/s3_simulator.py` |
+| `--runtime` | `M1_RUNTIME` | `sdk/preview/emu/` |
+
+`M1_OUTPUT` 可选仓库外输出父目录，`M1_PREVIEW_PORT` 可选预览端口。脚本兼容 `M1_REUSE_TAB=1`，此时不自动开页。端口变更后以实际输出地址为准。
+
+</details>
 
 ## 颜色约定
 

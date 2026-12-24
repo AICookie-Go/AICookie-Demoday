@@ -5,7 +5,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import re
 import shutil
 import subprocess
 import sys
@@ -13,44 +12,25 @@ import tempfile
 import time
 
 import new_play
+from idf_env import VERSION, resolve_idf
 from verify_firmware import CONFIG, check_config, verify, write_report
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = CONFIG["esp_idf"]
 PATH_NOTE = ("当前工程路径含空格或非英文字符。如果 Xtensa 报 specs 文件不存在，请另存至英文无空格路径。"
              if " " in str(ROOT) or not str(ROOT).isascii() else "")
 CC = os.environ.get("CC") or next((cc for cc in ("cc", "clang", "gcc") if shutil.which(cc)), None)
 
 
-def environment():
-    env = os.environ.copy()
-    if not env.get("IDF_PATH"):
-        raise ValueError(f"未激活 ESP-IDF，请打开已配置 {VERSION} 的终端")
-    idf = Path(env["IDF_PATH"]).resolve()
-    cli = idf / "tools/idf.py"
-    if not cli.is_file():
-        raise ValueError("IDF_PATH 无效，找不到 tools/idf.py")
-    venv = env.get("IDF_PYTHON_ENV_PATH")
-    python = Path(venv) / ("Scripts/python.exe" if os.name == "nt" else "bin/python") if venv else Path(sys.executable)
-    cmd = [str(python), str(cli)]
-    actual = subprocess.check_output(cmd + ["--version"], env=env, text=True, stderr=subprocess.STDOUT)
-    if not re.search(r"ESP-IDF v" + re.escape(VERSION) + r"(?:-dirty)?(?:\s|$)", actual):
-        raise ValueError(f"需要 ESP-IDF {VERSION}，当前 {actual.strip()}")
-    for tool in ("xtensa-esp32s3-elf-gcc", "cmake", "ninja"):
-        if not shutil.which(tool):
-            raise ValueError(f"缺少 {tool}，请检查已激活的 IDF 环境")
-    return cmd, env
-
-
-def doctor():
+def doctor(activate=False):
     try:
-        environment()
+        _, env = resolve_idf(activate=activate)
         status, detail = "AVAILABLE", VERSION
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
-        status, detail = "NOT RUN", str(exc)
+        status, detail, env = "NOT RUN", str(exc), {}
     return {"python": sys.version.split()[0], "project_kind": CONFIG["kind"], "target": CONFIG["target"],
             "entry": new_play.entry()[1][2], "host_c_compiler": shutil.which(CC) if CC else None,
             "path_note": PATH_NOTE,
+            "idf_path": env.get("IDF_PATH"), "idf_tools_path": env.get("IDF_TOOLS_PATH"),
             "expected_idf": VERSION, "practice_build": status, "idf": detail, "m1_installable": False,
             "workbuddy": "python3 workbuddy.py --help", "device_tests": "NOT RUN"}
 
@@ -79,7 +59,7 @@ def build(sim=False):
     info = identity()
     if PATH_NOTE:
         print(PATH_NOTE, file=sys.stderr)
-    cmd, env = environment()
+    cmd, env = resolve_idf()
     folder = ROOT / ("build-sim" if sim else "build")
     sdkconfig = ROOT / ("sdkconfig.sim" if sim else "sdkconfig.s3")
     defaults = [ROOT / "sdkconfig.defaults"]
@@ -170,7 +150,8 @@ def run_tests():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("doctor", "list", "reset", "test"):
+    commands.add_parser("doctor").add_argument("--activate", action="store_true", help="只为本次检查复用本机 ESP-IDF 环境")
+    for name in ("list", "reset", "test"):
         commands.add_parser(name)
     for name in ("init", "select"):
         commands.add_parser(name).add_argument("name")
@@ -178,7 +159,7 @@ def main():
     commands.add_parser("verify").add_argument("directory", type=Path, nargs="?", default=ROOT / "build")
     args = parser.parse_args()
     if args.command == "doctor":
-        print(json.dumps(doctor(), ensure_ascii=False, indent=2))
+        print(json.dumps(doctor(args.activate), ensure_ascii=False, indent=2))
     elif args.command == "list":
         new_play.show()
     elif args.command in ("init", "select"):

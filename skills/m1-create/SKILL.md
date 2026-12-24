@@ -13,7 +13,7 @@ description: 作者要新建 AICookie 游戏、互动工具或大幅调整交互
 
 ## 只改这份作品
 
-1. 首次准备环境、换机器或工具出错时才运行 `python3 tools/creator.py doctor`，已有本次结果就复用。需要确认作品名时运行 `python3 tools/creator.py list`。新作使用 `ideas/<slug>.c`，例如 `ideas/light-box.c`。新建前先检查同名文件，用 `python3 tools/creator.py new light-box` 创建骨架。继续创作时沿用作者指定的源码，先看当前版本并保留可恢复副本。`ideas/` 默认被 Git 忽略，单看 Git 状态找不到全部作品。
+1. 首次准备环境、换机器或工具出错时按[环境技能](../play-setup/SKILL.md)检查本机，已有本次结果就复用。需要确认作品名时运行 `python3 tools/creator.py list`。新作使用 `ideas/<slug>.c`，例如 `ideas/light-box.c`。新建前先检查同名文件，用 `python3 tools/creator.py new light-box` 创建骨架。继续创作时沿用作者指定的源码，先看当前版本并保留可恢复副本。`ideas/` 默认被 Git 忽略，单看 Git 状态找不到全部作品。
 2. 读 [play.h](../../tools/m1_play/open/play.h)，包含 `#include "play.h"`，实现 `play_init` 和 `play_tick`。按需要复用的能力查[示例索引](../../examples/README.md)，只取相关逻辑。保持原例可用，独立设计布局、规则和反馈。
 3. 画布为 320×240，原点在左上。初始化时画完整首屏。之后用 `rect`、`text` 绘制，用 `present(x,y,w,h)` 提交合法的变化区域，同时覆盖移动物体的新旧位置。文字限 ASCII，短音用 `tone`。静止时无需反复提交。
 4. `play_tick(ms, held, pressed)` 接收启动后的毫秒数与按键掩码。单次动作判断 `pressed & KEY_A`，连续移动判断 `held & KEY_LEFT`。用时间差控制节奏，保留小数位移或使用定点数，避免高刷新率下逐帧取整造成停滞。

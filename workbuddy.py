@@ -100,12 +100,13 @@ def main():
     parser.add_argument("--port", type=int, default=56997)
     parser.add_argument("--no-open", action="store_true")
     args = parser.parse_args()
-    cc = shutil.which(os.getenv("CC", "cc")) or shutil.which("clang") or shutil.which("gcc")
+    cc = (shutil.which(os.environ["CC"]) if os.getenv("CC") else
+          shutil.which("cc") or shutil.which("clang") or shutil.which("gcc"))
     if not cc or not args.source.is_file() or args.source.suffix != ".c":
         parser.error("需要本机 C 编译器和可信的 .c 文件，见 WORKBUDDY.md")
     with tempfile.TemporaryDirectory() as tmp:
         exe = Path(tmp) / ("play.exe" if os.name == "nt" else "play")
-        subprocess.run([cc, "-std=c11", "-O2", "-I", str(ROOT / "open"),
+        subprocess.run([os.path.abspath(cc), "-std=c11", "-O2", "-I", str(ROOT / "open"),
                         str(HOST / "driver.c"), str(args.source.resolve()),
                         "-o", str(exe), "-lm"], check=True, cwd=tmp)
         try:

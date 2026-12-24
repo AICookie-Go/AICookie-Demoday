@@ -44,3 +44,9 @@ private/
 game_sdk/
 .run/
 dist/
+
+# Only the reviewed, redistributable kit belongs in the SDK tree.
+!/sdk/m1/game_sdk/
+!/sdk/m1/game0/dependencies.lock
+!/sdk/preview/emu/boot/bootloader.bin
+!/sdk/preview/emu/boot/partition-table.bin

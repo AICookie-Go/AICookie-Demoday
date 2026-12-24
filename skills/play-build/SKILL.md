@@ -7,15 +7,19 @@ description: 按项目类型区分 AICookie 源码试玩、根目录 LVGL 练习
 
 先核对[工程规则](../../AGENTS.md)、当前源码和目标。仅需要试玩时，走 [m1-create](../m1-create/SKILL.md)。`workbuddy.py` 生成临时主机程序，不生成掌机 BIN。
 
-## 正式 M1 目标
+## M1 独立应用
 
-仅在作者明确需要固件且本地具备匹配的 SDK 与配套工具时，按 [M1 工程指南](../../tools/m1_play/README.md) 构建。核对指向的源码就是已试玩的文件。下面的示例需替换为实际路径。
+先按[环境技能](../play-setup/SKILL.md)检查本次目标，复用已有结果。核对源码与已试玩的版本一致，保留个人修改。按 [M1 工程指南](../../tools/m1_play/README.md)选择下表的一条命令，替换实际文件名。Windows 用 `py -3`。
 
-```sh
-bash tools/m1_play/create.sh --source "$PWD/ideas/light-box.c"
-```
+| 需求 | 命令 |
+| --- | --- |
+| 只要应用 BIN | `python3 tools/m1_play/flow.py build --source ideas/light-box.c` |
+| 出包并预览 | `python3 tools/m1_play/flow.py build --source ideas/light-box.c --preview --open` |
+| 已有可信 M1 应用 | `python3 tools/m1_play/flow.py preview --bin "实际应用.bin" --open` |
 
-记录实际工程目录、目标、版本、独立应用镜像的文件大小与 SHA-256。配套条件不足时保留源码并列出缺项。不要从其他工程复制引脚、分区、设备备份或系统数据。不要把构建、文件校验或网页加载成功写成正式设备验收。
+仅缺预览件时继续独立构建。组合命令若在预览阶段失败，先核对并保留已生成的 BIN 和 build-report.json。补齐面板后直接用同一 BIN 预览。不要重复构建、覆盖原工程或停止源码试玩。
+
+报告源码与 BIN 的 SHA-256、目标、路径、大小、实际加载与输入反馈。未进编译要说明阻塞，未观察到页面要写明。禁止使用根目录练习镜像代替 M1，禁止按 IDF 的通用烧录提示写整机。设备安装与发布另需授权。
 
 ## 根目录 LVGL 练习目标
 

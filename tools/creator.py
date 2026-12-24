@@ -19,8 +19,59 @@ API = HOST / "open/play.h"
 
 
 def compiler():
-    return (shutil.which(os.environ.get("CC", "cc")) or
-            shutil.which("clang") or shutil.which("gcc"))
+    # Keep CC selection in sync with workbuddy.py. Never hide a broken override.
+    cc = (shutil.which(os.environ["CC"]) if os.getenv("CC") else
+          shutil.which("cc") or shutil.which("clang") or shutil.which("gcc"))
+    return os.path.abspath(cc) if cc else None
+
+
+# No user code is included or executed by doctor.
+PROBE = """#include <stdint.h>
+#include <stdio.h>
+_Static_assert(__STDC_VERSION__ >= 201112L, "C11 required");
+int main(void) {
+    uint32_t n = 42;
+    printf("AICookie %u", (unsigned)n);
+    return 0;
+}
+"""
+
+
+def probe_compiler(cc):
+    result = dict(compile="NOT RUN", link="NOT RUN", run="NOT RUN")
+    if not cc:
+        result["detail"] = ("CC 指定的编译器不可用，请核对路径或在当前终端清除 CC" if os.getenv("CC")
+                            else "未找到本机 C11 编译器，请准备 Clang 或 GCC")
+        return result
+    stage = "compile"
+    try:
+        # macOS may have placeholders that launch an installer on first use.
+        if sys.platform == "darwin" and cc in ("/usr/bin/cc", "/usr/bin/clang", "/usr/bin/gcc"):
+            if subprocess.run(["/usr/bin/xcode-select", "-p"], capture_output=True, timeout=10).returncode:
+                raise ValueError("请先检查 Xcode 命令行工具及开发者目录")
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            src, obj = folder / "probe.c", folder / "probe.o"
+            exe = folder / ("probe.exe" if os.name == "nt" else "probe")
+            src.write_text(PROBE, encoding="ascii")
+            for stage, command, artifact in (
+                ("compile", [cc, "-std=c11", "-O2", "-c", src, "-o", obj], obj),
+                ("link", [cc, obj, "-o", exe, "-lm"], exe),
+                ("run", [exe], None),
+            ):
+                proc = subprocess.run(command, cwd=tmp, capture_output=True, stdin=subprocess.DEVNULL,
+                                      timeout=5 if stage == "run" else 30)
+                if proc.returncode:
+                    detail = proc.stderr.decode(errors="replace").strip()[-500:]
+                    raise ValueError(f"退出码 {proc.returncode} {detail}".strip())
+                if artifact and (not artifact.is_file() or not artifact.stat().st_size):
+                    raise ValueError(f"命令返回成功但未生成有效的 {artifact.name}")
+                if stage == "run" and proc.stdout != b"AICookie 42":
+                    raise ValueError("C11 探针运行结果不匹配")
+                result[stage] = "PASS"
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        result.update({stage: "FAIL"}, detail=str(error))
+    return result
 
 
 def describe(path):
@@ -196,8 +247,12 @@ def main():
     required = [API, ROOT / "workbuddy.py", ROOT / "templates/original/play.c",
                 *[HOST / "host" / x for x in ("driver.c", "preview.js", "index.html", "m1-front.png")]]
     missing = [f.relative_to(ROOT).as_posix() for f in required if not f.is_file()]
-    return dict(python=sys.version.split()[0], cc=compiler(), missing=missing,
-                local_requirements_found=bool(sys.version_info >= (3, 9) and compiler() and not missing),
+    cc = compiler()
+    probe = probe_compiler(cc)
+    ready = sys.version_info >= (3, 9) and not missing and probe["run"] == "PASS"
+    return dict(python=sys.version.split()[0], python_path=sys.executable, cc=cc, missing=missing,
+                probe=probe, local_requirements_found=ready,
+                next="检查可信作品并试玩" if ready else "见 docs/development/engineering/environment-setup.md",
                 browser="NOT RUN", firmware="NOT RUN", device="NOT RUN")
 
 

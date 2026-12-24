@@ -1,6 +1,6 @@
 # 遇到问题
 
-先在包含 workbuddy.py 的目录运行 `python3 tools/creator.py doctor`。Windows 使用 `py -3`。根据遇到问题的阶段查看对应说明。
+首次准备电脑请看[分系统环境配置](../docs/development/engineering/environment-setup.md)，缺 Python 也可以开始。已有环境时在工程根目录按目标诊断。
 
 | 现象 | 处理方法 |
 | --- | --- |

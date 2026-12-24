@@ -1,5 +1,7 @@
 # 创作者接口清单
 
+[M1 SDK 交付位置与当前状态](../sdk/README.md) · [按目标准备环境](development/engineering/environment-setup.md)
+
 ## 根据需求选开发方式
 
 | 开发方式 | 已有入口 | 对应边界 |
