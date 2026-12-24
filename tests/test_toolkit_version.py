@@ -11,6 +11,23 @@ HISTORY = ROOT / "iterations"
 
 
 class ToolkitVersionTests(unittest.TestCase):
+    def test_maintenance_can_resume_from_either_entry(self):
+        for name in ("README.md", "AGENTS.md"):
+            self.assertIn("](iterations/README.md#当前接力)", (ROOT / name).read_text(encoding="utf-8"))
+        index = (HISTORY / "README.md").read_text(encoding="utf-8")
+        for name in ("GOAL.md", "PLAN.md", "WORKLOG.md"):
+            self.assertIn(f"]({name})", index)
+        current = index.split("## 当前接力\n", 1)[1].split("\n## ", 1)[0]
+        for field in ("目前做到哪里", "唯一在推进的目标", "下一步", "怎么算通过", "阻塞与可继续项"):
+            self.assertRegex(current, rf"(?m)^\| {field} \| \S.+ \|$")
+        self.assertIn("](PLAN.md#", current)
+        version = (HISTORY / "VERSION").read_text(encoding="ascii").strip()
+        self.assertIn(f"v{version}", current)
+        self.assertIn(f"](v{version}.md)", (HISTORY / "PLAN.md").read_text(encoding="utf-8"))
+        log = (HISTORY / "WORKLOG.md").read_text(encoding="utf-8")
+        self.assertIn(f"v{version}", log)
+        self.assertIn("下一步", log.rsplit("\n## ", 1)[-1])
+
     def test_offline_version_matches_readme_changelog_and_record(self):
         version = (HISTORY / "VERSION").read_text(encoding="ascii").strip()
         self.assertRegex(version, r"^\d+\.\d+\.\d+$")

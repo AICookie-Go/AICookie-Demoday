@@ -10,7 +10,7 @@
   <a href="#我从哪里开始">找到起点</a> ·
   <a href="examples/README.md">试玩示例</a> ·
   <a href="docs/README.md">开发文档</a> ·
-  <a href="iterations/README.md">版本记录</a>
+  <a href="#仓库建设与版本计划">建设与版本计划</a>
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@
 | 在自己的掌机上使用，或分享作品 | [安装与发布条件](docs/platform/README.md) · [真机验收](docs/development/release/交付与验收.md) |
 | 扩展原生工程或贡献经验 | [架构](docs/architecture.md) · [组件](components/README.md) · [贡献指南](.github/CONTRIBUTING.md) |
 
-> **当前版本 [v0.1.0](iterations/v0.1.0.md)** 支持本机源码试玩。正式 M1 出包和已有 BIN 预览各有独立的检查工具，[板级 SDK 和固件预览套件](sdk/README.md)尚未随仓提供。
+> **当前版本 [v0.1.1](iterations/v0.1.1.md)** 支持本机源码试玩。正式 M1 出包和已有 BIN 预览各有独立的检查工具，[板级 SDK 和固件预览套件](sdk/README.md)尚未随仓提供。
 
 ## 复制给 AI
 
@@ -114,6 +114,18 @@ M1 面向 ESP32-S3，320 × 240 横屏，使用方向键和实体按键。硬件
 ## 文档索引
 
 [全部文档](docs/README.md) · [AI 规则](AGENTS.md) · [开发指南](docs/development/README.md) · [接口](docs/sdk.md) · [交付与验收](docs/development/release/README.md)
+
+## 仓库建设与版本计划
+
+我们希望作者能从一句想法开始，在电脑上试玩，换一个助手也能接着改，最后把确认过的版本带到掌机。**每次集中改好一条使用路径，保留可复现的旧版本。**
+
+**接手维护时先看[当前接力](iterations/README.md#当前接力)**，再核对工作目录与最近的验证记录。即使没有上次的聊天，也能知道接下来做什么、怎样算完成。做个人作品可以跳过本节。
+
+| 想知道什么 | 从哪里看 |
+| --- | --- |
+| 为什么这样设计，哪些基础要保留 | [仓库建设目标与分工](iterations/GOAL.md) |
+| 先做什么，后做什么，怎么验收 | [版本路线图](iterations/PLAN.md#版本路线图) · [逐项计划](iterations/PLAN.md#逐项维护清单) |
+| 上次做到了哪一步，还有什么没验证 | [接力记录](iterations/WORKLOG.md) · [各版改动与下载](iterations/README.md#版本档案) |
 
 ## 帮助与贡献
 
