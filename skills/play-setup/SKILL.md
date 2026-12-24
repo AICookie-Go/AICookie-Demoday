@@ -1,24 +1,19 @@
 ---
 name: play-setup
-description: 首次使用、换机、首次准备 M1 或工具失效时，按目标发现、复用、按授权补齐并验证环境。已正常工作的日常续改跳过。
+description: 首次准备、换机、明确要求检查或工具报错时，只处理该任务缺少的环境。已有可用环境的日常续改跳过。
 ---
 
-# 准备环境并恢复原任务
+# 按任务准备环境
 
-读[工程规则](../../AGENTS.md)。确认当前目录、操作系统、架构、终端和本地或远程执行位置。保留已有作品和其他工具版本。只读[环境教程](../../docs/development/engineering/environment-setup.md)中本次目标、系统和故障对应的章节。已有本次有效结果就复用。
+从当前请求和已有文件选**一行**。只读对应教程。目标已经明确就不要再问。先确认本机或远程、系统、架构和当前终端，复用本次检查结果。避免扫描整盘或修改全局配置。
 
-| 作者的目标 | 由助手执行 | 判断依据 |
+| 当前任务 | 读取与检查 | 什么时候结束 |
 | --- | --- | --- |
-| 本机源码试玩 | macOS 或 Linux 用 `bash tools/setup-host.sh`，Windows 用 `powershell -NoProfile -File .\tools\setup-host.ps1`。Python 已就绪也可直接执行 `python3 tools/creator.py doctor` | `local_requirements_found` 为真且探针编译、链接、运行都通过。浏览器首屏和输入另验 |
-| M1 出包 | `python3 tools/m1_play/flow.py doctor --target build` | 仓库内 SDK 与 ESP-IDF 分开检查。只检查到版本、目录或配置文件都不等于构建通过 |
-| 预览已有 M1 BIN | `python3 tools/m1_play/flow.py doctor --target preview` | 面板和运行时均通过预检。跳过 IDF。实际加载另验 |
-| 根工程练习 | `python3 tools/aicookie.py doctor --activate` | 仅适用于练习工程，禁止拿练习包代替 M1 |
+| 电脑试玩、主机回放或续改缺工具 | [电脑试玩环境](../../docs/development/engineering/host-setup.md) · Bash 或 PowerShell 入口可在没有 Python 时启动 | C11 探针通过后回到原文件。试玩现有示例不新建，小改不重走首次流程 |
+| 首次 M1 出包、构建环境异常 | [固件环境准备](../../docs/development/engineering/environment-setup.md) · `doctor --target build` | 确认构建 SDK 与 IDF。原请求包含出包才继续[构建与测试](../../docs/development/engineering/build-and-test.md#生成独立应用) |
+| 预览现有 BIN 受阻 | [固件预览](../../docs/development/engineering/simulator-testing.md#预览已有-bin) · `doctor --target preview` | 只处理面板和运行时，恢复后使用原 BIN |
+| 仅准备 IDF 或维护根目录练习 | [单独检查 IDF](../../docs/development/engineering/environment-setup.md#单独检查-esp-idf) | 只说明该工具链状态，不推断 M1 就绪 |
 
-Windows 上用已验证的 `py -3` 或 Python 解释器替换 `python3`。缺少 Python 时由助手按教程准备，先查已有安装和系统占位命令。仅要求诊断时不安装、不改配置。
-
-## 怎样处理缺项
-
-1. 优先复用。PATH 缺命令时检查本机安装记录及标准目录。M1 命令会在子进程中复用 IDF，避免在另一个已退出的终端中单独激活。不扫描整个磁盘。
-2. M1 先核对仓库内 [SDK](../../sdk/README.md) 和实际版本。默认不需要环境变量。旧覆盖失效时仅在本次调用取消。官方套件尚未交付时明确报告缺项，保留源码试玩，避免为受阻的构建先下载数 GB 的工具。不要让用户提供三条绝对路径，也不要给旧 SDK 打补丁。
-3. 缺少公开工具时，说明来源、影响及必要权限。按现有授权选择教程中的安装方式并执行，尽量只请用户处理系统弹窗。只补缺项，保留已有版本、缓存和代理。断网后按教程恢复，遇到权限阻塞说明所需的最小操作。不得索取私密凭据、设备备份或私有 SDK。
-4. 同一目标重新检查。通过后主动回到原作品，试玩走[原创技能](../m1-create/SKILL.md)，构建或预览走[构建技能](../play-build/SKILL.md)。只缺面板时保留独立出包能力。分开报告环境、源码试玩、固件和真机结果。
+- **仅诊断**时报告检查结果及可行的修复方式后停止。仅准备环境时复验后停止，不启动作品或生成固件。
+- **需要安装**时只补缺项，先说明来源、影响和必要授权。保留其他版本和代理。不得索要凭据、设备备份、私仓路径，或把未发布套件的问题转给创作者。
+- **恢复任务**时只回到刚才中断的地方。不要重新进入本技能，不为解决一个步骤重复执行已经通过的步骤。分别报告已完成、受阻和未验证的部分。

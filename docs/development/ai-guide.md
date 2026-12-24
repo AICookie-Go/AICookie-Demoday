@@ -4,7 +4,7 @@
 
 ## 先识别本次的源码和目标
 
-在作者选择的本地目录工作。Git 项目先看 `git status --short --branch`，ZIP 工程直接检查文件。作品不明确时才用 `python3 tools/creator.py list` 检查 `ideas/`，该目录的作品默认不在 Git 跟踪范围内。已有作品先备份再修改，不覆盖同名文件。只读与当前任务匹配的仓库内技能，无需全局安装。
+在作者选择的本地目录工作。Git 项目先看 `git status --short --branch`，ZIP 工程直接检查文件。仅在处理作品源码且作品不明确时用 `python3 tools/creator.py list` 检查 `ideas/`，该目录的作品默认不在 Git 跟踪范围内。已有作品先备份再修改，不覆盖同名文件。只读与当前任务匹配的仓库内技能，无需全局安装。
 
 | 作者的需求 | 源码和接口 | 负责的流程 |
 |---|---|---|
@@ -12,11 +12,13 @@
 | 新建作品或大幅调整交互 | `ideas/<slug>.c` 和 [play.h](../../tools/m1_play/open/play.h) | [m1-create](../../skills/m1-create/SKILL.md) |
 | 只改已有双轨飞行示例的标题或关卡 | [关卡校验逻辑](../../tools/m1_play/flow.py) | [m1-flight](../../skills/m1-flight/SKILL.md) |
 | 维护根目录 LVGL 练习或组件 | [构建入口](../../main/CMakeLists.txt) 和同版头文件 | [play-develop](../../skills/play-develop/SKILL.md) |
-| 构建同一份源码的 M1 独立应用 | 已验证的作品源码和匹配的 [M1 配套工程](../../tools/m1_play/README.md) | [play-build](../../skills/play-build/SKILL.md) |
+| 只准备固件环境 | [环境准备](engineering/environment-setup.md) | [play-setup](../../skills/play-setup/SKILL.md)，报告环境后结束 |
+| 构建 M1 独立应用 | 选定源码和[构建与测试](engineering/build-and-test.md) | [play-build](../../skills/play-build/SKILL.md)，缺项再看环境页 |
+| 直接预览已有 BIN | 只核对镜像和[预览套件](../../sdk/preview/README.md) | [预览已有 BIN](engineering/simulator-testing.md#预览已有-bin)，无需重建 |
 
 **两种固件不可混用。** 根目录的 LVGL 练习使用 ESP-IDF 6.0.1 和 `bash tools/build_all.sh`。它不会把 `ideas/` 下的源码构建成正式 M1 应用，产物不能安装到正式 M1。
 
-## 先完成一次有反馈的操作
+## 创作与试玩时先完成一次有反馈的操作
 
 向作者简要说明首屏、第一次输入、成功或失败的判断、重来方式。已有明确要求时直接实现。游戏要让玩家能看清目标，工具要让使用者能确认结果并撤销或重试。下面是可以直接核对的例子。
 

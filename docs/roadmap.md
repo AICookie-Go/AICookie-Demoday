@@ -36,7 +36,7 @@
 | [R03 素材保护](../tools/sim_press_demo.sh) | **已有**　两个按键工具已按次创建输出子目录 | 补同名图片、并发和中断的目录保护回归 | 2 |
 | [R04 按键越界](../main/landscape_ui.c) | **已有**　根示例用方向键判断，测试覆盖 AUX2 | 保留八键边界回归，实机映射另验 | 4 |
 | [R05 空目录获取](../README.md) | **本轮**　复制框移除默认玩法。首次指南先问意图再获取工程 | 实测无 Git、同名目录、断网离线包与备用来源 | 1 |
-| [R06 环境准备](../tools/creator.py) | **本轮**　新增[分平台准备与复验](development/engineering/environment-setup.md)、原生预检、C11 运行检查和已有 IDF 复用 | 用全新 Mac 与 Windows 实测缺项安装、弱网恢复和换助手续改 | 2 |
+| [R06 环境准备](../tools/creator.py) | **本轮**　分开[电脑试玩](development/engineering/host-setup.md)和[固件环境](development/engineering/environment-setup.md)、原生预检、C11 运行检查和已有 IDF 复用 | 用全新 Mac 与 Windows 实测缺项安装、弱网恢复和换助手续改 | 2 |
 | [R07 增量构建](../tools/aicookie.py) | **部分**　根工程复用构建目录并校验配置指纹 | 定量检查冷暖构建、换目标与作品隔离，M1 分开评估 | 5 |
 | [R08 源码即时试玩](../workbuddy.py) | **部分**　本机 C 试玩、同端口重连、源码摘要已有 | 核对页面加载的作品版本和首次有效输入，记录热改耗时 | 1 |
 | [R09 同源正式交付](../tools/m1_play/README.md) | **联调**　已拆分构建与预览，默认查[仓库内 SDK 与面板](../sdk/README.md)，正式文件待提供 | 收到同版套件后，用干净 ZIP 验证应用 BIN、预览、Launcher 和真机 | 2、5 |

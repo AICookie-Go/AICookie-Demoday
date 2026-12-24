@@ -8,7 +8,7 @@
 <p align="center">
   <a href="#复制给-ai">开始创作</a> ·
   <a href="examples/README.md">试玩示例</a> ·
-  <a href="docs/development/engineering/environment-setup.md">环境配置</a> ·
+  <a href="#我从哪里开始">找到起点</a> ·
   <a href="docs/sdk.md">开发接口</a> ·
   <a href="docs/README.md">全部文档</a>
 </p>
@@ -25,24 +25,18 @@
 
 ## 我从哪里开始
 
-从你现在这一步开始。有工程就先打开原文件夹，告诉 AI 想做的事。下面每行都可以单独使用。
+按现在想做的事选一行。已有作品就打开原工程，直接说要改什么。
 
-| 我现在的情况 | 可以直接对 AI 说 | 该看哪里 · 做到哪一步 |
-| --- | --- | --- |
-| 第一次来，还没想好 | “先陪我选个点子。” | [首次引导](create/index.md) · 先聊想法，选定前不下载工程 |
-| 先想玩一玩 | “打开接星星，告诉我怎么玩。” | [试玩示例](examples/README.md) · 用现有作品体验按键，不改原例 |
-| 有了一个点子 | “做个倒计时，最后三秒让屏幕闪一下。” | [复制给 AI](#复制给-ai) · [新作流程](skills/m1-create/SKILL.md) · 拿到源码和试玩地址 |
-| 正在改作品 | “只把倒计时改成 30 秒，保留其他操作。” | [续改规则](AGENTS.md#本地作品) · 保留原稿，只验证改动 |
-| 想再做一件 | “新做个计分板，别动我的倒计时。” | [新建作品](skills/m1-create/SKILL.md) · 两件作品分别保存 |
-| 换了 AI 或电脑 | “接着改这份作品，先确认版本。” | [交接与备份](WORKBUDDY.md#换一个-ai-继续改) · 核对源码，再从原进度继续 |
-| 要加硬件功能 | “想用麦克风控制角色，先查能不能做。” | [接口与硬件](docs/sdk.md) · 说明现有能力和要补的驱动 |
-| 已经玩满意了 | “用刚才那版生成 M1 应用 BIN。” | [独立构建](tools/m1_play/README.md#只生成-bin) · 核对 SDK，出包无需面板 |
-| 手里已有 BIN | “直接预览这份固件。” | [固件预览](tools/m1_play/README.md#预览已有-bin) · 核对镜像，跳过编译 |
-| 准备上机 | “列出这版的真机验收步骤。” | [设备检查](skills/play-device-test/SKILL.md) · 确认板型和版本，安装另行授权 |
+| 我想…… | 从这里开始 |
+| --- | --- |
+| 在电脑上试玩一个现成的作品 | [挑选示例](examples/README.md) · [电脑试玩环境](docs/development/engineering/host-setup.md) |
+| 用 AI 做个新作品 | [复制创作指令](#复制给-ai) · [新手教程](WORKBUDDY.md) · [AI 开发指南](docs/development/ai-guide.md) |
+| 接着改，或换一个助手 | [继续修改](WORKBUDDY.md#如何改第二版) · [交接原作](WORKBUDDY.md#换一个-ai-继续改) |
+| 准备编译环境，生成 M1 应用 BIN | [环境准备](docs/development/engineering/environment-setup.md) · [构建与测试](docs/development/engineering/build-and-test.md) |
+| 直接预览手里的 BIN | [固件预览](docs/development/engineering/simulator-testing.md#预览已有-bin) · [预览套件](sdk/preview/README.md) |
+| 扩展硬件能力或参与开发 | [接口能力](docs/sdk.md) · [硬件指南](docs/hardware-design/README.md) · [贡献代码](.github/CONTRIBUTING.md) |
 
-**遇到问题了？** [电脑环境没配好](docs/development/engineering/environment-setup.md) · [无法下载仓库](docs/offline.md) · [改了却没变](skills/play-debug/SKILL.md) · [缺少 M1 套件](sdk/README.md) · [其他问题](.github/SUPPORT.md)
-
-**当前版本**支持本机源码试玩。掌机出包和固件预览的入口已分开，正式 SDK、面板和运行时仍待补齐。缺哪项，只暂停依赖它的那一步。
+**本机试玩已可用。** 正式 M1 SDK 和固件预览套件待补齐。首次出包先查环境，已准备好可直接构建。已有 BIN 预览无需重新编译。
 
 ## 复制给 AI
 
@@ -51,7 +45,7 @@
 ```text
 请帮我创作 AICookie 作品。已有工程请读本地 README.md 入口表和 AGENTS.md，保留我的修改。
 没有工程请先读 https://raw.githubusercontent.com/AICookie-Go/AICookie-Demoday/main/create/index.md
-如果我还没说想做什么，先问我。按需要准备环境，先在本机试玩。
+如果我还没说想做什么，先问我。只走当前任务对应的流程。新作品先在本机试玩。
 ```
 
 **试试做一个「心算十秒」的小游戏。** 按 A 开始倒数，屏幕暗下来后开始默数，再按一次 A，看看自己离 10 秒差多少。按 B 重来。
@@ -102,8 +96,8 @@ python3 workbuddy.py examples/original/stopwatch.c
 | 到了这一步 | 怎样知道结果可信 |
 | --- | --- |
 | 玩法、交互和画面 | [源码试玩](WORKBUDDY.md)打开目标版本，实际按一次键，看到预期变化 |
-| 构建独立应用 BIN | [构建报告](tools/m1_play/README.md#只生成-bin)记录同一份源码的版本、产物路径、大小和 SHA-256 |
-| 预览已有 BIN | [面板](sdk/preview/README.md)返回的镜像与输入一致，再看实际页面和按键响应 |
+| 构建独立应用 BIN | [构建报告](docs/development/engineering/build-and-test.md#核对本次结果)记录同一份源码的版本、产物路径、大小和 SHA-256 |
+| 预览已有 BIN | [面板](docs/development/engineering/simulator-testing.md#预览已有-bin)返回的镜像与输入一致，再看实际页面和按键响应 |
 
 > [!IMPORTANT]
 > 根目录 LVGL 工程用于练习。M1 Launcher 需要匹配板型的独立应用 BIN，不能用练习镜像或整机固件替代。安装、推送和公开发布都要单独确认。
@@ -140,7 +134,7 @@ python3 workbuddy.py examples/original/stopwatch.c
 | 主题 | 入口 |
 | --- | --- |
 | AI 协作 | [AGENTS.md](AGENTS.md) · [开发指南](docs/development/ai-guide.md) · [按任务选技能](skills/README.md) |
-| 工程与验证 | [环境准备](docs/development/engineering/environment-setup.md) · [作品测试](docs/development/behavior-tests.md) · [构建与测试](docs/development/engineering/build-and-test.md) |
+| 工程与验证 | [作品测试](docs/development/behavior-tests.md) · [固件与工程](docs/development/engineering/README.md) · [离线包](docs/offline.md) · [故障诊断](skills/play-debug/SKILL.md) |
 | 硬件与平台 | [规格说明](docs/hardware-design/specifications.md) · [开发接口](docs/sdk.md) · [交付规范](docs/platform/README.md) |
 | 经验与协作 | [经验库](docs/reference/README.md) · [贡献指南](.github/CONTRIBUTING.md) · [迭代计划](docs/roadmap.md) · [变更记录](docs/CHANGELOG.md) |
 

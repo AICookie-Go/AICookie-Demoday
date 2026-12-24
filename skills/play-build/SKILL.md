@@ -1,37 +1,23 @@
 ---
 name: play-build
-description: 按项目类型区分 AICookie 源码试玩、根目录 LVGL 练习构建与正式 M1 固件，核对产物及验证证据。
+description: 从指定作品源码生成 M1 独立应用 BIN，或按明确请求验证根目录练习固件。仅试玩、续改、诊断环境或预览现有 BIN 时跳过。
 ---
 
-# 构建与验证
+# 构建与交付
 
-先核对[工程规则](../../AGENTS.md)、当前源码和目标。仅需要试玩时，走 [m1-create](../m1-create/SKILL.md)。`workbuddy.py` 生成临时主机程序，不生成掌机 BIN。
+## 先判断有没有必要构建
 
-## M1 独立应用
+- **已有 BIN，只想预览**　直接按[固件预览](../../docs/development/engineering/simulator-testing.md#预览已有-bin)核对已有镜像，无需作品源码。
+- **已有作品，只想在电脑上看效果**　用 `python3 workbuddy.py "实际作品.c"` 打开可信的原文件，不创建新作品。
+- **只要求准备或检查**　按[环境技能](../play-setup/SKILL.md)中匹配的一行执行后结束。
 
-先按[环境技能](../play-setup/SKILL.md)检查本次目标，复用已有结果。核对源码与已试玩的版本一致，保留个人修改。按 [M1 工程指南](../../tools/m1_play/README.md)选择下表的一条命令，替换实际文件名。Windows 用 `py -3`。
+## 从源码生成 M1 应用
 
-| 需求 | 命令 |
-| --- | --- |
-| 只要应用 BIN | `python3 tools/m1_play/flow.py build --source ideas/light-box.c` |
-| 出包并预览 | `python3 tools/m1_play/flow.py build --source ideas/light-box.c --preview --open` |
-| 已有可信 M1 应用 | `python3 tools/m1_play/flow.py preview --bin "实际应用.bin" --open` |
+1. 确认创作者选定的源码与预期版本，保留当前修改。有可用环境时直接读[构建与测试](../../docs/development/engineering/build-and-test.md#生成独立应用)。首次准备、换机或报缺项时才转[环境准备](../../docs/development/engineering/environment-setup.md#先检查现有环境)，解决后从本步继续。
+2. 根据请求选择只构建或构建并预览。缺预览工具不影响构建。只出包时不启动面板。
+3. [核对本次结果](../../docs/development/engineering/build-and-test.md#核对本次结果)。交付本次工程、源码摘要、应用 BIN 路径、目标、大小和摘要。若预览失败，保留已成功的产物，使用原 BIN 恢复。不把旧包当作本次结果。
+4. 到用户请求的阶段结束，明确未执行的项目。练习包不得代替 M1，构建和预览均不包含安装、推送或发布授权。
 
-仅缺预览件时继续独立构建。组合命令若在预览阶段失败，先核对并保留已生成的 BIN 和 build-report.json。补齐面板后直接用同一 BIN 预览。不要重复构建、覆盖原工程或停止源码试玩。
+## 仅在明确维护 LVGL 根工程时
 
-报告源码与 BIN 的 SHA-256、目标、路径、大小、实际加载与输入反馈。未进编译要说明阻塞，未观察到页面要写明。禁止使用根目录练习镜像代替 M1，禁止按 IDF 的通用烧录提示写整机。设备安装与发布另需授权。
-
-## 根目录 LVGL 练习目标
-
-仅用于练习工程和组件验证。匹配的 ESP-IDF 版本为 6.0.1，目标为 ESP32-S3。先根据 [play-setup](../play-setup/SKILL.md) 核对环境，再按任务选择命令。
-
-```sh
-bash tools/validate.sh --static
-bash tools/build_all.sh
-```
-
-前者运行仓库检查及主机测试，后者构建根目录工程并核对架构。保留匹配版本的 ELF、MAP 与日志以便排错。**该工程的独立应用和合并镜像均为练习产物，不可上传创作者中心或安装到正式 M1。**
-
-## 交接
-
-使用 [AI 开发指南](../../docs/development/ai-guide.md) 的验证记录格式。构建任务在交付本机结果后结束，设备测试和发布均须另有明确请求。
+依照[根目录练习与仓库检查](../../docs/development/engineering/build-and-test.md#根目录练习与仓库检查)执行匹配目标的命令，保留报告与同版 ELF、MAP。练习镜像不用于 M1。

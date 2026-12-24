@@ -68,7 +68,7 @@ class HostSetupTests(unittest.TestCase):
                                   cwd=tmp, env={"PATH": tmp}, capture_output=True, timeout=10)
             self.assertEqual(proc.returncode, 2, proc.stderr)
             self.assertIn(b"Python 3.9+", proc.stderr)
-            self.assertIn(b"environment-setup.md", proc.stderr)
+            self.assertIn(b"host-setup.md", proc.stderr)
 
     @unittest.skipUnless(os.name == "posix" and shutil.which("bash"), "Bash bootstrap")
     def test_bootstrap_runs_doctor_and_propagates_its_status(self):

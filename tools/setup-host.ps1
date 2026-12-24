@@ -22,5 +22,5 @@ foreach ($name in 'py.exe', 'python.exe', 'python3.exe') {
         }
     }
 }
-[Console]::Error.WriteLine('No usable Python 3.9+ found. Check PATH and installed versions. See docs/development/engineering/environment-setup.md')
+[Console]::Error.WriteLine('No usable Python 3.9+ found. Check PATH and installed versions. See docs/development/engineering/host-setup.md')
 exit 2

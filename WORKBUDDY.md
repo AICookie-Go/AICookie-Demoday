@@ -30,7 +30,7 @@ python3 tools/creator.py handoff ideas/my-star.c
 
 ## 第一次准备电脑
 
-告诉 AI「请按仓库的环境配置教程检查这台电脑，只准备源码试玩需要的工具，完成后继续刚才的作品」。已有工具可以复用。需要安装时按提示确认系统权限，助手负责复查。没有 Python 也能按 [Mac 和 Windows 教程](docs/development/engineering/environment-setup.md)开始。
+告诉 AI「请按仓库的电脑试玩环境教程检查这台电脑，只准备源码试玩需要的工具，完成后继续刚才的作品」。已有工具可以复用。需要安装时按提示确认系统权限，助手负责复查。没有 Python 也能按 [Mac 和 Windows 教程](docs/development/engineering/host-setup.md)开始。
 
 ## 自己跑一遍
 
@@ -60,4 +60,4 @@ python3 workbuddy.py ideas/my-star.c
 
 ## 满意后再考虑掌机
 
-原试玩窗口的设备按钮会显示说明。本机源码试玩没有产生可安装固件。可以让助手用同一份源码[单独生成应用 BIN，或预览已有 BIN](tools/m1_play/README.md)。本版正式 [M1 SDK 与固件预览工具](sdk/README.md)待补齐，不用自己寻找三个路径。设备安装和公开发布均单独确认。没有正式环境时请保留源码，继续本地开发。
+原试玩窗口的设备按钮会显示说明。本机源码试玩没有产生可安装固件。第一次需要应用 BIN 时看[环境准备](docs/development/engineering/environment-setup.md)。已配置就直接[构建与测试](docs/development/engineering/build-and-test.md)。手上有 BIN 时直接[预览固件](docs/development/engineering/simulator-testing.md#预览已有-bin)。本版正式 [M1 SDK 与固件预览工具](sdk/README.md)待补齐，不用自己寻找三个路径。设备安装和公开发布均单独确认。没有正式环境时请保留源码，继续本地开发。

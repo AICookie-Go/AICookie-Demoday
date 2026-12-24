@@ -2,7 +2,7 @@
 # Run with bash even if a ZIP extraction drops executable permissions.
 set -eu
 tools=$(cd -- "$(dirname -- "$0")" && pwd)
-guide="$tools/../docs/development/engineering/environment-setup.md"
+guide="$tools/../docs/development/engineering/host-setup.md"
 system=$(uname -s)
 if [[ "$system" = Linux && ( -n "${WSL_DISTRO_NAME:-}" || "$(uname -r)" = *[Mm]icrosoft* ) ]]; then
   system="Linux (WSL)"

@@ -13,16 +13,19 @@ README 的复制框只供创作者使用，不递归执行。不自动更新仓�
 | 修改原有双轨飞行关卡 | [m1-flight](skills/m1-flight/SKILL.md)，其他飞行创意按新作处理 |
 | 加资源、语音、联网、存储或传感器 | 查[能力表](docs/sdk.md)和实际实现，区分现成接口、测试数据和待开发能力 |
 | 原生工程、第三方 SDK、组件或 LVGL | [工程技能](skills/play-develop/SKILL.md)及对应组件。单文件约束仅适用于快速创作 |
-| 首次准备、换机、工具异常 | [环境技能](skills/play-setup/SKILL.md)，按目标查[环境教程](docs/development/engineering/environment-setup.md)，由助手执行授权范围内的补缺和复验 |
-| 生成 M1 BIN，或构建并预览 | [构建技能](skills/play-build/SKILL.md)，先按目标检查。构建不依赖面板。优先使用[随仓库交付的套件](sdk/README.md)，缺件时不要要求作者搜集三个路径 |
-| 已有 BIN，只做预览 | 直接读[预览入口](tools/m1_play/README.md#预览已有-bin)，跳过 SDK 和编译，不要求作者提供源码 |
+| 试玩示例或已有作品 | 直接用[已有文件](examples/README.md#看一份示例)。首次或缺工具才查[电脑试玩环境](docs/development/engineering/host-setup.md)。不新建作品，不读固件教程 |
+| 只准备或诊断 M1 构建环境 | [环境技能](skills/play-setup/SKILL.md) → [固件环境](docs/development/engineering/environment-setup.md)。按诊断或安装的实际授权执行，报告结果即停 |
+| 从选定源码生成 M1 BIN | [构建技能](skills/play-build/SKILL.md) → [构建与测试](docs/development/engineering/build-and-test.md)。首次或缺项才查[环境准备](docs/development/engineering/environment-setup.md)。只有明确要求预览时才继续预览 |
+| 只预览已有 BIN | 直接去[固件预览](docs/development/engineering/simulator-testing.md#预览已有-bin)。不读编译教程，不要求源码或构建 SDK |
 | 上机、排障、归档或贡献 | [按需选技能](skills/README.md)。M1 用[匹配工程](tools/m1_play/README.md)，根目录练习包禁用于 M1 |
 
 ## 本地作品
 
+以下步骤只适用于新建、续改和源码试玩。用户只要求检查环境、出包或预览 BIN 时跳过。
+
 - 先保护已有修改。Git 工程看 `git status --short --branch`。离线包直接看目录。`ideas/` 默认被忽略，未指定作品才用 `python3 tools/creator.py list` 查找。目标有歧义时先确认。编辑旧作前在本地保留可恢复副本，不覆盖其他作品。
 - 首次准备、换电脑或工具异常才检查环境，无 Python 时从原生脚本开始。源码试玩检查用 `python3 tools/creator.py doctor`。复用已有结果。不要求全局安装技能。命令从根目录运行，Windows 可用 `py -3`。
-- 先审查源码和依赖。只编译用 `python3 tools/creator.py check ideas/my-play.c`。已有[行为用例](docs/development/behavior-tests.md)时用 `test` 替代 `check`，只验证受影响的动作。试玩用 `python3 workbuddy.py ideas/my-play.c`，替换实际文件名。仅重启自己确认的进程。
+- 先审查源码和依赖。仅在主机检查源码用 `python3 tools/creator.py check ideas/my-play.c`。已有[行为用例](docs/development/behavior-tests.md)时用 `test` 替代 `check`，只验证受影响的动作。试玩用 `python3 workbuddy.py ideas/my-play.c`，替换实际文件名。仅重启自己确认的进程。
 - 交代路径、版本、操作、实际结果和未测项。主机回放和浏览器反馈分开记录。普通创作停在本机。系统安装、上传、Git 推送、设备操作和公开发布分别依授权执行。
 
-维护公共工具时运行 `python3 tools/aicookie.py test` 和相关测试。涉及根固件再按[工程说明](docs/development/engineering/build-and-test.md)构建。
+维护公共工具时运行 `python3 tools/aicookie.py test` 和相关测试。涉及根固件再按[工程说明](docs/development/engineering/build-and-test.md#根目录练习与仓库检查)构建。

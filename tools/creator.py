@@ -252,7 +252,7 @@ def main():
     ready = sys.version_info >= (3, 9) and not missing and probe["run"] == "PASS"
     return dict(python=sys.version.split()[0], python_path=sys.executable, cc=cc, missing=missing,
                 probe=probe, local_requirements_found=ready,
-                next="检查可信作品并试玩" if ready else "见 docs/development/engineering/environment-setup.md",
+                next="检查可信作品并试玩" if ready else "见 docs/development/engineering/host-setup.md",
                 browser="NOT RUN", firmware="NOT RUN", device="NOT RUN")
 
 

@@ -18,6 +18,7 @@
 | 任务 | 读取哪个技能 | 边界 |
 |---|---|---|
 | 修改已有工程、组件或根目录的 LVGL 练习 | [play-develop](play-develop/SKILL.md) | 区分作品逻辑和驱动，保留作者改动 |
+| 预览已有 BIN | [固件预览](../docs/development/engineering/simulator-testing.md#预览已有-bin) | 不要求源码、构建 SDK 或 IDF |
 | 确认构建目标、打包及校验 | [play-build](play-build/SKILL.md) | 根目录练习产物不能用于 M1 安装 |
 | 作者明确要求评估真机效果 | [play-device-test](play-device-test/SKILL.md) | 准备验收用例、核对同版证据，分开记录安装与实际运行 |
 

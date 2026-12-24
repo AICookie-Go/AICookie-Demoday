@@ -1,10 +1,12 @@
-# M1 独立应用构建与固件预览
+# M1 工程参考
 
-在已配置的工作区直接描述要做的事情，例如「做一个九宫格点灯谜题，方向键移动，A 翻转当前灯和上下左右四盏灯，全部点亮获胜，B 重开」。用户只需描述想法。Agent 按 [m1-create](../../skills/m1-create/SKILL.md) 编写独立的 C 文件，负责状态、规则、布局、按键和反馈。工程提供显示、短音、输入、时间和构建入口。
+创作者从下表选择一项即可。原工具的参数、颜色与工程机验收说明供维护者按需查阅。仅在电脑上试玩时使用[现有作品](../../examples/README.md)或[本地工作台](../../WORKBUDDY.md)，无需进行固件操作。
 
-当前接口见 [play.h](open/play.h)。支持单个 C 文件，320×240 画布、矩形、ASCII 文本、短音、方向键、A/B/MENU/HOME 和毫秒计时。涉及联网、麦克风、存档、自定义字体等能力需另接驱动。运行前审查来源和内容，源码是原生代码，没有安全沙箱。预览不需要 USB。静态画面只在变化时刷新，不能拿飞行玩法的帧率判它失败。
-
-先按 [WorkBuddy 新手指南](../../WORKBUDDY.md) 直接试玩，下面仅供持有匹配套件的工程人员生成和验证 M1 候选。
+| 目前的目标 | 对应操作 |
+| --- | --- |
+| 首次准备、换机或环境有误 | [固件环境准备](../../docs/development/engineering/environment-setup.md) · 检查构建 SDK 与 IDF |
+| 选定源码，准备出包 | [构建与测试](../../docs/development/engineering/build-and-test.md#生成独立应用) · 不依赖预览工具 |
+| 手上已有应用 BIN | [固件预览](../../docs/development/engineering/simulator-testing.md#预览已有-bin) · 只需面板和运行时 |
 
 ## 上机前核对
 
@@ -13,46 +15,23 @@
 
 ## 按目标准备环境
 
-从仓库根目录运行，Windows 可用 `py -3` 代替 `python3`，新入口无需 Bash。首次使用或缺工具时查[环境指南](../../docs/development/engineering/environment-setup.md)。本版已提供检查和入口，[正式套件](../../sdk/README.md)待补齐。预检缺项返回 2，先看各项的 `status`、`detail` 和 `next`。无需手填三个路径。
-
-| 目标 | 检查命令 | 只依赖 |
-| --- | --- | --- |
-| 构建候选 | `python3 tools/m1_play/flow.py doctor --target build` | Python、匹配的 ESP-IDF 6.0.1 与 S3 工具、[四槽 SDK](../../sdk/m1/README.md)和组件 |
-| 预览候选 | `python3 tools/m1_play/flow.py doctor --target preview` | Python、[面板与运行时](../../sdk/preview/README.md)。只预览不用检查 IDF |
-| 同时诊断 | `python3 tools/m1_play/flow.py doctor` | 检查两组，仅用于完整诊断。缺预览工具不影响上面的独立构建 |
-
-`FOUND` 表示结构预检或工具检查通过，不代表源码已经编译或板型已经适配。正式 SDK 待提供时保留本机试玩。若只有旧 SDK，先报缺少的能力，勿自动修改其源码。面板及 SDK 会执行本地代码，只使用可信版本。
+当前[正式套件](../../sdk/README.md)待补齐。维护者明确需要同时诊断两组依赖时使用 `python3 tools/m1_play/flow.py doctor`。若只为完成一次出包或一次预览，按下方对应目标分开检查。检查缺项返回 2，请看各项的 `status`、`detail` 和 `next`。
 
 ## 三种用法
 
-文件名换成作者实际确认的源码或应用。三种方式按需选一种，避免反复出包。
-
 ### 只生成 BIN
 
-对照已试玩的源码摘要。只检查构建环境，不要求预览面板。若构建工具缺失，按[环境技能](../../skills/play-setup/SKILL.md)补齐后从这里继续。
-
-```sh
-python3 tools/m1_play/flow.py build --source ideas/light-box.c
-```
+首次检查使用 `python3 tools/m1_play/flow.py doctor --target build`。已有环境直接[生成应用并核对报告](../../docs/development/engineering/build-and-test.md#生成独立应用)。
 
 ### 预览已有 BIN
 
-确认是来源可信的 M1 独立应用。只检查面板和运行时，不需要源码、编译器或设备。缺少配套工具时保留原 BIN，见[预览套件](../../sdk/preview/README.md)。
-
-```sh
-python3 tools/m1_play/flow.py preview --bin "/path/to/authored_play.bin" --open
-```
+首次检查使用 `python3 tools/m1_play/flow.py doctor --target preview`。按[已有镜像预览](../../docs/development/engineering/simulator-testing.md#预览已有-bin)运行，不需要源码和构建 SDK。
 
 ### 构建并预览
 
-```sh
-python3 tools/m1_play/flow.py build --source ideas/light-box.c --preview --open
-```
+按[组合任务](../../docs/development/engineering/build-and-test.md#生成独立应用)出包后启动面板。默认工程放在用户目录 `.aicookie/plays/` 下。每次生成独立目录，保持原 SDK 和作品不变。预览失败时先保留原应用。
 
-- 默认工程放在用户目录 `.aicookie/plays/` 下。每次生成独立目录，保持原 SDK 和作品不变。首次编译可能下载组件。输出 `build-report.json`，包含作品源码摘要（独立 C 作品）、分区表摘要、目标、镜像路径、大小和 SHA-256。构建日志留在工程内。不要照原始日志中的通用整机写入提示烧录。
-- 验证 ESP32-S3 应用结构、校验和及摘要，拒绝已知练习工程。结构通过仍须核对来源、板型和 Launcher。组合任务在构建成功后才检查面板。预览失败时保留原文件和报告，修复后运行第二条即可。
-- 默认尝试 56997，忙时选择其他可用端口，不关闭原源码试玩。可用 `--port 0` 自动选端口。仅需服务地址时省略 `--open`。回读 `/device/app` 和本地 BIN 摘要一致后输出地址。网页首屏和按键仍需观察。独立预览的日志和摘要另存，不给原工程写入设备验收许可。
-- 旧命令 `bash tools/m1_play/create.sh --source "$PWD/ideas/light-box.c"` 仍为组合任务。可在 `--source` 前加 `--build-only`。只有指定原双轨飞行示例时才用 `bash tools/m1_play/create.sh "COOKIE DODGE" "0011011010100101"`，另需原工程的 profile、启动、电池、配置、存储、IMU 和日志接口。
+旧命令 `bash tools/m1_play/create.sh --source "$PWD/ideas/light-box.c"` 仍为组合任务。可在 `--source` 前加 `--build-only`。只有指定原双轨飞行示例时才用 `bash tools/m1_play/create.sh "COOKIE DODGE" "0011011010100101"`，另需原工程的 profile、启动、电池、配置、存储、IMU 和日志接口。
 
 <details>
 <summary>维护者调试时如何覆盖位置</summary>

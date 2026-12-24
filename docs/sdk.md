@@ -1,6 +1,6 @@
 # 创作者接口清单
 
-[M1 SDK 交付位置与当前状态](../sdk/README.md) · [按目标准备环境](development/engineering/environment-setup.md)
+[M1 SDK 交付位置与当前状态](../sdk/README.md) · [按任务选择工程文档](development/engineering/README.md)
 
 ## 根据需求选开发方式
 

@@ -13,7 +13,7 @@ python3 -m unittest discover -s tools/m1_play
 NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost python3 -m unittest discover -s tools/m1_play
 ```
 
-核对源码归档见[离线包](../../offline.md)。练习固件需先[准备 ESP-IDF](../engineering/environment-setup.md)，在临时干净副本运行，以免切换个人工程入口。
+核对源码归档见[离线包](../../offline.md)。练习固件需先[准备 ESP-IDF](../engineering/environment-setup.md#单独检查-esp-idf)，在临时干净副本运行，以免切换个人工程入口。
 
 ```sh
 python3 tools/aicookie.py build

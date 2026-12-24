@@ -4,7 +4,7 @@
 
 ## 已经知道要做什么
 
-用户若只想试玩现成示例、诊断环境或预览已有 BIN，就沿用该任务。已有工程按本地 README 的入口表选一行，跳过新建作品。仅预览固件时不要求取得作品源码或安装 ESP-IDF。一次任务结束后不主动进入下一阶段。
+用户若只想试玩现成示例、诊断环境或预览已有 BIN，就沿用该任务。已有工程按本地 README 的入口表选一行，跳过新建作品。目标仅为固件时，从该行直接进入环境、构建或预览，不运行源码试玩检查。仅预览固件时不要求取得作品源码或安装 ESP-IDF。一次任务结束后不主动进入下一阶段。
 
 ## 先听创意
 
@@ -14,7 +14,7 @@
 
 1. 没有工程时，由助手在作者的工作目录运行 `git clone https://github.com/AICookie-Go/AICookie-Demoday.git`。没有 Git 可用[源码 ZIP](https://github.com/AICookie-Go/AICookie-Demoday/archive/refs/heads/main.zip)。使用新的子目录，不覆盖同名文件或已有工程。网络不通就优先用作者提供的可信离线包。
 2. 确认根目录含 `workbuddy.py`、`AGENTS.md` 和 `tools/creator.py`。记录实际提交号或 ZIP 摘要。遇到旧版或仅有个人源码，先保留原件，按匹配版本在旁边准备工程。
-3. 进入本地工程，明确读取 README.md 入口表和 AGENTS.md。按本地版本操作。首次源码试玩按 [环境技能](../skills/play-setup/SKILL.md)检查并复用 Python 3.9+、C11 编译器和浏览器。无 Python 也可以从 `bash tools/setup-host.sh` 或 Windows 的 `powershell -NoProfile -File .\tools\setup-host.ps1` 开始。缺项时由助手按[环境教程](../docs/development/engineering/environment-setup.md)说明影响、按授权安装、复验并继续创作。普通试玩无需登录、绑定设备、全局安装技能或配置 ESP-IDF。
+3. 进入本地工程，明确读取 README.md 入口表和 AGENTS.md。按本地版本操作。首次源码试玩按 [环境技能](../skills/play-setup/SKILL.md)检查并复用 Python 3.9+、C11 编译器和浏览器。无 Python 也可以从 `bash tools/setup-host.sh` 或 Windows 的 `powershell -NoProfile -File .\tools\setup-host.ps1` 开始。缺项时由助手按[环境教程](../docs/development/engineering/host-setup.md)说明影响、按授权安装、复验并继续创作。普通试玩无需登录、绑定设备、全局安装技能或配置 ESP-IDF。
 
 ## 交给本地工程
 

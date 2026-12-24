@@ -14,4 +14,4 @@ python3 tools/aicookie.py verify
 
 第一次可改计数规则和界面提示，核对按键按下一次只计一次。输入回调只投递事件，LVGL 主循环更新界面。中文先准备所需字形，参见[编码约定](../../docs/development/engineering/coding-conventions.md)。音频和读写由独立适配器处理，参见[现有运行模块](../../main/play_runtime/README.md)。
 
-[准备环境](../../docs/development/engineering/environment-setup.md)后再运行构建命令。输出只用于练习固件验证。
+[准备环境](../../docs/development/engineering/environment-setup.md#单独检查-esp-idf)后再运行构建命令。输出只用于练习固件验证。
