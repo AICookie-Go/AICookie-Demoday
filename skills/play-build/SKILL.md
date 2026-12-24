@@ -13,10 +13,10 @@ description: 从指定作品源码生成 M1 独立应用 BIN，或按明确请�
 
 ## 从源码生成 M1 应用
 
-1. 确认创作者选定的源码与预期版本，保留当前修改。有可用环境时直接读[构建与测试](../../docs/development/engineering/build-and-test.md#生成独立应用)。首次准备、换机或报缺项时才转[环境准备](../../docs/development/engineering/environment-setup.md#先检查现有环境)，解决后从本步继续。
+1. 确认创作者选定的源码与预期版本，保留当前修改。普通单文件使用仓内 [M1 V1.1 联调 Game SDK](../../sdk/m1/README.md) 和 `--source`。有可用环境时直接读[构建与测试](../../docs/development/engineering/build-and-test.md#生成独立应用)。首次准备、换机或报缺项时才转[环境准备](../../docs/development/engineering/environment-setup.md#先检查现有环境)，解决后从本步继续。
 2. 根据请求选择只构建或构建并预览。缺预览工具不影响构建。只出包时不启动面板。
-3. [核对本次结果](../../docs/development/engineering/build-and-test.md#核对本次结果)。交付本次工程、源码摘要、应用 BIN 路径、目标、大小和摘要。若预览失败，保留已成功的产物，使用原 BIN 恢复。不把旧包当作本次结果。
-4. 到用户请求的阶段结束，明确未执行的项目。练习包不得代替 M1，构建和预览均不包含安装、推送或发布授权。
+3. [核对本次结果](../../docs/development/engineering/build-and-test.md#核对本次结果)。交付本次工程、源码摘要、应用 BIN 路径、目标、模块版本、大小和摘要。若预览失败，保留已成功的产物，使用原 BIN 恢复。不把旧包当作本次结果。
+4. 只有备份需求才导出源码 ZIP。没有产生 BIN 时明确记录未完成的固件任务和恢复步骤。联调套件仅用于构建，不执行设备写入。练习包不得代替 M1，构建和预览均不包含安装、推送或发布授权。
 
 ## 仅在明确维护 LVGL 根工程时
 

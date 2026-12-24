@@ -22,6 +22,8 @@ README 的复制框只供创作者使用，不递归执行。不自动更新仓�
 | 只预览已有 BIN | 直接去[固件预览](docs/development/engineering/simulator-testing.md#预览已有-bin)。不读编译教程，不要求源码或构建 SDK |
 | 上机、排障、归档或贡献 | [按需选技能](skills/README.md)。M1 用[匹配工程](tools/m1_play/README.md)，根目录练习包禁用于 M1 |
 
+**作者要给掌机打包时**　默认继续已经选定的单文件作品，按 `--source` 生成 M1 V1.1 独立应用。仓库已带 [Game SDK](sdk/m1/README.md)，无需寻找私有工程或预览器。先核对版本和板型，旧版缺件时按[升级步骤](docs/development/engineering/environment-setup.md#旧版工程如何升级)保留原作。未出 BIN 时明确受阻原因和恢复步骤。作者另要源码 ZIP 才做备份，备份成功后仍保留未完成的固件任务。联调包止于本地构建和校验。
+
 ## 本地作品
 
 以下步骤只适用于新建、续改和源码试玩。用户只要求检查环境、出包或预览 BIN 时跳过。
@@ -40,4 +42,4 @@ README 的复制框只供创作者使用，不递归执行。不自动更新仓�
 
 仅在维护公共工具时运行 `python3 tools/aicookie.py test` 和相关测试。涉及根固件再按[工程说明](docs/development/engineering/build-and-test.md#根目录练习与仓库检查)构建。
 
-发布时按[版本步骤](iterations/README.md#维护者怎样发布下一版)新增独立记录，保留旧标签。排障时可用 `python3 tools/creator.py version` 确认工具链版本，另记实际提交号或 ZIP 摘要。
+涉及模块时核对[版本对应表](iterations/MODULES.md)和模块 README。发布时按[版本步骤](iterations/README.md#维护者怎样发布下一版)新增独立记录，保留旧标签。排障时可用 `python3 tools/creator.py version` 确认工具链版本，另记实际提交号或 ZIP 摘要。

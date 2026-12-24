@@ -14,6 +14,6 @@
 | 交付与平台 | [工程验收](development/release/交付与验收.md) · [安装和分享](platform/README.md) | [真机验证](../skills/play-device-test/SKILL.md) |
 | 工程维护 | [开发指南](development/README.md) · [本地复查](development/ci/CI-validation.md) · [自动检查](development/ci/CI-build-and-release.md) | [测试](../tests/) · [工作流](../.github/workflows/) |
 | 经验与贡献 | [经验库](reference/README.md) · [协作规范](contribution/README.md) · [分支指南](fork-guide.md) | [技术支持](../.github/SUPPORT.md) · [参与贡献](../.github/CONTRIBUTING.md) |
-| 版本与计划 | [各版记录](../iterations/README.md) · [当前计划](../iterations/PLAN.md) · [早期记录](CHANGELOG.md) | [版本号](../iterations/VERSION) |
+| 版本与计划 | [各版记录](../iterations/README.md) · [当前计划](../iterations/PLAN.md) · [早期记录](CHANGELOG.md) | [仓库版本](../iterations/VERSION) · [模块版本与依赖](../iterations/MODULES.md) |
 
 电脑试玩和固件预览是两条不同路径。[套件说明](../sdk/README.md)列出构建与预览各自所需的文件和目前的交付状态。

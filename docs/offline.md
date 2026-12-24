@@ -13,7 +13,7 @@ python3 tools/creator.py doctor
 python3 workbuddy.py examples/original/falling_star.c
 ```
 
-包内有源码、示例、说明和原工作台。活动前按[环境指南](development/engineering/host-setup.md)准备 Python 3.9+、可编译 C11 的工具和浏览器。包内没有编译器、AI 模型、ESP-IDF 或正式 M1 SDK。无法访问 GitHub 时收到完整包即可开始。需要联网的模型服务仍要能连通。
+包内有源码、示例、说明、原工作台和 [M1 V1.1 联调 Game SDK](../sdk/m1/README.md)。活动前按[环境指南](development/engineering/host-setup.md)准备 Python 3.9+、可编译 C11 的工具和浏览器。包内没有编译器、AI 模型、ESP-IDF 或固件预览工具。无法访问 GitHub 时收到完整包即可开始。需要联网的模型服务仍要能连通。
 
 ## 组织者怎么取包
 

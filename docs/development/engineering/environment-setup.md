@@ -8,7 +8,7 @@
 
 **只检查时不安装。** 需要安装时，先说明缺项、来源、影响范围及所需权限，按现有授权执行。只在必要时请创作者确认系统弹窗或授权。核验发行方和对应版本的签名或校验值，拒绝不匹配的包。不要写永久 PATH、覆盖其他工具链或降低系统安全策略。
 
-从仓库根目录执行下面的检查。Windows 使用 `py -3` 或已验证的 Python。若没有可用的 Python，先核对仓库里的 [M1 套件](../../../sdk/m1/README.md)是否已提供。只为 M1 出包且套件尚未提供时，到此说明原因，避免无效安装。有套件但缺 Python 时先复用已有解释器，或按 [Mac](host-setup.md#macos) 或 [Windows](host-setup.md#windows) 的 Python 小节补齐，无需先跑源码试玩。
+单文件 `--source` 默认从仓库读取 [M1 V1.1 联调 Game SDK](../../../sdk/m1/README.md)，无需设置私有路径。先确认 `sdk/m1/VERSION` 在当前工程内，只有说明文件时先看[旧版工程如何升级](#旧版工程如何升级)。在仓库根目录运行下方检查。Windows 使用 `py -3` 或已验证的 Python。若缺 Python，先复用已有解释器，或按 [Mac](host-setup.md#macos) 或 [Windows](host-setup.md#windows) 的 Python 小节补齐，无需先跑源码试玩。
 
 ```sh
 python3 tools/m1_play/flow.py doctor --target build
@@ -19,11 +19,17 @@ python3 tools/m1_play/flow.py doctor --target build
 | 实际结果 | 接下来做什么 |
 | --- | --- |
 | 两项均为 `FOUND`，`preflight_ok` 为真 | 只要求检查就报告结果。已要求出包且套件与工具版本匹配时，直接到[构建与测试](build-and-test.md#生成独立应用) |
-| `kit` 为 `MISSING` | 核对本版 `sdk/m1/` 是否含 game_sdk、game0 配置与分区表。若 `source` 是 `env` 或 `cli`，先验证旧覆盖路径，仅在本次调用取消失效覆盖后复查 |
+| `kit` 为 `MISSING` | 先看 `source`。若是 `env` 或 `cli`，核对是否有过期的 `M1_KIT` 或 `--kit`，仅在本次调用取消失效覆盖后复查。若是 `repo`，核对套件目录和仓库版本，按下节恢复完整工程 |
 | `kit` 为 `INCOMPATIBLE` 或 `DENIED` | 按 `detail` 分清局刷接口、像素转换、四槽分区或读取权限。保留旧 SDK。匹配版本待提供时说明具体缺件和受阻步骤，不自动修补驱动或索要私仓路径 |
 | `kit` 可用，`idf` 为 `UNAVAILABLE` | 按下方顺序先复用或激活，再按授权补缺。若 IDF 可用、套件有误，只处理套件 |
 
-**当前交付状态**　仓库已约定套件目录，正式文件待提供。构建套件未就绪时，保留源码及试玩，不为受阻的出包先安装大型工具链。用户明确要求单独准备 IDF 时，可独立完成下面的步骤，单列 M1 仍缺什么。
+## 旧版工程如何升级
+
+1. 读 `iterations/VERSION`。v0.1.1 和 v0.1.0 未随仓提供 Game SDK。当前版本缺文件时，也按完整包恢复。不要从不同作品拼凑驱动或重装已有的 IDF。
+2. [备份作品](../project-handoff.md#备份作品)，保留原工程。经授权从[版本档案](../../../iterations/README.md#版本档案)选择带 Game SDK 的固定版本，在新目录解压。不要覆盖旧目录或自动同步个人创作。
+3. 复制选定作品的源码、用例和资源，核对摘要后重跑本页开头的检查。若目标是生成 BIN，两项通过后[构建原作品](build-and-test.md#生成独立应用)。若仍缺件，记录具体版本、缺项与未完成的固件任务，保留已有源码试玩。
+
+普通单文件只检查 SDK 和 IDF。原双轨飞行关卡的 `--title` 另需原配套件，按[飞行示例说明](../../../skills/m1-flight/SKILL.md)处理。已有 BIN 只想预览时跳过这套流程。
 
 ## 单独检查 ESP-IDF
 
@@ -31,7 +37,7 @@ python3 tools/m1_play/flow.py doctor --target build
 
 ## ESP-IDF 6.0.1 与 ESP32-S3
 
-当前[探测工具](../../../tools/idf_env.py)读取根目录练习配置 [project.json](../../../project.json) 的 IDF 6.0.1。正式 M1 所需版本以匹配的 SDK 为准。预检通过仅说明当前工具能找到符合探测条件的环境。若版本要求不同，保留已有安装，待匹配工具就绪后再构建。
+当前[探测工具](../../../tools/idf_env.py)读取根目录练习配置 [project.json](../../../project.json) 的 IDF 6.0.1。随仓 Game SDK 的目标同为 6.0.1。使用其他 SDK 时先核对兼容性。预检通过仅说明当前工具能找到符合探测条件的环境。若版本要求不同，保留已有安装，待匹配工具就绪后再构建。
 
 以下仅适用于准备或修复 IDF 6.0.1。需要 Python 3.10 或更高，具体支持范围还取决于 EIM 版本和安装方式。优先使用匹配的独立 Python 环境。
 
@@ -72,7 +78,7 @@ eim list
 | 情况 | 处理 |
 | --- | --- |
 | GitHub 或工具归档下载失败 | 先看 EIM 是否仍在重试。确认失败后可按[乐鑫镜像说明](https://docs.espressif.com/projects/idf-im-ui/en/latest/troubleshooting.html)使用下方单次命令，仅影响这次安装 |
-| 组件下载失败 | 首次构建可能还需取 LVGL 或音频组件。保留项目的依赖锁和可信缓存，核对[组件仓库与国内 CDN](https://docs.espressif.com/projects/idf-component-manager/en/latest/guides/faq.html)的访问情况，区分下载失败与编译失败 |
+| 组件下载失败 | 仓内联调套件已带单文件作品所需的 I2S 与 ES8311 适配。练习或外部套件可能另需取 LVGL 或音频组件。保留项目的依赖锁和可信缓存，核对[组件仓库与国内 CDN](https://docs.espressif.com/projects/idf-component-manager/en/latest/guides/faq.html)的访问情况，区分下载失败与编译失败 |
 | 下载中断 | 记录报错、版本和已完成步骤，复查 `eim list`。保留已下载内容，排除磁盘、网络或权限问题后重试对应步骤。不要循环清空缓存、删除安装或修改全局 Git、代理和证书设置 |
 | 离线 | 若有匹配系统、架构和 IDF 版本的官方离线包，按 [EIM 离线说明](https://docs.espressif.com/projects/idf-im-ui/en/latest/cli_installation.html)校验后，仅解开外层 ZIP，用 `eim install --use-local-archive "实际文件.zst"`。离线包的 Python 要求单独核对，项目依赖可能仍需缓存 |
 | 无权限、用户取消、公司策略拦截 | 保留可运行的部分，说明受影响步骤及必要授权。获得权限后从失败处复验，不改系统安全策略 |

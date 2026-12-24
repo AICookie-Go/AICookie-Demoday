@@ -16,6 +16,8 @@
 | 构建 M1 独立应用 | 选定源码和[构建与测试](engineering/build-and-test.md) | [play-build](../../skills/play-build/SKILL.md)，缺项再看环境页 |
 | 直接预览已有 BIN | 只核对镜像和[预览套件](../../sdk/preview/README.md) | [预览已有 BIN](engineering/simulator-testing.md#预览已有-bin)，无需重建 |
 
+**作者要求打包到掌机时**，优先构建刚确认的原作品。单文件应用使用仓内 [M1 V1.1 联调 SDK](../../sdk/m1/README.md)。仍缺构建条件时说明未生成 BIN，源码 ZIP 只完成备份。
+
 **两种固件不可混用。** 根目录的 LVGL 练习使用 ESP-IDF 6.0.1 和 `bash tools/build_all.sh`。它不会把 `ideas/` 下的源码构建成正式 M1 应用，产物不能安装到正式 M1。
 
 ## 创作与试玩时先完成一次有反馈的操作

@@ -2,23 +2,23 @@
 
 已有作品源码，想得到 Launcher 可用的独立应用候选时，从这里开始。只预览现成镜像请直接看[已有 BIN](simulator-testing.md#预览已有-bin)。仅做电脑试玩请回到[作品验证](../behavior-tests.md)。
 
-**首次出包、换机或缺工具**　先看[固件环境准备](environment-setup.md#先检查现有环境)。已有可用环境时直接构建，命令会自行检查 SDK 和 IDF。当前正式 SDK 待补齐，文件缺失时不会产生真实 BIN。
+**首次出包、换机或缺工具**　先看[固件环境准备](environment-setup.md#先检查现有环境)。已有可用环境时直接构建，命令会自行检查 SDK 和 IDF。本版已带 [Game SDK](../../../sdk/m1/README.md)，单文件默认面向 WLX-TMDCJ-M1 V1.1 和 ESP-IDF 6.0.1，不能跨用 V1.0 的引脚配置。
 
 ## 生成独立应用
 
 1. 在工程根目录选定实际的 `ideas/*.c`。如目标有歧义，再运行 `python3 tools/creator.py list`。有试玩记录时比对源码 SHA-256，版本已变就保留变更、说明差异。不要自动切回示例、要求重做作品或重复试玩。
-2. 以下命令**二选一**，替换真实文件名。Windows 用 `py -3`。只编译受信任的工程。首次构建可能下载依赖，按授权范围执行。
+2. 以下命令**二选一**，用实际作品路径替换示例。Windows 用 `py -3`。只编译可信、自包含的单个 C 文件。若只想验证构建链路，直接使用仓内秒表。
 
 **只生成 BIN**　不要求安装固件面板、运行时或连接设备。
 
 ```sh
-python3 tools/m1_play/flow.py build --source ideas/light-box.c
+python3 tools/m1_play/flow.py build --source examples/original/stopwatch.c
 ```
 
-**用户同时要求构建和预览**　生成 BIN 成功以后才进入预览。若已执行上面的命令，直接用已有 BIN 预览，不要再编一次。
+**用户同时要求构建和预览**　固件预览工具目前另需提供。生成 BIN 成功以后才进入预览。若已执行上面的命令，直接用已有 BIN 预览，不要再编一次。
 
 ```sh
-python3 tools/m1_play/flow.py build --source ideas/light-box.c --preview --open
+python3 tools/m1_play/flow.py build --source examples/original/stopwatch.c --preview --open
 ```
 
 ## 核对本次结果
@@ -31,6 +31,23 @@ python3 tools/m1_play/flow.py build --source ideas/light-box.c --preview --open
 | 已出包，只有预览失败 | 即使组合命令退出码非零也保留已核对的 BIN 和报告。修复缺件后转[预览已有 BIN](simulator-testing.md#预览已有-bin)，无需重新构建 |
 
 默认输出在用户目录 `.aicookie/plays/` 下，每次使用新工程。需要独立复核摘要时，macOS 用 `shasum -a 256 "实际文件"`，PowerShell 用 `Get-FileHash -Algorithm SHA256 "实际文件"`，分别核对源码与 BIN。仅向创作者交付本次应用、路径与验证结果。容量限制还需核对[平台规则](../../platform/内容包格式与上架.md)和实际 Launcher。禁止用根目录练习镜像代替，忽略通用的整机烧录提示。到此结束，安装和公开发布另需授权。
+
+### 同一份源码怎样对上版本
+
+使用随仓套件时，查看 `build-report.json`。根目录下运行 `python3 tools/creator.py version` 可核对当前仓库的四个版本。
+
+| 字段 | 怎么看 |
+| --- | --- |
+| `toolkit_version`、`game_sdk_version`、`m1_play_version`、`play_runtime_version` | 仓库、Game SDK、M1 构建工具和玩法运行模块的版本，按[版本对照表](../../../iterations/MODULES.md)复查 |
+| `board`、`launcher_reference` | 目标板型与参考 Launcher。实际掌机的板号和 Launcher 需另查 |
+| `partitions_sha256`、`partition_sector_sha256` | 分区 CSV 和生成的分区扇区各自的摘要。以后者与套件参考值比对，两种文件的摘要不能互相替代 |
+| `app_version` | `dev-` 加源码 SHA-256 的前 12 位，便于辨认开发中的作品。只改 SDK 或编译参数时该值可能不变，区分实际产物用完整 BIN 摘要 |
+
+### 怎样算完成
+
+- 核对源码摘要与作者确认的文件一致，并确认产物在本次生成目录中。记录[模块版本](../../../iterations/MODULES.md)、板型、实际字节数、摘要和未验证项。仓内联调套件采用 2,400,000 字节预算。
+- `build: NOT RUN` 表示还未编译。只有源码 ZIP 时，说明“源码已备份，掌机固件未生成”，保留原任务。构建通过但预览缺件时，照常交付 BIN 和报告。
+- 仓内联调只生成独立应用，未做真机验收。不要调用 `confirm`，也不要执行通用 `app-flash` 或整机写入提示。
 
 ## 根目录练习与仓库检查
 

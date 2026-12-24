@@ -60,4 +60,8 @@ python3 workbuddy.py ideas/my-star.c
 
 ## 满意后再考虑掌机
 
-原试玩窗口的设备按钮会显示说明。本机源码试玩没有产生可安装固件。第一次需要应用 BIN 时看[环境准备](docs/development/engineering/environment-setup.md)。已配置就直接[构建与测试](docs/development/engineering/build-and-test.md)。手上有 BIN 时直接[预览固件](docs/development/engineering/simulator-testing.md#预览已有-bin)。本版正式 [M1 SDK 与固件预览工具](sdk/README.md)待补齐，不用自己寻找三个路径。设备安装和公开发布均单独确认。没有正式环境时请保留源码，继续本地开发。
+**要打包时，告诉助手**　“把当前作品编成 M1 V1.1 独立应用 BIN，核对试玩源码和编译源码是否一致。”
+
+- [Game SDK](sdk/m1/README.md) 已随本版提供。第一次请助手按[环境准备](docs/development/engineering/environment-setup.md)复用或补齐 ESP-IDF 6.0.1。已配置就直接[生成 BIN](docs/development/engineering/build-and-test.md#生成独立应用)。旧版工程缺套件时，[保留原目录并迁移作品](docs/development/engineering/environment-setup.md#旧版工程如何升级)。
+- 完成时会得到 `authored_play.bin` 和构建报告。只有源码 ZIP 时，作品已经备份，掌机固件还没生成。
+- 本机试玩页的设备按钮只显示说明。联调包不直接写机。[预览已有 BIN](docs/development/engineering/simulator-testing.md#预览已有-bin) 另需预览工具，目前尚未随仓提供。

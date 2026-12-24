@@ -32,7 +32,7 @@
 | 在自己的掌机上使用，或分享作品 | [安装与发布条件](docs/platform/README.md) · [真机验收](docs/development/release/交付与验收.md) |
 | 扩展原生工程或贡献经验 | [架构](docs/architecture.md) · [组件](components/README.md) · [贡献指南](.github/CONTRIBUTING.md) |
 
-> **当前版本 [v0.1.1](iterations/v0.1.1.md)** 支持本机源码试玩。正式 M1 出包和已有 BIN 预览各有独立的检查工具，[板级 SDK 和固件预览套件](sdk/README.md)尚未随仓提供。
+> **[v0.2.0](iterations/v0.2.0.md) 已带 [Game SDK v0.1.0](sdk/m1/README.md)**，用于 M1 V1.1 单文件作品联调。电脑试玩无需这套 SDK。生成掌机应用 BIN 还要有 ESP-IDF 6.0.1。固件预览工具待接入，真机效果待验。
 
 ## 复制给 AI
 
@@ -89,11 +89,27 @@ M1 面向 ESP32-S3，320 × 240 横屏，使用方向键和实体按键。硬件
 | 目标 | 这一步能拿到什么 |
 | --- | --- |
 | 先在电脑上试 | 作品源码和浏览器试玩页。实际按键后再确认手感 |
-| 生成正式应用 | 匹配 SDK 就绪后，生成独立应用 BIN 和[构建报告](docs/development/engineering/build-and-test.md#核对本次结果) |
+| 生成 M1 V1.1 应用 | 用仓库内的 Game SDK 生成独立应用 BIN 和[构建报告](docs/development/engineering/build-and-test.md#核对本次结果) |
 | 预览已有 BIN | 配套面板与运行时就绪后，核对加载的镜像和交互。无需重新编译 |
 | 安装与分享 | [私有推送、安装验收、公开发布](docs/platform/上传审核与下发.md)分别确认。公开作品与公开源码也分开决定 |
 
-根目录 LVGL 工程供练习。它的镜像和整机固件都不能替代 M1 Launcher 所需的独立应用。
+**在 WorkBuddy 里接着说**　“把刚才试玩的这份源码编成 M1 V1.1 独立应用 BIN。给我文件路径、大小和摘要，不刷机。”
+
+<details>
+<summary>先用仓库自带的秒表检查编译环境</summary>
+
+在仓库根目录执行。第一步只检查，第二步才生成 BIN。Windows 将 `python3` 换成 `py -3`。
+
+```sh
+python3 tools/m1_play/flow.py doctor --target build
+python3 tools/m1_play/flow.py build --source examples/original/stopwatch.c
+```
+
+在命令返回的工程目录里找 `game0/build/authored_play.bin` 和 `build-report.json`。自己的作品用实际源码路径替换秒表路径。旧版只有套件说明时，[保留旧目录并迁移作品](docs/development/engineering/environment-setup.md#旧版工程如何升级)。
+
+</details>
+
+源码 ZIP 供备份，根目录 LVGL 工程供练习。联调只交付独立应用和报告，不直接写机。
 
 ## 项目结构
 
@@ -123,6 +139,7 @@ M1 面向 ESP32-S3，320 × 240 横屏，使用方向键和实体按键。硬件
 
 | 想知道什么 | 从哪里看 |
 | --- | --- |
+| 仓库、SDK 和各模块怎样配套 | [版本对照与维护规则](iterations/MODULES.md) |
 | 为什么这样设计，哪些基础要保留 | [仓库建设目标与分工](iterations/GOAL.md) |
 | 先做什么，后做什么，怎么验收 | [版本路线图](iterations/PLAN.md#版本路线图) · [逐项计划](iterations/PLAN.md#逐项维护清单) |
 | 上次做到了哪一步，还有什么没验证 | [接力记录](iterations/WORKLOG.md) · [各版改动与下载](iterations/README.md#版本档案) |

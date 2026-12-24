@@ -10,6 +10,8 @@
 | 通用应用 SDK | [输入与配网组件](../components/README.md)、[运行模块](../main/play_runtime/README.md) | 目前是可复用的工程模块，还没有统一的应用 SDK。新增能力需明确主机和设备实现 |
 | 原生工程 | [ESP-IDF 与 LVGL 工程](development/engineering/README.md)、[M1 适配](../tools/m1_play/README.md) | 可按目标组织多文件、BSP 和第三方组件。自行验证版本、资源占用和授权。根工程产物仅作练习 |
 
+**板级 Game SDK** 用于把自包含的 `play.h` 作品编成 M1 V1.1 独立应用，见[构建套件](../sdk/m1/README.md)。作品本身无需直接访问驱动。更换底层实现时查[依赖与替换条件](architecture.md#哪一步需要-game-sdk)。联网、录音和存档仍需另行设计接口。
+
 ## 快速创作接口
 
 单文件作品实现两个函数，宿主提供四个绘制及声音函数。主机使用 [driver.c](../tools/m1_play/host/driver.c)，M1 侧见 [game0_main.c](../tools/m1_play/open/game0_main.c)。只复用适用接口，保留当前工程的硬件初始化和按键映射。
@@ -23,7 +25,7 @@
 | `tone(hz)` | 短音，40–8000 Hz | 声音关闭后也应能理解反馈 |
 | `present(x,y,w,h)` | 提交变化区域 | 矩形在屏幕内，覆盖原位置与新位置。静止时不必重复提交 |
 
-按键是位掩码。使用 `pressed & KEY_A`，不要用相等判断组合键。八个逻辑键为 `KEY_A`、`KEY_B`、`KEY_UP`、`KEY_DOWN`、`KEY_LEFT`、`KEY_RIGHT`、`KEY_MENU`、`KEY_HOME`。设备系统保留操作由匹配板型的 SDK 决定。
+按键是位掩码。使用 `pressed & KEY_A`，不要用相等判断组合键。八个逻辑键为 `KEY_A`、`KEY_B`、`KEY_UP`、`KEY_DOWN`、`KEY_LEFT`、`KEY_RIGHT`、`KEY_MENU`、`KEY_HOME`。[V1.1 适配器](../tools/m1_play/open/README.md)按板型映射按键。双辅助键长按留给系统返回。
 
 ## 不同层能做什么
 
@@ -47,4 +49,4 @@
 
 ## 需要上机时
 
-[正式适配](../tools/m1_play/README.md)会把选定源码复制为独立工程中的 play.c。校验源文件摘要，再检查目标 SDK、物理按键、显示色序、首次启动确认、退出和重进。当前公开适配器不足以证明这些生命周期要求已在任何特定板型通过。只有在匹配工程与设备上验证完成后，才能给出该版本的设备结论。
+[M1 联调构建](../tools/m1_play/README.md)会把选定源码复制为独立工程中的 play.c。校验源文件摘要，再检查目标 SDK、物理按键、显示色序、首次启动确认、退出和重进。当前公开适配器不足以证明这些生命周期要求已在任何特定板型通过。只有在匹配工程与设备上验证完成后，才能给出该版本的设备结论。
