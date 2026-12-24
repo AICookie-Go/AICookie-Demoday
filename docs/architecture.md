@@ -4,7 +4,7 @@
 
 ## 从一份作者源码出发
 
-以接星星为例。作者把原作复制到 `ideas/my-star.c`，AI 只改这一份。电脑和 M1 工程都消费这份文件，显示、按键、声音的底层实现由各自宿主提供。根目录的 ESP-IDF 工程可以独立构建，供研究 LVGL 和设备组件。
+以[接星星](../examples/original/falling_star.c)为例。改编时把它另存为 `ideas/my-star.c`，玩法和交互只改这一份。电脑端用本机驱动运行它。正式 M1 套件齐备后，构建工具从同一文件生成独立应用工程。显示、按键和声音由两端各自实现。
 
 ```text
 没有工程 → create/index.md → 获取一次工程
@@ -15,7 +15,9 @@
 
                         ideas/my-star.c + play.h
                            ├─ workbuddy.py + host/ → 本地 C 程序 → 浏览器
-                           └─ tools/m1_play/ + 外部 M1 SDK → 独立应用候选
+                           └─ tools/m1_play/ + sdk/m1/（待交付）→ 应用 BIN
+
+已有应用 BIN → sdk/preview/（待交付）→ 固件预览
 
 工程练习 → templates/minimal-play/ → main/ + components/ → S3 练习固件
 ```
@@ -25,11 +27,13 @@
 | 层次 | 已有内容 | 扩展时如何处理 |
 | --- | --- | --- |
 | 创作者入口 | [README](../README.md)、[WORKBUDDY](../WORKBUDDY.md)、[首次指南](../create/index.md) | 仅首次获取工程时读指南。继续开发以本地版本为准 |
-| 作品 | [示例](../examples/README.md)、[模板](../templates/README.md)、[素材](../assets/README.md) | 个人作品留在 ideas。通用示例经授权后加入 examples，补上操作和用例 |
-| API | [play.h](../tools/m1_play/open/play.h)、[运行模块](../main/play_runtime/README.md) | 先写清输入、输出、耗时、内存和缺失时的行为。扩展能力并单独测试 |
+| 作品 | [示例](../examples/README.md)、[模板](../templates/README.md)、[素材](../assets/README.md) | `ideas/` 存放个人源码和同名用例，按[备份与交接](development/project-handoff.md)保留原作。通用示例经授权后加入 `examples/` |
+| 创作接口 | [play.h](../tools/m1_play/open/play.h)、[能力与测试对照](sdk.md#不同层能做什么) | 查明作品可直接调用的接口。工程模块需单独接入 |
 | 宿主 | [本地入口](../workbuddy.py)、[M1 适配器](../tools/m1_play/open/game0_main.c) | 时间、按键位、色序等必须可对照。硬件实现不写进作者文件 |
 | 工程底层 | [板级组件](../components/README.md)、[硬件资料](hardware-design/README.md) | 依据明确板型和 SDK 修改。根目录引脚及分区只适用于练习 |
-| 交付 | [构建与测试](development/engineering/build-and-test.md)、[平台](platform/README.md) | 主机、固件、真机分别验收。候选包与用户授权要对应同一版 |
+| 验证 | [行为回放](development/behavior-tests.md)、[仓库测试](../tests/)、[持续集成](development/ci/CI-validation.md) | 作品用例跟随源码。工具、组件和入口改动由公共测试覆盖，浏览器与真机分别记录 |
+| 固件 | [M1 构建套件](../sdk/m1/README.md)、[固件预览套件](../sdk/preview/README.md) | [生成应用 BIN](development/engineering/build-and-test.md)和[预览已有 BIN](development/engineering/simulator-testing.md#预览已有-bin)可独立进行，两个目录当前提供交付规范 |
+| 交付 | [工程验收](development/release/README.md)、[平台](platform/README.md) | 关联源码、镜像和设备版本，分别确认私有上传、设备安装与公开发布 |
 | 团队维护 | [任务技能](../skills/README.md)、[持续集成](development/ci/CI-build-and-release.md)、[经验](reference/README.md) | 复用接口和用例，个人作品不自动归档 |
 
 ## 如何扩展游戏以外的作品

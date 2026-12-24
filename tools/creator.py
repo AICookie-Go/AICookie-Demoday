@@ -16,6 +16,11 @@ IDEAS = ROOT / "ideas"
 EXAMPLES = ROOT / "examples/original"
 HOST = ROOT / "tools/m1_play"
 API = HOST / "open/play.h"
+VERSION_FILE = ROOT / "iterations/VERSION"
+
+
+def toolkit_version():
+    return VERSION_FILE.read_text(encoding="ascii").strip()
 
 
 def compiler():
@@ -115,7 +120,7 @@ def handoff(arg):
     api = hashlib.sha256(API.read_bytes()).hexdigest()
     return (
         f"请在当前 AICookie 工程继续修改 {source}，读本地 README.md 入口表和 AGENTS.md，接口有变化才查 play.h。\n"
-        f"交接时的源码 SHA-256 为 {info['sha256']}，play.h 的 SHA-256 为 {api}。\n"
+        f"工具链版本 v{toolkit_version()}。交接时的源码 SHA-256 为 {info['sha256']}，play.h 的 SHA-256 为 {api}。\n"
         "先比对两份摘要。有差异就说明变更并保留现有文件，核对要改的版本。\n"
         "保留可恢复副本，只改本作品，保留没有要求更改的规则与操作。\n"
         f"审查源码和用例，改后执行 python3 tools/creator.py {action} {source}，再用 python3 workbuddy.py {source} 本机试玩。\n"
@@ -213,7 +218,7 @@ def check(arg, *, behavior=False):
                 raise ValueError("行为用例发生变化，请重新验证")
 
         unchanged()
-        result = dict(info, api_sha256=api_digest, host_link="PASS", gameplay="NOT RUN",
+        result = dict(info, toolkit_version=toolkit_version(), api_sha256=api_digest, host_link="PASS", gameplay="NOT RUN",
                       browser="NOT RUN", firmware="NOT RUN", device="NOT RUN")
         if behavior:
             replay(target, steps, frames)
@@ -226,6 +231,7 @@ def check(arg, *, behavior=False):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     commands = ap.add_subparsers(dest="action", required=True)
+    commands.add_parser("version", help="显示创作者工具链版本，无需编译器或 Git")
     commands.add_parser("doctor")
     commands.add_parser("list")
     new = commands.add_parser("new")
@@ -235,6 +241,8 @@ def main():
     commands.add_parser("test", help="执行可信的本机作品并回放同名 .test.json").add_argument("source")
     commands.add_parser("handoff", help="只打印交接给 AI 的指令和版本，不含源码").add_argument("source")
     a = ap.parse_args()
+    if a.action == "version":
+        return {"toolkit_version": toolkit_version()}
     if a.action == "handoff":
         return handoff(a.source)
     if a.action == "new":
@@ -250,7 +258,8 @@ def main():
     cc = compiler()
     probe = probe_compiler(cc)
     ready = sys.version_info >= (3, 9) and not missing and probe["run"] == "PASS"
-    return dict(python=sys.version.split()[0], python_path=sys.executable, cc=cc, missing=missing,
+    return dict(toolkit_version=toolkit_version(), python=sys.version.split()[0],
+                python_path=sys.executable, cc=cc, missing=missing,
                 probe=probe, local_requirements_found=ready,
                 next="检查可信作品并试玩" if ready else "见 docs/development/engineering/host-setup.md",
                 browser="NOT RUN", firmware="NOT RUN", device="NOT RUN")

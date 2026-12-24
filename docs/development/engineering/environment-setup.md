@@ -18,7 +18,7 @@ python3 tools/m1_play/flow.py doctor --target build
 
 | 实际结果 | 接下来做什么 |
 | --- | --- |
-| 两项均为 `FOUND`，`preflight_ok` 为真 | 只要求环境检查就报告结果。已要求生成 BIN 则转到[构建与测试](build-and-test.md#生成独立应用)，跳过后面的安装说明 |
+| 两项均为 `FOUND`，`preflight_ok` 为真 | 只要求检查就报告结果。已要求出包且套件与工具版本匹配时，直接到[构建与测试](build-and-test.md#生成独立应用) |
 | `kit` 为 `MISSING` | 核对本版 `sdk/m1/` 是否含 game_sdk、game0 配置与分区表。若 `source` 是 `env` 或 `cli`，先验证旧覆盖路径，仅在本次调用取消失效覆盖后复查 |
 | `kit` 为 `INCOMPATIBLE` 或 `DENIED` | 按 `detail` 分清局刷接口、像素转换、四槽分区或读取权限。保留旧 SDK。匹配版本待提供时说明具体缺件和受阻步骤，不自动修补驱动或索要私仓路径 |
 | `kit` 可用，`idf` 为 `UNAVAILABLE` | 按下方顺序先复用或激活，再按授权补缺。若 IDF 可用、套件有误，只处理套件 |
@@ -31,7 +31,9 @@ python3 tools/m1_play/flow.py doctor --target build
 
 ## ESP-IDF 6.0.1 与 ESP32-S3
 
-仅在需要准备或修复固件工具链时进入本节。版本以 [project.json](../../../project.json) 和 M1 对应版本要求为准。IDF 6.0.1 需要 Python 3.10 或更高，具体支持范围还取决于 EIM 版本和安装方式。优先使用匹配的独立 Python 环境。
+当前[探测工具](../../../tools/idf_env.py)读取根目录练习配置 [project.json](../../../project.json) 的 IDF 6.0.1。正式 M1 所需版本以匹配的 SDK 为准。预检通过仅说明当前工具能找到符合探测条件的环境。若版本要求不同，保留已有安装，待匹配工具就绪后再构建。
+
+以下仅适用于准备或修复 IDF 6.0.1。需要 Python 3.10 或更高，具体支持范围还取决于 EIM 版本和安装方式。优先使用匹配的独立 Python 环境。
 
 ### 查找与复用
 

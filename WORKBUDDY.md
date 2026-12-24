@@ -26,7 +26,7 @@ python3 tools/creator.py handoff ideas/my-star.c
 
 命令会打印一段可复制的指令，包含相对路径、当前源码和接口的 SHA-256。它不包含源码正文，也不会上传文件。让新助手打开**同一份本地工程**，粘贴这段话，在最后补充修改要求，例如“每接五颗星，奖励一次漏接机会，其他规则不动”。若文件已变，先核对最新版本。
 
-换电脑时请单独备份自己的源码、同名 `.test.json` 用例、素材与说明，再准备同版仓库。下载官方 ZIP 无法找回作者保存在本机的作品。
+换电脑前先[备份自己的源码、用例和素材](docs/development/project-handoff.md#备份作品)。运行 `python3 tools/creator.py version` 查工具链版本，从[版本记录](iterations/README.md)取得同版仓库，按[恢复步骤](docs/development/project-handoff.md#换电脑后恢复)继续。下载官方 ZIP 无法找回本机作品。
 
 ## 第一次准备电脑
 

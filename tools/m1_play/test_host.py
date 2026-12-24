@@ -1,3 +1,5 @@
+import io
+import os
 import signal
 import subprocess
 import sys
@@ -7,9 +9,18 @@ from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+import workbuddy
 
 
 class HostTest(unittest.TestCase):
+    def test_frame_boundaries_with_windows_and_unix_newlines(self):
+        for newline in (b"\r\n", b"\n"):
+            frames = io.BytesIO(newline.join([b"p 0 0 320 240", b".", b".", b""]))
+            self.assertEqual(workbuddy.read_frame(frames), b"p 0 0 320 240\n")
+            self.assertEqual(workbuddy.read_frame(frames), b"")
+            self.assertIsNone(workbuddy.read_frame(frames))
+
     def test_preview(self):
         # Tests talk only to the child on loopback, including on machines with a system proxy.
         local = build_opener(ProxyHandler({}))
@@ -51,7 +62,10 @@ class HostTest(unittest.TestCase):
                         self.assertIn(b"YOU WIN!", tick(1))
                     self.assertIn(name.upper().encode(), tick(2))
                 finally:
-                    proc.send_signal(signal.SIGINT)
+                    if os.name == "nt":
+                        proc.terminate()
+                    else:
+                        proc.send_signal(signal.SIGINT)
                     proc.wait(timeout=4)
 
     def test_falling_star_high_refresh(self):

@@ -42,6 +42,12 @@ def put(path, contents=b"test"):
 
 
 class Targets(unittest.TestCase):
+    def test_display_adaptation_preserves_each_rows_source_and_offset(self):
+        full, partial = kit.stage_display(DISPLAY).split("void game_display_flush_rect(")
+        self.assertIn("play_pack_rgb565_be(staging, (const uint16_t *)cursor, chunk / 2);", full)
+        self.assertIn("play_pack_rgb565_be(staging + i * row_bytes, src, w);", partial)
+        self.assertNotIn("cursor", partial)
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory(prefix="M1 tests ")
         self.addCleanup(temp.cleanup)

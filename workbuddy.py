@@ -17,6 +17,19 @@ FILES = {"/": ("index.html", "text/html; charset=utf-8"),
          "/m1-front.png": ("m1-front.png", "image/png")}
 
 
+def read_frame(stream):
+    """Read exactly one frame, including when the native driver emits CRLF."""
+    output = bytearray()
+    while len(output) < 4 * 1024 * 1024:
+        line = stream.readline(1024)
+        if not line:
+            break
+        if line in (b".\n", b".\r\n"):
+            return output.replace(b"\r\n", b"\n")
+        output.extend(line)
+    return None
+
+
 class Preview(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -74,15 +87,10 @@ class Preview(BaseHTTPRequestHandler):
             return self.send_error(500)
         proc.stdin.write(f"{ms} {held} {pressed} {reset}\n".encode())
         proc.stdin.flush()
-        output = bytearray()
-        while len(output) < 4*1024*1024:
-            line = proc.stdout.readline(1024)
-            if line == b".\n":
-                return self.reply(output)
-            if not line:
-                break
-            output.extend(line)
-        proc.kill()
+        output = read_frame(proc.stdout)
+        if output is not None:
+            return self.reply(output)
+        stop(games.pop(key))
         self.send_error(500)
 
 

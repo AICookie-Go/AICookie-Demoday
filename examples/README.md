@@ -1,6 +1,6 @@
 # 按能力找示例
 
-每个例子是一个独立的 C 文件，复用同一份 [play.h](../tools/m1_play/open/play.h)。新建作品时只参考需要的逻辑，保留当前工程的硬件初始化和作者已有的设计。
+每个例子是一个独立的 C 文件，复用同一份 [play.h](../tools/m1_play/open/play.h)。新建作品时只参考需要的逻辑，保留当前工程的硬件初始化和作者已有的设计。想做专注钟可以先看秒表，想做带光标的工具可以先看画板。
 
 | 想复用的能力 | 示例和代码位置 | 最小验证 |
 | --- | --- | --- |
@@ -22,6 +22,6 @@ python3 workbuddy.py examples/original/stopwatch.c
 
 ## 从示例改编
 
-指定改编时用 `python3 tools/creator.py new my-watch --from-example stopwatch`。这只复制源码。按新需求另写 `ideas/my-watch.test.json`，保留原例。普通新作从[空骨架](../templates/original/play.c)开始，续改直接看原文件。
+指定改编时用 `python3 tools/creator.py new my-watch --from-example stopwatch`。这只复制源码。按新需求另写 `ideas/my-watch.test.json`，保留原例。普通新作从[空骨架](../templates/original/play.c)开始，已有作品按[备份与续改](../docs/development/project-handoff.md)处理。
 
 需要存档、网络、语音、AI 或传感器时，先看[能力和待接入项](../docs/sdk.md)。新增示例应包含源码、实际依赖、可复用部分、最小操作和预期结果。只有样例数据时说明数据来源，不能据此宣称设备或云服务已接通。

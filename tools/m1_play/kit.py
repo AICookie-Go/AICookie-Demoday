@@ -41,7 +41,7 @@ def stage_display(source):
         source = source.replace("memcpy(staging, cursor, chunk);",
                                 "play_pack_rgb565_be(staging, (const uint16_t *)cursor, chunk / 2);")
         source = source.replace("memcpy(staging + i * row_bytes, src, row_bytes);",
-                                "play_pack_rgb565_be(staging, (const uint16_t *)cursor, w);")
+                                "play_pack_rgb565_be(staging + i * row_bytes, src, w);")
     full, partial = source.split("void game_display_flush_rect(")
     if any(part.count("play_pack_rgb565_be(") != 1 for part in (full, partial)):
         raise ValueError("整屏或局部 staging 布局不兼容，请核对 SDK 的 RGB565 转换方式")

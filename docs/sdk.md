@@ -27,13 +27,19 @@
 
 ## 不同层能做什么
 
-| 能力 | 创作者现在可用 | 额外工作 |
+先查这项能力在哪一层实现，再决定能否直接写进单文件。下表的主机测试只覆盖列出的行为，掌机结果需另行验证。
+
+| 需求 | 可复用的源码 | 如何验证及限制 |
 | --- | --- | --- |
-| 游戏、计时、画板、交互工具 | 单文件状态机、绘制、输入、短音 | [新作起点](../templates/original/play.c) |
-| 图片、字体、长音频 | 可用矩形和只读常量设计简单图形 | [素材准备](../assets/README.md)，解码、中文字库和音频流需要适配 |
-| 输入排队、资源读取、音频缓冲 | [运行模块](../main/play_runtime/README.md)提供可复用的工程代码 | 未直接暴露成单文件 API，使用前需接入宿主 |
-| 蓝牙配网 | [组件](../components/README.md)内有工程实现 | 不等于单文件作品已能联网 |
-| 存档、IMU、麦克风、语音、远程 Agent | 单文件接口尚未提供 | 按板型接入，验证权限、超时、断线和释放。需要时先设计离线反馈 |
+| 计时、暂停、恢复 | [秒表](../examples/original/stopwatch.c)用 `play_tick` 计算时间差 | [秒表用例](../examples/original/stopwatch.test.json)检查暂停与继续，单文件可用 |
+| 方向键、绘图、局部刷新 | [画板](../examples/original/ink.c)用 `rect` 和 `present` | [画板用例](../examples/original/ink.test.json)检查移动、换色和回中，清屏效果另看浏览器 |
+| 图标、中文字库、长音频 | [素材指南](../assets/README.md)列出转换和资源预算 | 单文件支持基础绘制、ASCII 和短音。解码、字库和音频流须按目标适配 |
+| 消抖、连发、双击 | [输入组件](../components/input_abstraction/include/input_abstraction.h)供工程集成 | [状态机测试](../tests/test_input_fsm.c)检查逻辑，物理按键另测 |
+| 读取资源、缓存音频 | [运行模块](../main/play_runtime/README.md)提供读取重试与 PCM 队列 | [模块测试](../tests/test_play_runtime.c)检查重试和缓冲。实际存储、录音与播放需要驱动 |
+| 蓝牙配网 | [系统组件](../components/ble_provision/include/aic_wifi_prov.h)供工程集成 | 按[配网说明](development/engineering/wifi-provisioning.md)在目标设备核验。单文件尚无通用联网接口 |
+| 存档、传感器、语音对话、远程 Agent | 单文件暂无对应接口 | 先用标注来源的样例数据验证交互，再分别核验设备、服务和故障恢复 |
+
+[更多示例与按键用例](../examples/README.md) · [如何运行行为测试](development/behavior-tests.md)
 
 ## 接入新能力时
 

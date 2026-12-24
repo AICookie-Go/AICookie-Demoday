@@ -1,5 +1,7 @@
 # 活动离线创作包
 
+活动复测请从[版本目录](../iterations/README.md)选固定标签。解压后读 `iterations/VERSION` 或运行 `python3 tools/creator.py version` 核对工具版本。另存 ZIP 摘要，[个人作品单独备份](development/project-handoff.md)。
+
 ## 收到 ZIP 后
 
 1. 优先使用组织者提供的版本 ZIP 和同名 `.sha256` 文件。macOS 在下载目录使用 `shasum -a 256 -c 文件名.zip.sha256`，Linux 使用 `sha256sum -c 文件名.zip.sha256`，Windows 使用 `Get-FileHash 文件名.zip -Algorithm SHA256` 对照摘要。若收到的是 Actions 外层压缩包，先解压一层。

@@ -2,13 +2,15 @@
 
 | 想做的事 | 在哪里改 | 如何验证 |
 | --- | --- | --- |
-| 让 AI 做一个新玩法、专注钟或互动看板 | 在个人工作区的 `ideas/` 新建单个 C 文件，使用 [play.h](../tools/m1_play/open/play.h) | 从根目录运行 `python3 workbuddy.py ideas/my_play.c`，文件名换成自己的 |
+| 让 AI 做一个新玩法、专注钟或互动看板 | 用 [单文件模板](original/play.c) 在 `ideas/` 创建作品，依赖 [play.h](../tools/m1_play/open/play.h) | 从根目录运行 `python3 workbuddy.py ideas/my_play.c`，文件名换成自己的 |
 | 开发 ESP-IDF 与 LVGL 界面或组件 | 使用本目录的 [最小固件模板](minimal-play/play_main.c)，生成独立的 `main/plays/<name>.c` | 核对 [CMake 入口](../main/CMakeLists.txt)，在匹配的 ESP-IDF 环境构建和验证 |
-| 将单文件玩法适配正式 M1 | 保留同一份作者源码，另备对应版本的授权 SDK 与固件工具 | 按 [M1 固件指南](../tools/m1_play/README.md) 验证候选固件，另记设备结果 |
+| 将单文件玩法适配正式 M1 | 沿用同一份作者源码，先核对[仓库内 M1 套件](../sdk/m1/README.md)交付状态 | 按 [M1 固件指南](../tools/m1_play/README.md) 验证候选固件，另记设备结果 |
 
 ## 原创单文件
 
-`play_init()` 设置初始状态、绘制首屏。`play_tick(ms, held, pressed)` 根据时间和按键推进规则，使用 `present` 提交变化区域。先定好第一次操作、结果反馈、失败或完成条件和如何重来。参考 [三个可试玩样例](../examples/README.md)。这条路径无需创建根目录的 LVGL 工程入口。
+`play_init()` 设置初始状态、绘制首屏。`play_tick(ms, held, pressed)` 根据时间和按键推进规则，使用 `present` 提交变化区域。先定好第一次操作、结果反馈、失败或完成条件和如何重来。按需要参考[可试玩样例和用例](../examples/README.md)。
+
+从根目录运行 `python3 tools/creator.py new my-clock` 可创建 `ideas/my-clock.c`。已有作品直接[续改原作](../docs/development/project-handoff.md)，无需再次生成。多文件、第三方组件或联网需求先查[接口与工程支持](../docs/sdk.md)。
 
 ## LVGL 开发区
 

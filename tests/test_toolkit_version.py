@@ -1,0 +1,46 @@
+"""Check the release index in both Git checkouts and source ZIPs."""
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+HISTORY = ROOT / "iterations"
+
+
+class ToolkitVersionTests(unittest.TestCase):
+    def test_offline_version_matches_readme_changelog_and_record(self):
+        version = (HISTORY / "VERSION").read_text(encoding="ascii").strip()
+        self.assertRegex(version, r"^\d+\.\d+\.\d+$")
+        raw = subprocess.check_output([sys.executable, str(ROOT / "tools/creator.py"), "version"],
+                                      cwd=HISTORY, timeout=10)
+        self.assertEqual(json.loads(raw)["toolkit_version"], version)
+        tag = f"v{version}"
+        for path in [ROOT / "README.md", ROOT / "docs/CHANGELOG.md", HISTORY / "README.md"]:
+            with self.subTest(path=path):
+                self.assertIn(f"{tag}.md)", path.read_text(encoding="utf-8"))
+        self.assertTrue((HISTORY / f"{tag}.md").read_text(encoding="utf-8").startswith(f"# {tag} "))
+
+    def test_history_keeps_each_release_reachable(self):
+        index = (HISTORY / "README.md").read_text(encoding="utf-8")
+        for record in HISTORY.glob("v*.md"):
+            self.assertIn(f"]({record.name})", index)
+            self.assertIn(f"/tree/{record.stem})", index)
+
+    def test_plan_preserves_existing_issue_ids(self):
+        plan = (HISTORY / "PLAN.md").read_text(encoding="utf-8")
+        items = re.findall(r"^\| \[([RS]\d+)\s", plan, re.M)
+        self.assertEqual(len(items), len(set(items)))
+        for prefix, count in (("R", 17), ("S", 8)):
+            for number in range(1, count + 1):
+                self.assertIn(f"{prefix}{number:02d}", items)
+
+    def test_example_index_pairs_sources_and_behavior_cases(self):
+        examples = ROOT / "examples"
+        index = (examples / "README.md").read_text(encoding="utf-8")
+        for source in (examples / "original").glob("*.c"):
+            for item in (source, source.with_suffix(".test.json")):
+                self.assertTrue(item.is_file(), item)
+                self.assertIn(f"]({item.relative_to(examples).as_posix()})", index)

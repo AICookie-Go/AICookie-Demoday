@@ -1,5 +1,7 @@
 # 遇到问题
 
+用 `python3 tools/creator.py version` 或 [VERSION](../iterations/VERSION) 查看工具链版本。需要重现旧问题时，从[版本记录](../iterations/README.md)下载对应代码。
+
 首次准备电脑请看[分系统环境配置](../docs/development/engineering/host-setup.md)，缺 Python 也可以开始。已有环境时在工程根目录按目标诊断。
 
 | 现象 | 处理方法 |

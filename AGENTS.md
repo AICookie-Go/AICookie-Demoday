@@ -9,6 +9,7 @@ README 的复制框只供创作者使用，不递归执行。不自动更新仓�
 | 任务 | 需要的上下文 |
 | --- | --- |
 | 续改指定作品 | 先看该文件及当前改动。保留未要求改变的界面、按键和规则。涉及接口再查 [play.h](tools/m1_play/open/play.h) |
+| 备份、迁移或换电脑 | 只按[作品交接](docs/development/project-handoff.md)核对版本、源码、素材和用例。已收到交接指令时先验证原文件，不新建同名作品 |
 | 新建作品或大改交互 | [原创技能](skills/m1-create/SKILL.md)和 [play.h](tools/m1_play/open/play.h)。只在作者要求改编时复制示例 |
 | 修改原有双轨飞行关卡 | [m1-flight](skills/m1-flight/SKILL.md)，其他飞行创意按新作处理 |
 | 加资源、语音、联网、存储或传感器 | 查[能力表](docs/sdk.md)和实际实现，区分现成接口、测试数据和待开发能力 |
@@ -28,4 +29,8 @@ README 的复制框只供创作者使用，不递归执行。不自动更新仓�
 - 先审查源码和依赖。仅在主机检查源码用 `python3 tools/creator.py check ideas/my-play.c`。已有[行为用例](docs/development/behavior-tests.md)时用 `test` 替代 `check`，只验证受影响的动作。试玩用 `python3 workbuddy.py ideas/my-play.c`，替换实际文件名。仅重启自己确认的进程。
 - 交代路径、版本、操作、实际结果和未测项。主机回放和浏览器反馈分开记录。普通创作停在本机。系统安装、上传、Git 推送、设备操作和公开发布分别依授权执行。
 
-维护公共工具时运行 `python3 tools/aicookie.py test` 和相关测试。涉及根固件再按[工程说明](docs/development/engineering/build-and-test.md#根目录练习与仓库检查)构建。
+## 仓库维护
+
+仅在维护公共工具时运行 `python3 tools/aicookie.py test` 和相关测试。涉及根固件再按[工程说明](docs/development/engineering/build-and-test.md#根目录练习与仓库检查)构建。
+
+只有维护仓库版本时才查[迭代计划与版本记录](iterations/README.md)。计划中的能力不能当作当前可用接口。排障时可用 `python3 tools/creator.py version` 确认工具链版本，另记实际提交号或 ZIP 摘要。
