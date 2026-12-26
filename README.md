@@ -27,12 +27,13 @@
 | 用 AI 做个新游戏或工具 | [复制创作指令](#复制给-ai) · [新手教程](WORKBUDDY.md) · [AI 开发指南](docs/development/ai-guide.md) |
 | 继续修改，或换一个助手 | [修改原作](WORKBUDDY.md#如何改第二版) · [交给另一个助手](WORKBUDDY.md#换一个-ai-继续改) · [备份与换电脑](docs/development/project-handoff.md) |
 | 加图片、中文、交互或联网能力 | [素材与字体](assets/README.md) · [接口支持范围](docs/sdk.md) · [硬件资料](docs/hardware-design/README.md) |
+| 给原来的玩法换 IPS 屏驱 | [复制给原开发助手](IPS.md) · [核对硬件组合](sdk/m1/README.md#选包表) · [独立 IPS 屏参](sdk/m1/game_sdk/jd9853_ips.h) |
 | 准备编译环境，生成 M1 应用 BIN | [环境准备](docs/development/engineering/environment-setup.md) · [构建与测试](docs/development/engineering/build-and-test.md) |
 | 直接预览手里的 BIN | [固件预览](docs/development/engineering/simulator-testing.md#预览已有-bin) · [预览套件](sdk/preview/README.md) |
 | 在自己的掌机上使用，或分享作品 | [安装与发布条件](docs/platform/README.md) · [真机验收](docs/development/release/交付与验收.md) |
 | 扩展原生工程或贡献经验 | [架构](docs/architecture.md) · [组件](components/README.md) · [贡献指南](.github/CONTRIBUTING.md) |
 
-> **[v0.2.0](iterations/v0.2.0.md) 已带 [Game SDK v0.1.0](sdk/m1/README.md)**，用于 M1 V1.1 单文件作品联调。电脑试玩无需这套 SDK。生成掌机应用 BIN 还要有 ESP-IDF 6.0.1。固件预览工具待接入，真机效果待验。
+> **[v0.2.1](iterations/v0.2.1.md) 已带 [Game SDK v0.2.0](sdk/m1/README.md)**，用于 M1 V1.1 单文件作品联调。电脑试玩无需这套 SDK。生成掌机应用 BIN 还要有 ESP-IDF 6.0.1。固件预览工具待接入，真机效果待验。
 
 ## 复制给 AI
 
@@ -93,7 +94,9 @@ M1 面向 ESP32-S3，320 × 240 横屏，使用方向键和实体按键。硬件
 | 预览已有 BIN | 配套面板与运行时就绪后，核对加载的镜像和交互。无需重新编译 |
 | 安装与分享 | [私有推送、安装验收、公开发布](docs/platform/上传审核与下发.md)分别确认。公开作品与公开源码也分开决定 |
 
-**在 WorkBuddy 里接着说**　“把刚才试玩的这份源码编成 M1 V1.1 独立应用 BIN。给我文件路径、大小和摘要，不刷机。”
+**目标已确认是 1.2.1 IPS 时，接着说**　“沿用刚才的玩法和测试，用 `--hardware m1-121-ips` 重编独立应用。保留旧包，核对 BIN 内屏参、分区和源码摘要，给我 BIN 和报告，不刷机。”
+
+用旧版工程时请复制[完整升级提示词](IPS.md)。其他目标先查[选包表](sdk/m1/README.md#选包表)，不要从 Launcher 版本号猜屏型。
 
 <details>
 <summary>先用仓库自带的秒表检查编译环境</summary>
@@ -101,8 +104,8 @@ M1 面向 ESP32-S3，320 × 240 横屏，使用方向键和实体按键。硬件
 在仓库根目录执行。第一步只检查，第二步才生成 BIN。Windows 将 `python3` 换成 `py -3`。
 
 ```sh
-python3 tools/m1_play/flow.py doctor --target build
-python3 tools/m1_play/flow.py build --source examples/original/stopwatch.c
+python3 tools/m1_play/flow.py doctor --target build --hardware m1-121-ips
+python3 tools/m1_play/flow.py build --hardware m1-121-ips --source examples/original/stopwatch.c
 ```
 
 在命令返回的工程目录里找 `game0/build/authored_play.bin` 和 `build-report.json`。自己的作品用实际源码路径替换秒表路径。旧版只有套件说明时，[保留旧目录并迁移作品](docs/development/engineering/environment-setup.md#旧版工程如何升级)。

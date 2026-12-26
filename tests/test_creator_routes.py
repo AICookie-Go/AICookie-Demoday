@@ -37,10 +37,11 @@ class CreatorRoutes(unittest.TestCase):
             self.assertNotIn(forbidden, read(ENGINEERING / "host-setup.md"))
 
     def test_stages_use_only_their_own_targets(self):
-        self.assertEqual(commands("environment-setup.md"), ["doctor --target build"])
+        self.assertEqual(commands("environment-setup.md"), ["doctor --target build --hardware m1-121-ips"])
         build = commands("build-and-test.md")
         self.assertEqual(len(build), 2)
-        self.assertTrue(build[0].startswith("build --source "))
+        for command in build:
+            self.assertTrue(command.startswith("build --hardware m1-121-ips --source "))
         self.assertNotIn("--preview", build[0])
         self.assertIn("--preview", build[1])
         preview = commands("simulator-testing.md")

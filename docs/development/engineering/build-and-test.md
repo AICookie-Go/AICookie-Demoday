@@ -6,19 +6,21 @@
 
 ## 生成独立应用
 
+**先查[硬件组合](../../../sdk/m1/README.md#选包表)。** 以下示例仅适用 1.2.1 IPS。旧作品请先读[升级指引](../../../IPS.md)。
+
 1. 在工程根目录选定实际的 `ideas/*.c`。如目标有歧义，再运行 `python3 tools/creator.py list`。有试玩记录时比对源码 SHA-256，版本已变就保留变更、说明差异。不要自动切回示例、要求重做作品或重复试玩。
 2. 以下命令**二选一**，用实际作品路径替换示例。Windows 用 `py -3`。只编译可信、自包含的单个 C 文件。若只想验证构建链路，直接使用仓内秒表。
 
 **只生成 BIN**　不要求安装固件面板、运行时或连接设备。
 
 ```sh
-python3 tools/m1_play/flow.py build --source examples/original/stopwatch.c
+python3 tools/m1_play/flow.py build --hardware m1-121-ips --source examples/original/stopwatch.c
 ```
 
 **用户同时要求构建和预览**　固件预览工具目前另需提供。生成 BIN 成功以后才进入预览。若已执行上面的命令，直接用已有 BIN 预览，不要再编一次。
 
 ```sh
-python3 tools/m1_play/flow.py build --source examples/original/stopwatch.c --preview --open
+python3 tools/m1_play/flow.py build --hardware m1-121-ips --source examples/original/stopwatch.c --preview --open
 ```
 
 ## 核对本次结果
@@ -39,9 +41,11 @@ python3 tools/m1_play/flow.py build --source examples/original/stopwatch.c --pre
 | 字段 | 怎么看 |
 | --- | --- |
 | `toolkit_version`、`game_sdk_version`、`m1_play_version`、`play_runtime_version` | 仓库、Game SDK、M1 构建工具和玩法运行模块的版本，按[版本对照表](../../../iterations/MODULES.md)复查 |
+| `hardware`、`panel`、`panel_model`、`layout` | 本次选择的硬件、屏型、屏型号和分区方案 |
+| `lcd_verified`、`lcd_init_sha256` | 完整屏参表摘要已在应用中核实。仍需目视验收 |
 | `board`、`launcher_reference` | 目标板型与参考 Launcher。实际掌机的板号和 Launcher 需另查 |
 | `partitions_sha256`、`partition_sector_sha256` | 分区 CSV 和生成的分区扇区各自的摘要。以后者与套件参考值比对，两种文件的摘要不能互相替代 |
-| `app_version` | `dev-` 加源码 SHA-256 的前 12 位，便于辨认开发中的作品。只改 SDK 或编译参数时该值可能不变，区分实际产物用完整 BIN 摘要 |
+| `app_version` | `dev-` 加源码 SHA-256 的前 12 位和硬件配置名，便于辨认开发中的作品。只改 SDK 或编译参数时该值可能不变，区分实际产物用完整 BIN 摘要 |
 
 ### 怎样算完成
 

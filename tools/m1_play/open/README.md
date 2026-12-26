@@ -8,7 +8,7 @@
 
 ```sh
 python3 tools/creator.py test examples/original/stopwatch.c
-python3 tools/m1_play/flow.py build --source examples/original/stopwatch.c
+python3 tools/m1_play/flow.py build --hardware m1-121-ips --source examples/original/stopwatch.c
 ```
 
 换成自己的作品时，把第二条命令中的文件换成实际路径。只修改作品的 `play_init()`、`play_tick()` 及相关业务代码。生成的工程是副本，构建报告和后续验证见[构建与测试](../../../docs/development/engineering/build-and-test.md)。联调包不含 Launcher，不能当作整机镜像写入。

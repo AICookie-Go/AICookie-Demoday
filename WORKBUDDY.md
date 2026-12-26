@@ -60,7 +60,7 @@ python3 workbuddy.py ideas/my-star.c
 
 ## 满意后再考虑掌机
 
-**要打包时，告诉助手**　“把当前作品编成 M1 V1.1 独立应用 BIN，核对试玩源码和编译源码是否一致。”
+**原玩法换屏时**　复制[旧作升级提示词](IPS.md)。如果已经确认是 1.2.1 IPS，可直接说“保留当前玩法，用 `--hardware m1-121-ips` 重新出包，检查源码摘要、IPS 初始化表和存档分区，给我 BIN 与报告，不刷机。”其他版本按[选包表](sdk/m1/README.md#选包表)核实。
 
 - [Game SDK](sdk/m1/README.md) 已随本版提供。第一次请助手按[环境准备](docs/development/engineering/environment-setup.md)复用或补齐 ESP-IDF 6.0.1。已配置就直接[生成 BIN](docs/development/engineering/build-and-test.md#生成独立应用)。旧版工程缺套件时，[保留原目录并迁移作品](docs/development/engineering/environment-setup.md#旧版工程如何升级)。
 - 完成时会得到 `authored_play.bin` 和构建报告。只有源码 ZIP 时，作品已经备份，掌机固件还没生成。

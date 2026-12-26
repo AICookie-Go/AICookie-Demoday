@@ -18,8 +18,8 @@ NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost python3 -m unittest di
 在[离线包](../../offline.md)解压后的新目录运行，使用 ESP-IDF 6.0.1。无需固件预览工具和设备。
 
 ```sh
-python3 tools/m1_play/flow.py doctor --target build
-python3 tools/m1_play/flow.py build --source examples/original/stopwatch.c
+python3 tools/m1_play/flow.py doctor --target build --hardware m1-121-ips
+python3 tools/m1_play/flow.py build --hardware m1-121-ips --source examples/original/stopwatch.c
 ```
 
 按[构建结果](../engineering/build-and-test.md#核对本次结果)核对源码与镜像摘要、分区、大小和模块版本。联调示例不能证明作者的个人作品通过验收。

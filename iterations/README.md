@@ -1,6 +1,6 @@
 # 从这里接手创作者仓库
 
-**当前工具链 [v0.2.0](v0.2.0.md)**　·　[模块版本](MODULES.md)　·　[长期目标与仓库分工](GOAL.md)　·　[版本计划](PLAN.md)　·　[工作记录](WORKLOG.md)　·　[回到创作](../README.md)
+**当前工具链 [v0.2.1](v0.2.1.md)**　·　[模块版本](MODULES.md)　·　[长期目标与仓库分工](GOAL.md)　·　[版本计划](PLAN.md)　·　[工作记录](WORKLOG.md)　·　[回到创作](../README.md)
 
 给后续维护者和 AI 助手。换会话或上下文压缩后，从本页恢复。只创作个人作品时，直接按[创作入口](../README.md#我从哪里开始)继续。
 
@@ -8,11 +8,11 @@
 
 | 项目 | 本次交接 |
 | --- | --- |
-| 目前做到哪里 | v0.2.0 增加 M1 V1.1 单文件构建套件与独立模块版本。先核对[本版实测范围](v0.2.0.md#验证记录)，预览和真机验收另记 |
-| 唯一在推进的目标 | [v0.2.1 候选](PLAN.md#下一版候选-v021) · 验证新用户从空目录完成创作，并让另一助手接着改。关联 R05、R06、R08、S01、S02、S08 |
-| 下一步 | 在干净工作目录把[首页指令](../README.md#复制给-ai)给真实助手。只给入口时先观察它是否问创意，再依计划做 60 秒倒计时并改成 30 秒 |
-| 怎么算通过 | 记录工具、系统、源码版本和实际按键。另一助手不用重新初始化，改对原文件并保留其他作品。每个未测试的系统或客户端单列 |
-| 阻塞与可继续项 | 联调构建不依赖预览器。预览资源、同版真机与全新电脑仍待核验。没有真实助手或新机时可先做工具回归，不能把脚本结果记成真实用户验证 |
+| 目前做到哪里 | [v0.2.1](v0.2.1.md) 已对齐 IPS 和 TN，四组独立应用构建通过 |
+| 唯一在推进的目标 | [屏驱与分区复验](PLAN.md#屏驱与分区复验)，关联 R09、R10、S06 |
+| 下一步 | 按[旧作升级指引](../IPS.md)核对原作与新包。获准后在匹配的 1.2.1 IPS 设备上复验，保留 TN 对照 |
+| 怎么算通过 | 源码不变，报告与实物匹配，亮度、颜色、首帧、局刷、声音、X+Y 退出及重进逐项记录 |
+| 阻塞与可继续项 | 实机、Windows 待验。未确认屏型时只做离线检查。新用户交接场景留待后续 |
 | 本轮不做 | 不重建模拟器，不迁移作者目录，不以练习包替代 M1 应用。安装系统工具、上传、发布及设备操作以本次授权为准 |
 
 ## 换会话怎样恢复
@@ -36,6 +36,7 @@
 
 | 版本 | 改了什么 | 取得同一版 |
 | --- | --- | --- |
+| [v0.2.1](v0.2.1.md) · 2026-12-26 | 1.2.1 IPS 与 TN 屏参独立，按硬件重编与检查旧包 | [源码](https://github.com/AICookie-Go/AICookie-Demoday/tree/v0.2.1) · [ZIP](https://github.com/AICookie-Go/AICookie-Demoday/archive/refs/tags/v0.2.1.zip) |
 | [v0.2.0](v0.2.0.md) · 2026-12-24 | 仓内 M1 V1.1 Game SDK、单文件独立应用构建、模块版本记录 | [源码](https://github.com/AICookie-Go/AICookie-Demoday/tree/v0.2.0) · [ZIP](https://github.com/AICookie-Go/AICookie-Demoday/archive/refs/tags/v0.2.0.zip) |
 | [v0.1.1](v0.1.1.md) · 2026-12-24 | 长期建设方向、版本顺序、任务中断恢复与记录检查 | [源码](https://github.com/AICookie-Go/AICookie-Demoday/tree/v0.1.1) · [ZIP](https://github.com/AICookie-Go/AICookie-Demoday/archive/refs/tags/v0.1.1.zip) |
 | [v0.1.0](v0.1.0.md) · 2026-12-24 | 按任务开始创作、检查本机环境、分开构建与预览、保留交接信息 | [源码](https://github.com/AICookie-Go/AICookie-Demoday/tree/v0.1.0) · [ZIP](https://github.com/AICookie-Go/AICookie-Demoday/archive/refs/tags/v0.1.0.zip) |

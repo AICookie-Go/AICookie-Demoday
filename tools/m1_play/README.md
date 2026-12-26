@@ -1,8 +1,8 @@
 # M1 构建工具
 
-[模块版本 v0.2.0](VERSION) · [组合记录](../../iterations/MODULES.md) · [单文件入口](open/README.md) · [板级 SDK](../../sdk/m1/README.md)
+[模块版本 v0.3.0](VERSION) · [组合记录](../../iterations/MODULES.md) · [单文件入口](open/README.md) · [板级 SDK](../../sdk/m1/README.md)
 
-默认支持 WLX-TMDCJ-M1 V1.1。使用 ESP-IDF 6.0.1 和随仓 Game SDK 编译独立应用，不需要设备或面板。V1.0 不能混用。
+按[选包表](../../sdk/m1/README.md#选包表)指定 `--hardware`，本文示例为 1.2.1 IPS。运行 `python3 tools/m1_play/flow.py hardware` 列出组合，用 `python3 tools/m1_play/flow.py identify --bin "旧应用.bin"` 离线识别已知屏参。使用 ESP-IDF 6.0.1 和随仓 Game SDK 编译独立应用，不需要设备或面板。V1.0 不能混用。
 
 创作者从下表选择一项即可。原工具的参数、颜色与工程机验收说明供维护者按需查阅。仅在电脑上试玩时使用[现有作品](../../examples/README.md)或[本地工作台](../../WORKBUDDY.md)，无需进行固件操作。
 
@@ -28,20 +28,13 @@
 在仓库根目录执行。输出的项目目录含 `build-report.json`，其中 `file` 指向生成的独立应用。
 
 ```sh
-python3 tools/m1_play/flow.py doctor --target build
-python3 tools/m1_play/flow.py build --source examples/original/stopwatch.c
+python3 tools/m1_play/flow.py doctor --target build --hardware m1-121-ips
+python3 tools/m1_play/flow.py build --hardware m1-121-ips --source examples/original/stopwatch.c
 ```
 
-首次检查使用 `python3 tools/m1_play/flow.py doctor --target build`。已有环境直接[生成应用并核对报告](../../docs/development/engineering/build-and-test.md#生成独立应用)。
+首次检查使用 `python3 tools/m1_play/flow.py doctor --target build --hardware m1-121-ips`。已有环境直接[生成应用并核对报告](../../docs/development/engineering/build-and-test.md#生成独立应用)。
 
 ### 预览已有 BIN
-
-在仓库根目录执行。输出的项目目录含 `build-report.json`，其中 `file` 指向生成的独立应用。
-
-```sh
-python3 tools/m1_play/flow.py doctor --target build
-python3 tools/m1_play/flow.py build --source examples/original/stopwatch.c
-```
 
 首次检查使用 `python3 tools/m1_play/flow.py doctor --target preview`。按[已有镜像预览](../../docs/development/engineering/simulator-testing.md#预览已有-bin)运行，不需要源码和构建 SDK。
 
@@ -49,7 +42,7 @@ python3 tools/m1_play/flow.py build --source examples/original/stopwatch.c
 
 按[组合任务](../../docs/development/engineering/build-and-test.md#生成独立应用)出包后启动面板。默认工程放在用户目录 `.aicookie/plays/` 下。每次生成独立目录，保持原 SDK 和作品不变。预览失败时先保留原应用。
 
-旧命令 `bash tools/m1_play/create.sh --source "$PWD/ideas/light-box.c"` 仍为组合任务。可在 `--source` 前加 `--build-only`。只有指定原双轨飞行示例时才用 `bash tools/m1_play/create.sh "COOKIE DODGE" "0011011010100101"`，需提供外部配套完整版 SDK，另需原工程的 profile、启动、电池、配置、存储、IMU 和日志接口。
+旧命令 `bash tools/m1_play/create.sh --source "$PWD/ideas/light-box.c" --hardware m1-121-ips` 仍为组合任务。可在 `--source` 前加 `--build-only`。只有指定原双轨飞行示例时才用 `bash tools/m1_play/create.sh "COOKIE DODGE" "0011011010100101"`，需提供外部配套完整版 SDK，另需原工程的 profile、启动、电池、配置、存储、IMU 和日志接口。
 
 <details>
 <summary>维护者调试时如何覆盖位置</summary>

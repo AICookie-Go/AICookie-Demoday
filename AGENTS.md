@@ -22,7 +22,7 @@ README 的复制框只供创作者使用，不递归执行。不自动更新仓�
 | 只预览已有 BIN | 直接去[固件预览](docs/development/engineering/simulator-testing.md#预览已有-bin)。不读编译教程，不要求源码或构建 SDK |
 | 上机、排障、归档或贡献 | [按需选技能](skills/README.md)。M1 用[匹配工程](tools/m1_play/README.md)，根目录练习包禁用于 M1 |
 
-**作者要给掌机打包时**　默认继续已经选定的单文件作品，按 `--source` 生成 M1 V1.1 独立应用。仓库已带 [Game SDK](sdk/m1/README.md)，无需寻找私有工程或预览器。先核对版本和板型，旧版缺件时按[升级步骤](docs/development/engineering/environment-setup.md#旧版工程如何升级)保留原作。未出 BIN 时明确受阻原因和恢复步骤。作者另要源码 ZIP 才做备份，备份成功后仍保留未完成的固件任务。联调包止于本地构建和校验。
+**作者要给掌机打包时**　默认继续已经选定的单文件作品，先核对[主板、实物屏与分区](sdk/m1/README.md#选包表)，按 `--hardware` 和 `--source` 生成 M1 V1.1 独立应用。已明确 1.2.1 IPS 时用 `m1-121-ips`。旧玩法按[升级指引](IPS.md)取原源码重编，不替换旧 BIN。未知组合先核实，不能只按版本选屏。仓库已带 [Game SDK](sdk/m1/README.md)，无需寻找私有工程或预览器。先核对版本和板型，旧版缺件时按[升级步骤](docs/development/engineering/environment-setup.md#旧版工程如何升级)保留原作。未出 BIN 时明确受阻原因和恢复步骤。作者另要源码 ZIP 才做备份，备份成功后仍保留未完成的固件任务。联调包止于本地构建和校验。
 
 ## 本地作品
 

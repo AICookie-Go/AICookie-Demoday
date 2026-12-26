@@ -8,10 +8,12 @@
 
 **只检查时不安装。** 需要安装时，先说明缺项、来源、影响范围及所需权限，按现有授权执行。只在必要时请创作者确认系统弹窗或授权。核验发行方和对应版本的签名或校验值，拒绝不匹配的包。不要写永久 PATH、覆盖其他工具链或降低系统安全策略。
 
+[核对屏型与布局](../../../sdk/m1/README.md#选包表)后再选 `--hardware`，本页以 1.2.1 IPS 为例。v0.2.0 的旧包仅带 TN 参数。换屏按[原作升级](../../../IPS.md)在新目录重编。
+
 单文件 `--source` 默认从仓库读取 [M1 V1.1 联调 Game SDK](../../../sdk/m1/README.md)，无需设置私有路径。先确认 `sdk/m1/VERSION` 在当前工程内，只有说明文件时先看[旧版工程如何升级](#旧版工程如何升级)。在仓库根目录运行下方检查。Windows 使用 `py -3` 或已验证的 Python。若缺 Python，先复用已有解释器，或按 [Mac](host-setup.md#macos) 或 [Windows](host-setup.md#windows) 的 Python 小节补齐，无需先跑源码试玩。
 
 ```sh
-python3 tools/m1_play/flow.py doctor --target build
+python3 tools/m1_play/flow.py doctor --target build --hardware m1-121-ips
 ```
 
 这个命令只检查构建所需的两项，不启动面板、不出包。看 `checks.kit` 和 `checks.idf`，缺项时退出码为 2。不要因此清理已有环境。
