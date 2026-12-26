@@ -1,5 +1,7 @@
 # M1 构建与测试
 
+**先检查作品能力。** 使用 [`play_services.h`](../services.md) 的作品目前限电脑体验。构建工具会在探测 IDF 前停止。保留源码和存档，等掌机服务接入后再打包。
+
 已有作品源码，想得到 Launcher 可用的独立应用候选时，从这里开始。只预览现成镜像请直接看[已有 BIN](simulator-testing.md#预览已有-bin)。仅做电脑试玩请回到[作品验证](../behavior-tests.md)。
 
 **首次出包、换机或缺工具**　先看[固件环境准备](environment-setup.md#先检查现有环境)。已有可用环境时直接构建，命令会自行检查 SDK 和 IDF。本版已带 [Game SDK](../../../sdk/m1/README.md)，单文件默认面向 WLX-TMDCJ-M1 V1.1 和 ESP-IDF 6.0.1，不能跨用 V1.0 的引脚配置。
@@ -69,3 +71,7 @@ python3 tools/m1_play/flow.py build --hardware m1-121-ips --source examples/orig
 兼容 `bash tools/validate.sh --static` 与 `bash tools/build_all.sh`。脚本会复用匹配配置的构建目录。版本或配置变更时按诊断保留旧产物后再重配。构建报告位于 `build/practice-report.json`。报告不证明真机通过，练习产物均不可安装至 M1。
 
 构建、主机、交互、设备结果分列。静态检查没有验证中文字形覆盖、全部禁用接口、平台审核或设备行为。
+
+### 输出路径导致构建停止
+
+本机 macOS 与 ESP-IDF 6.0.1 在指定含中文的输出目录时曾报 `cannot read spec file ... picolibc.specs`。若命中同一错误，保留原作品和日志，只用 `--out` 另选一个仓库外、尚未创建、无空格的纯英文短路径。作品源码仍可保留在原目录。

@@ -26,6 +26,18 @@ class CreatorTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     creator.create(name, None)
 
+    def test_connected_handoff_and_limits(self):
+        with tempfile.TemporaryDirectory(dir=ROOT) as tmp, patch.object(creator, "IDEAS", Path(tmp)):
+            info = creator.create("my-weather", "connected")
+            path = ROOT / info["path"]
+            note = creator.handoff(path)
+            self.assertIn(info["sha256"], note)
+            self.assertIn("/status", note)
+            self.assertIn("AICOOKIE_NET_HOSTS", note)
+            self.assertIn(hashlib.sha256(creator.SERVICE_API.read_bytes()).hexdigest(), note)
+            self.assertNotIn(str(ROOT), note)
+            self.assertEqual(creator.capabilities()["bundled_m1"]["services_build"], "HOST_ONLY")
+
     def test_handoff_only_identifies_author_file_and_api(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp) / "ideas"

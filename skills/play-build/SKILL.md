@@ -7,6 +7,7 @@ description: 从指定作品源码生成 M1 独立应用 BIN，或按明确请�
 
 ## 先判断有没有必要构建
 
+- **源码依赖 `play_services.h`**　[联网和存档](../../docs/development/services.md)只支持电脑，说明限制即可。无需安装工具链，不自动改写作品。
 - **已有 BIN，只想预览**　直接按[固件预览](../../docs/development/engineering/simulator-testing.md#预览已有-bin)核对已有镜像，无需作品源码。
 - **已有作品，只想在电脑上看效果**　用 `python3 workbuddy.py "实际作品.c"` 打开可信的原文件，不创建新作品。
 - **只要求准备或检查**　按[环境技能](../play-setup/SKILL.md)中匹配的一行执行后结束。

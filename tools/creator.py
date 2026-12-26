@@ -11,12 +11,45 @@ import subprocess
 import sys
 import tempfile
 
+# The Mac/Windows bootstrap uses Python -I, which omits the script directory.
+if __name__ == "__main__" and sys.flags.isolated:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 ROOT = Path(__file__).resolve().parents[1]
 IDEAS = ROOT / "ideas"
 EXAMPLES = ROOT / "examples/original"
 HOST = ROOT / "tools/m1_play"
 API = HOST / "open/play.h"
+SERVICE_API = HOST / "open/play_services.h"
 VERSION_FILE = ROOT / "iterations/VERSION"
+
+
+def service_fingerprint(source):
+    if __name__ == "__main__":
+        from play_features import uses_services
+    else:
+        from tools.play_features import uses_services
+    if uses_services(source.read_bytes()):
+        return hashlib.sha256(SERVICE_API.read_bytes()).hexdigest()
+    return None
+
+
+def capabilities():
+    """Describe shipped adapters. Never open a socket, activate IDF or query a device."""
+    return {
+        "toolkit_version": toolkit_version(),
+        "toolkit_stage": "candidate" if (ROOT / "iterations/CANDIDATE").exists() else "release",
+        "header": "tools/m1_play/open/play_services.h",
+        "services_api_sha256": hashlib.sha256(SERVICE_API.read_bytes()).hexdigest(),
+        "host": {"https_get": "ASYNC", "default_host": "api.open-meteo.com",
+                 "response_bytes": 4095, "storage": "PER_SOURCE_PATH",
+                 "max_keys": 10, "value_bytes": 511, "cache_seconds": 300},
+        "bundled_m1": {"services_build": "HOST_ONLY", "network": "UNSUPPORTED",
+                       "persistent_store": "UNSUPPORTED"},
+        "example": "examples/original/connected.c",
+        "guide": "docs/development/services.md",
+        "live": "NOT RUN", "browser": "NOT RUN", "device": "NOT RUN",
+    }
 
 
 def toolkit_version():
@@ -118,13 +151,16 @@ def handoff(arg):
     source = info["path"]
     action = "test" if path.with_suffix(".test.json").is_file() else "check"
     api = hashlib.sha256(API.read_bytes()).hexdigest()
+    services = service_fingerprint(path)
+    extra = (f"另核对 play_services.h 的 SHA-256 {services}，见 docs/development/services.md。"
+             "此作品仅支持电脑试玩。先核对作品需要的公开域名，默认仅 api.open-meteo.com，其他域名按需设置本进程 AICOOKIE_NET_HOSTS。\n") if services else ""
     return (
         f"请在当前 AICookie 工程继续修改 {source}，读本地 README.md 入口表和 AGENTS.md，接口有变化才查 play.h。\n"
         f"工具链版本 v{toolkit_version()}。交接时的源码 SHA-256 为 {info['sha256']}，play.h 的 SHA-256 为 {api}。\n"
-        "先比对两份摘要。有差异就说明变更并保留现有文件，核对要改的版本。\n"
+        f"{extra}先比对以上摘要。有差异就说明变更并保留现有文件，核对要改的版本。\n"
         "保留可恢复副本，只改本作品，保留没有要求更改的规则与操作。\n"
         f"审查源码和用例，改后执行 python3 tools/creator.py {action} {source}，再用 python3 workbuddy.py {source} 本机试玩。\n"
-        "报告改动、实际按键结果、未验证项与新版本。不要上传、推送或操作设备。\n"
+        "核对本次地址的 /status 与修改后的源码摘要，再报告实际地址、按键结果、未验证项与新版本。不要上传、推送或操作设备。\n"
         "这次想改的是……"
     )
 
@@ -196,6 +232,7 @@ def check(arg, *, behavior=False):
     path = source_path(arg)
     info = describe(path)
     api_digest = hashlib.sha256(API.read_bytes()).hexdigest()
+    services = service_fingerprint(path)
     if behavior:
         case = path.with_suffix(".test.json")
         if case.is_symlink() or not case.is_file():
@@ -212,7 +249,8 @@ def check(arg, *, behavior=False):
         subprocess.run([cc, "-std=c11", "-O2", "-I", str(API.parent), str(HOST / "host/driver.c"),
                         str(path), "-o", str(target), "-lm"], cwd=tmp, check=True, timeout=90)
         def unchanged():
-            if describe(path) != info or hashlib.sha256(API.read_bytes()).hexdigest() != api_digest:
+            if (describe(path) != info or hashlib.sha256(API.read_bytes()).hexdigest() != api_digest
+                    or service_fingerprint(path) != services):
                 raise ValueError("源码或接口发生变化，请重新检查")
             if behavior and case.read_bytes() != data:
                 raise ValueError("行为用例发生变化，请重新验证")
@@ -220,6 +258,9 @@ def check(arg, *, behavior=False):
         unchanged()
         result = dict(info, toolkit_version=toolkit_version(), api_sha256=api_digest, host_link="PASS", gameplay="NOT RUN",
                       browser="NOT RUN", firmware="NOT RUN", device="NOT RUN")
+        if services:
+            result.update(services_api_sha256=services, live="NOT RUN", persistent_store="NOT RUN",
+                          bundled_m1=capabilities()["bundled_m1"])
         if behavior:
             replay(target, steps, frames)
             unchanged()
@@ -232,6 +273,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     commands = ap.add_subparsers(dest="action", required=True)
     commands.add_parser("version", help="显示创作者工具链版本，无需编译器或 Git")
+    commands.add_parser("capabilities", help="查看联网和存档能力，不发起网络请求")
     commands.add_parser("doctor")
     commands.add_parser("list")
     new = commands.add_parser("new")
@@ -241,6 +283,8 @@ def main():
     commands.add_parser("test", help="执行可信的本机作品并回放同名 .test.json").add_argument("source")
     commands.add_parser("handoff", help="只打印交接给 AI 的指令和版本，不含源码").add_argument("source")
     a = ap.parse_args()
+    if a.action == "capabilities":
+        return capabilities()
     if a.action == "version":
         from module_versions import versions
         return versions()
@@ -253,7 +297,8 @@ def main():
                 for folder in (IDEAS, EXAMPLES) if not folder.is_symlink()}
     if a.action in ("check", "test"):
         return check(a.source, behavior=a.action == "test")
-    required = [API, ROOT / "workbuddy.py", ROOT / "templates/original/play.c",
+    required = [API, SERVICE_API, HOST / "host/services.h", HOST / "host/services.py",
+                ROOT / "tools/play_features.py", ROOT / "workbuddy.py", ROOT / "templates/original/play.c",
                 *[HOST / "host" / x for x in ("driver.c", "preview.js", "index.html", "m1-front.png")]]
     missing = [f.relative_to(ROOT).as_posix() for f in required if not f.is_file()]
     cc = compiler()

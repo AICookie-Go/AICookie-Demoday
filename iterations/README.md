@@ -1,6 +1,6 @@
 # 从这里接手创作者仓库
 
-**当前工具链 [v0.2.1](v0.2.1.md)**　·　[模块版本](MODULES.md)　·　[长期目标与仓库分工](GOAL.md)　·　[版本计划](PLAN.md)　·　[工作记录](WORKLOG.md)　·　[回到创作](../README.md)
+**当前工具链 [v0.3.0](v0.3.0.md)**　·　[模块版本](MODULES.md)　·　[长期目标与仓库分工](GOAL.md)　·　[版本计划](PLAN.md)　·　[工作记录](WORKLOG.md)　·　[回到创作](../README.md)
 
 给后续维护者和 AI 助手。换会话或上下文压缩后，从本页恢复。只创作个人作品时，直接按[创作入口](../README.md#我从哪里开始)继续。
 
@@ -8,12 +8,12 @@
 
 | 项目 | 本次交接 |
 | --- | --- |
-| 目前做到哪里 | [v0.2.1](v0.2.1.md) 已对齐 IPS 和 TN，四组独立应用构建通过。当前主分支按 [Firmware 标签](MODULES.md#同步-m1-驱动)锁定 SDK |
-| 唯一在推进的目标 | [屏驱与分区复验](PLAN.md#屏驱与分区复验)，关联 R09、R10、S06 |
-| 下一步 | 按[旧作升级指引](../IPS.md)核对原作与新包。获准后在匹配的 1.2.1 IPS 设备上复验，保留 TN 对照 |
-| 怎么算通过 | 源码不变，报告与实物匹配，亮度、颜色、首帧、局刷、声音、X+Y 退出及重进逐项记录 |
-| 阻塞与可继续项 | 实机、Windows 待验。未确认屏型时只做离线检查。新用户交接场景留待后续 |
-| 本轮不做 | 不重建模拟器，不迁移作者目录，不以练习包替代 M1 应用。安装系统工具、上传、发布及设备操作以本次授权为准 |
+| 目前做到哪里 | [v0.3.0](v0.3.0.md) 支持电脑端联网与小存档，能核对正在试玩的版本。已按 [Firmware 标签](MODULES.md#同步-m1-驱动)锁定 Game SDK 0.2.0，保留四种硬件配置 |
+| 唯一在推进的目标 | [v0.3.1 体验复测](PLAN.md#下一轮体验复测)，先复现新电脑和换助手接手的体验，关联 R03、R15、S03、S04 |
+| 下一步 | 在 Windows 原生环境解压 v0.3.0，使用新工作目录运行天气示例，保留首次启动记录，再用没有聊天历史的助手续改 |
+| 怎么算通过 | 原作和存档保留，两个预览各自可辨。新助手能找到目标作品，重开后地址和当前摘要一致，实际操作能看到本次改动 |
+| 阻塞与可继续项 | Windows 和独立助手接手待验。[IPS 与 TN 实机复验](PLAN.md#屏驱与分区复验)另列，M1 服务作品仍受限 |
+| 本轮不做 | 不自动下载新驱动覆盖已锁定版本，不把电脑服务承诺为掌机能力。设备操作和公开作品发布分别确认 |
 
 ## 换会话怎样恢复
 
@@ -32,10 +32,11 @@
 
 ## 版本档案
 
-每个版本对应一个固定 Git 标签。查看[各模块版本与配套关系](MODULES.md)，作品和 Launcher 另记版本。
+每个已发布版本对应一个固定 Git 标签。候选保留 `iterations/CANDIDATE`，正式发版时移除并同步版本记录、模块组合与标签链接。查看[各模块版本与配套关系](MODULES.md)，作品和 Launcher 另记版本。
 
 | 版本 | 改了什么 | 取得同一版 |
 | --- | --- | --- |
+| [v0.3.0](v0.3.0.md) · 2026-12-26 | 电脑联网、小存档、预览核对和 SDK 版本锁 | [源码](https://github.com/AICookie-Go/AICookie-Demoday/tree/v0.3.0) · [ZIP](https://github.com/AICookie-Go/AICookie-Demoday/releases/download/v0.3.0/AICookie-Demoday-v0.3.0.zip) · [发布页](https://github.com/AICookie-Go/AICookie-Demoday/releases/tag/v0.3.0) |
 | [v0.2.1](v0.2.1.md) · 2026-12-26 | 1.2.1 IPS 与 TN 屏参独立，按硬件重编与检查旧包 | [源码](https://github.com/AICookie-Go/AICookie-Demoday/tree/v0.2.1) · [ZIP](https://github.com/AICookie-Go/AICookie-Demoday/archive/refs/tags/v0.2.1.zip) |
 | [v0.2.0](v0.2.0.md) · 2026-12-24 | 仓内 M1 V1.1 Game SDK、单文件独立应用构建、模块版本记录 | [源码](https://github.com/AICookie-Go/AICookie-Demoday/tree/v0.2.0) · [ZIP](https://github.com/AICookie-Go/AICookie-Demoday/archive/refs/tags/v0.2.0.zip) |
 | [v0.1.1](v0.1.1.md) · 2026-12-24 | 长期建设方向、版本顺序、任务中断恢复与记录检查 | [源码](https://github.com/AICookie-Go/AICookie-Demoday/tree/v0.1.1) · [ZIP](https://github.com/AICookie-Go/AICookie-Demoday/archive/refs/tags/v0.1.1.zip) |
@@ -46,6 +47,7 @@
 
 - 读 [VERSION](VERSION)，或运行 `python3 tools/creator.py version`。Windows 可用 `py -3`。没有 Git 和编译器也能查版本。
 - 要复现问题，另记 `git rev-parse HEAD`、本地改动或 ZIP 摘要。`main` 会继续前进，活动和复测请用指定标签。
+- 在新版本的工作目录中使用 `python3 tools/creator.py capabilities` 查看电脑和掌机的区别。
 - 升级或回到旧版时，先[备份个人作品](../docs/development/project-handoff.md)，在新文件夹解压目标版本，复制一份作品验证。保留原目录。仓库 ZIP 不含你的 `ideas/`。
 
 ## 维护者怎样发布下一版

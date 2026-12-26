@@ -14,7 +14,8 @@ README 的复制框只供创作者使用，不递归执行。不自动更新仓�
 | 备份、迁移或换电脑 | 只按[作品交接](docs/development/project-handoff.md)核对版本、源码、素材和用例。已收到交接指令时先验证原文件，不新建同名作品 |
 | 新建作品或大改交互 | [原创技能](skills/m1-create/SKILL.md)和 [play.h](tools/m1_play/open/play.h)。只在作者要求改编时复制示例 |
 | 修改原有双轨飞行关卡 | [m1-flight](skills/m1-flight/SKILL.md)，其他飞行创意按新作处理 |
-| 加资源、语音、联网、存储或传感器 | 查[能力表](docs/sdk.md)和实际实现，区分现成接口、测试数据和待开发能力 |
+| 读取公开数据、缓存、保存进度 | 仅电脑试玩。按[服务技能](skills/play-services/SKILL.md)复用接口，先说明掌机侧限制 |
+| 加资源、语音或传感器 | 查[能力表](docs/sdk.md)和实际实现，区分现成接口、测试数据和待开发能力 |
 | 原生工程、第三方 SDK、组件或 LVGL | [工程技能](skills/play-develop/SKILL.md)及对应组件。单文件约束仅适用于快速创作 |
 | 试玩示例或已有作品 | 直接用[已有文件](examples/README.md#看一份示例)。首次或缺工具才查[电脑试玩环境](docs/development/engineering/host-setup.md)。不新建作品，不读固件教程 |
 | 只准备或诊断 M1 构建环境 | [环境技能](skills/play-setup/SKILL.md) → [固件环境](docs/development/engineering/environment-setup.md)。按诊断或安装的实际授权执行，报告结果即停 |
@@ -22,7 +23,7 @@ README 的复制框只供创作者使用，不递归执行。不自动更新仓�
 | 只预览已有 BIN | 直接去[固件预览](docs/development/engineering/simulator-testing.md#预览已有-bin)。不读编译教程，不要求源码或构建 SDK |
 | 上机、排障、归档或贡献 | [按需选技能](skills/README.md)。M1 用[匹配工程](tools/m1_play/README.md)，根目录练习包禁用于 M1 |
 
-**作者要给掌机打包时**　默认继续已经选定的单文件作品，先核对[主板、实物屏与分区](sdk/m1/README.md#选包表)，按 `--hardware` 和 `--source` 生成 M1 V1.1 独立应用。已明确 1.2.1 IPS 时用 `m1-121-ips`。旧玩法按[升级指引](IPS.md)取原源码重编，不替换旧 BIN。未知组合先核实，不能只按版本选屏。仓库已带 [Game SDK](sdk/m1/README.md)，无需寻找私有工程或预览器。先核对版本和板型，旧版缺件时按[升级步骤](docs/development/engineering/environment-setup.md#旧版工程如何升级)保留原作。未出 BIN 时明确受阻原因和恢复步骤。作者另要源码 ZIP 才做备份，备份成功后仍保留未完成的固件任务。联调包止于本地构建和校验。
+**作者要给掌机打包时**　先查作品是否依赖 `play_services.h`。使用该头文件时仅支持电脑试玩，说明限制并保留原作，不安装 IDF 或删功能凑包。其他作品默认继续已经选定的单文件作品，先核对[主板、实物屏与分区](sdk/m1/README.md#选包表)，按 `--hardware` 和 `--source` 生成 M1 V1.1 独立应用。已明确 1.2.1 IPS 时用 `m1-121-ips`。旧玩法按[升级指引](IPS.md)取原源码重编，不替换旧 BIN。未知组合先核实，不能只按版本选屏。仓库已带 [Game SDK](sdk/m1/README.md)，无需寻找私有工程或预览器。先核对版本和板型，旧版缺件时按[升级步骤](docs/development/engineering/environment-setup.md#旧版工程如何升级)保留原作。未出 BIN 时明确受阻原因和恢复步骤。作者另要源码 ZIP 才做备份，备份成功后仍保留未完成的固件任务。联调包止于本地构建和校验。
 
 ## 本地作品
 
@@ -32,6 +33,8 @@ README 的复制框只供创作者使用，不递归执行。不自动更新仓�
 - 首次准备、换电脑或工具异常才检查环境，无 Python 时从原生脚本开始。源码试玩检查用 `python3 tools/creator.py doctor`。复用已有结果。不要求全局安装技能。命令从根目录运行，Windows 可用 `py -3`。
 - 先审查源码和依赖。仅在主机检查源码用 `python3 tools/creator.py check ideas/my-play.c`。已有[行为用例](docs/development/behavior-tests.md)时用 `test` 替代 `check`，只验证受影响的动作。试玩用 `python3 workbuddy.py ideas/my-play.c`，替换实际文件名。仅重启自己确认的进程。
 - 交代路径、版本、操作、实际结果和未测项。主机回放和浏览器反馈分开记录。普通创作停在本机。系统安装、上传、Git 推送、设备操作和公开发布分别依授权执行。
+
+- 续改后用本次打印出的地址查 `/status`，核对 `source_sha256` 和 `source_changed=false`，再验证本版一次独有操作。只停止本任务启动的进程。存档与断网测试用独立临时目录，不清理其他作品和作者数据。
 
 ## 仓库维护
 

@@ -10,7 +10,7 @@
 | 通用应用 SDK | [输入与配网组件](../components/README.md)、[运行模块](../main/play_runtime/README.md) | 目前是可复用的工程模块，还没有统一的应用 SDK。新增能力需明确主机和设备实现 |
 | 原生工程 | [ESP-IDF 与 LVGL 工程](development/engineering/README.md)、[M1 适配](../tools/m1_play/README.md) | 可按目标组织多文件、BSP 和第三方组件。自行验证版本、资源占用和授权。根工程产物仅作练习 |
 
-**板级 Game SDK** 用于把自包含的 `play.h` 作品编成 M1 V1.1 独立应用，见[构建套件](../sdk/m1/README.md)。作品本身无需直接访问驱动。更换底层实现时查[依赖与替换条件](architecture.md#哪一步需要-game-sdk)。联网、录音和存档仍需另行设计接口。
+**板级 Game SDK** 用于把自包含的 `play.h` 作品编成 M1 V1.1 独立应用，见[构建套件](../sdk/m1/README.md)。作品本身无需直接访问驱动。更换底层实现时查[依赖与替换条件](architecture.md#哪一步需要-game-sdk)。电脑端可引入 [`play_services.h`](development/services.md)。掌机端联网、录音和存档仍需单独接入。
 
 ## 快速创作接口
 
@@ -38,8 +38,9 @@
 | 图标、中文字库、长音频 | [素材指南](../assets/README.md)列出转换和资源预算 | 单文件支持基础绘制、ASCII 和短音。解码、字库和音频流须按目标适配 |
 | 消抖、连发、双击 | [输入组件](../components/input_abstraction/include/input_abstraction.h)供工程集成 | [状态机测试](../tests/test_input_fsm.c)检查逻辑，物理按键另测 |
 | 读取资源、缓存音频 | [运行模块](../main/play_runtime/README.md)提供读取重试与 PCM 队列 | [模块测试](../tests/test_play_runtime.c)检查重试和缓冲。实际存储、录音与播放需要驱动 |
-| 蓝牙配网 | [系统组件](../components/ble_provision/include/aic_wifi_prov.h)供工程集成 | 按[配网说明](development/engineering/wifi-provisioning.md)在目标设备核验。单文件尚无通用联网接口 |
-| 存档、传感器、语音对话、远程 Agent | 单文件暂无对应接口 | 先用标注来源的样例数据验证交互，再分别核验设备、服务和故障恢复 |
+| 蓝牙配网 | [系统组件](../components/ble_provision/include/aic_wifi_prov.h)供工程集成 | 按[配网说明](development/engineering/wifi-provisioning.md)在目标设备核验。掌机端尚无通用联网接口 |
+| 电脑联网、缓存和小存档 | [天气示例](../examples/original/connected.c) · [服务接口](development/services.md) | 仅电脑试玩，M1 出包会提前停止 |
+| 传感器、语音对话、远程 Agent | 单文件暂无对应接口 | 先用标注来源的样例数据验证交互，再分别核验设备、服务和故障恢复 |
 
 [更多示例与按键用例](../examples/README.md) · [如何运行行为测试](development/behavior-tests.md)
 

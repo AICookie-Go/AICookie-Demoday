@@ -13,8 +13,13 @@ def version_at(folder):
 
 
 def versions(kit=None):
+    toolkit = version_at(ROOT / "iterations")
+    marker = ROOT / "iterations/CANDIDATE"
+    if marker.is_file() and marker.read_text(encoding="ascii").strip() != toolkit:
+        raise ValueError("候选版本与 iterations/VERSION 不匹配")
     return {
-        "toolkit_version": version_at(ROOT / "iterations"),
+        "toolkit_version": toolkit,
+        "toolkit_stage": "candidate" if marker.is_file() else "release",
         "game_sdk_version": version_at(kit if kit is not None else ROOT / "sdk/m1"),
         "m1_play_version": version_at(ROOT / "tools/m1_play"),
         "play_runtime_version": version_at(ROOT / "main/play_runtime"),

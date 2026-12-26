@@ -10,9 +10,9 @@
 保留当前源码、素材、存档、用例、旧 BIN 和未提交修改。不要重做玩法、改配色、改按键或覆盖旧工程。
 先确认我正在用的实际版本，记录源码 SHA-256。有多个版本无法区分时先问我，不要退回旧备份或用示例顶替。
 
-使用 https://github.com/AICookie-Go/AICookie-Demoday 的 v0.2.1 标签。
+使用 https://github.com/AICookie-Go/AICookie-Demoday 的 v0.3.0 标签。
 旧环境请把该版本完整取到独立目录，只用当前作品副本，不合并覆盖。复用 ESP-IDF 6.0.1。
-如果是需要完整原生组件或电脑服务的作品，先说明依赖，不能删功能来凑出包。
+若依赖 play_services.h，保留完整作品并在电脑试玩阶段停止，不必安装 IDF。自带原生组件的作品请用原生工程流程。
 在新版仓库根目录，将下列路径换成我的实际作品路径。Windows 可用 py -3。
 先执行 python3 tools/creator.py test "ideas/作品名.c"，无用例时将 test 换成 check。保留失败记录。
 python3 tools/m1_play/flow.py doctor --target build --kit sdk/m1 --hardware m1-121-ips
@@ -29,7 +29,7 @@ lcd_verified=true、layout=save-100k。
 
 ```text
 请在原来的 AICookie M1 玩法工程上单独做 1.2.1 IPS 适配，保留原 TN 构建和玩法逻辑。
-基准 https://github.com/AICookie-Go/AICookie-Demoday/tree/v0.2.1/sdk/m1
+基准 https://github.com/AICookie-Go/AICookie-Demoday/tree/v0.3.0/sdk/m1
 先核对实际编进游戏的 LCD 驱动、引脚、分区和应用入口。只修改副本或独立分支。
 保留原工具链和工程依赖。若已含两套初始化表，选择 IPS 并逐条比对。
 否则从 game_sdk/jd9853_ips.h 引入完整 26 条序列，保留顺序、重复指令和延时。

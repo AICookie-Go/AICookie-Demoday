@@ -26,14 +26,19 @@
 | 在电脑上试玩一个已有作品 | [挑选示例](examples/README.md) · [电脑试玩环境](docs/development/engineering/host-setup.md) |
 | 用 AI 做个新游戏或工具 | [复制创作指令](#复制给-ai) · [新手教程](WORKBUDDY.md) · [AI 开发指南](docs/development/ai-guide.md) |
 | 继续修改，或换一个助手 | [修改原作](WORKBUDDY.md#如何改第二版) · [交给另一个助手](WORKBUDDY.md#换一个-ai-继续改) · [备份与换电脑](docs/development/project-handoff.md) |
-| 加图片、中文、交互或联网能力 | [素材与字体](assets/README.md) · [接口支持范围](docs/sdk.md) · [硬件资料](docs/hardware-design/README.md) |
+| 在电脑上做联网工具、刷新数据、保留进度 | [联网与小存档](docs/development/services.md) · [天气示例](examples/original/connected.c) · 暂不支持 M1 出包 |
+| 加图片、中文或交互能力 | [素材与字体](assets/README.md) · [接口支持范围](docs/sdk.md) · [硬件资料](docs/hardware-design/README.md) |
 | 给原来的玩法换 IPS 屏驱 | [复制给原开发助手](IPS.md) · [核对硬件组合](sdk/m1/README.md#选包表) · [独立 IPS 屏参](sdk/m1/game_sdk/jd9853_ips.h) |
 | 准备编译环境，生成 M1 应用 BIN | [环境准备](docs/development/engineering/environment-setup.md) · [构建与测试](docs/development/engineering/build-and-test.md) |
 | 直接预览手里的 BIN | [固件预览](docs/development/engineering/simulator-testing.md#预览已有-bin) · [预览套件](sdk/preview/README.md) |
 | 在自己的掌机上使用，或分享作品 | [安装与发布条件](docs/platform/README.md) · [真机验收](docs/development/release/交付与验收.md) |
 | 扩展原生工程或贡献经验 | [架构](docs/architecture.md) · [组件](components/README.md) · [贡献指南](.github/CONTRIBUTING.md) |
 
-> **[v0.2.1](iterations/v0.2.1.md) 已带 [Game SDK v0.2.0](sdk/m1/README.md)**，用于 M1 V1.1 单文件作品联调。电脑试玩无需这套 SDK。生成掌机应用 BIN 还要有 ESP-IDF 6.0.1。固件预览工具待接入，真机效果待验。
+> **[v0.3.0](iterations/v0.3.0.md)** 电脑试玩可选联网与小存档。使用 `play_services.h` 的作品限电脑试玩。普通 `play.h` 作品继续按实物屏型生成 M1 应用。
+
+> [下载 v0.3.0 创作包](https://github.com/AICookie-Go/AICookie-Demoday/releases/download/v0.3.0/AICookie-Demoday-v0.3.0.zip) · [版本说明](https://github.com/AICookie-Go/AICookie-Demoday/releases/tag/v0.3.0) · [后续计划](iterations/PLAN.md#版本路线图)
+>
+> 附带 [M1 Game SDK 0.2.0](sdk/m1/README.md)，无需访问驱动上游。电脑试玩使用 Python 和 C 编译器。生成掌机应用 BIN 还需 ESP-IDF 6.0.1 和对应的硬件配置。
 
 ## 复制给 AI
 
@@ -82,7 +87,7 @@ python3 workbuddy.py examples/original/stopwatch.c
 M1 面向 ESP32-S3，320 × 240 横屏，使用方向键和实体按键。硬件操作需核对[实际板型与按键映射](docs/hardware-design/README.md)。
 
 - **快速创作**　[单文件接口](tools/m1_play/open/play.h)提供时间、按键、绘制、ASCII 文字和短音。
-- **复杂工具**　先查[能力清单](docs/sdk.md)。图片、中文字形、存储和语音等需要对应资源或额外适配。
+- **复杂工具**　先查[能力清单](docs/sdk.md)。[小型联网工具和本地存档](docs/development/services.md)可在电脑上体验。图片、中文字形和语音仍需配套资源或额外适配。
 - **原生开发**　可以使用[工程组件](components/README.md)和第三方 SDK。单文件创作的限制仅适用于快速接口。
 
 ## 从电脑到掌机
@@ -90,7 +95,7 @@ M1 面向 ESP32-S3，320 × 240 横屏，使用方向键和实体按键。硬件
 | 目标 | 这一步能拿到什么 |
 | --- | --- |
 | 先在电脑上试 | 作品源码和浏览器试玩页。实际按键后再确认手感 |
-| 生成 M1 V1.1 应用 | 用仓库内的 Game SDK 生成独立应用 BIN 和[构建报告](docs/development/engineering/build-and-test.md#核对本次结果) |
+| 生成 M1 V1.1 应用 | 普通 `play.h` 作品用仓库内的 Game SDK 生成独立应用 BIN 和[构建报告](docs/development/engineering/build-and-test.md#核对本次结果) |
 | 预览已有 BIN | 配套面板与运行时就绪后，核对加载的镜像和交互。无需重新编译 |
 | 安装与分享 | [私有推送、安装验收、公开发布](docs/platform/上传审核与下发.md)分别确认。公开作品与公开源码也分开决定 |
 
@@ -137,6 +142,8 @@ python3 tools/m1_play/flow.py build --hardware m1-121-ips --source examples/orig
 ## 仓库建设与版本计划
 
 我们希望作者能从一句想法开始，在电脑上试玩，换一个助手也能接着改，最后把确认过的版本带到掌机。**每次集中改好一条使用路径，保留可复现的旧版本。**
+
+本版新增[电脑联网与存档](iterations/v0.3.0.md)。下一轮优先[复测新机与跨助手续改](iterations/PLAN.md#下一轮体验复测)，[掌机联网和存档](iterations/PLAN.md#掌机接入验收)另行验收。
 
 **接手维护时先看[当前接力](iterations/README.md#当前接力)**，再核对工作目录与最近的验证记录。即使没有上次的聊天，也能知道接下来做什么、怎样算完成。做个人作品可以跳过本节。
 

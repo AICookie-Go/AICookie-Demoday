@@ -2,6 +2,8 @@
 
 本入口跟随 [M1 构建工具版本](../VERSION)。[play.h](play.h) 是作品接口，[game0_main.c](game0_main.c) 将它接到 [Game SDK](../../../sdk/m1/README.md)。仅适用 WLX-TMDCJ-M1 V1.1。编译时的引脚检查无法识别实际掌机板号，V1.0 不能混用。
 
+另有 [play_services.h](play_services.h) 提供[电脑联网与存档](../../../docs/development/services.md)。使用该头文件会阻止 M1 构建。
+
 ## 从同一份源码出包
 
 在仓库根目录运行以下命令。第一条在电脑上回放秒表用例，第二条需要 ESP-IDF 6.0.1，生成独立应用 BIN。

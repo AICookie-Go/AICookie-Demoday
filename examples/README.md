@@ -4,6 +4,7 @@
 
 | 想复用的能力 | 示例和代码位置 | 最小验证 |
 | --- | --- | --- |
+| 异步读取、刷新、缓存与重启恢复 | [联网示例](original/connected.c) 左右切站，A 普通读取、B 强制刷新 | [回放](original/connected.test.json) 验证输入与选择。[联调](../docs/development/services.md) 另验真实网络及断网 |
 | 工具、计时、暂停恢复 | [秒表](original/stopwatch.c) 的 `advance` 独立处理时间差，`draw_dial` 分区更新 | A 启动，运行时 B 不清零。A 暂停后再按 A 续计，暂停时 B 清零。[用例](original/stopwatch.test.json) |
 | 按键边沿、状态切换 | [点灯](original/glow.c) 的 `cross` 与 `play_tick` 用 9 位记录灯光，单次按下计一步 | A、上、左、A、下、下、右、右、A 后胜利，共 03 步。B 重置。[用例](original/glow.test.json) |
 | 绘图、颜色和局部刷新 | [画板](original/ink.c) 的 `tile` 画 6×6 色块，只提交变化区域 | 右移一格，A 换色，B 清空后回到中心。[用例](original/ink.test.json) |

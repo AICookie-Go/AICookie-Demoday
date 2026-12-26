@@ -20,6 +20,7 @@
 
 | 仓库 | Game SDK | M1 构建工具 | 玩法运行模块 | 联调目标 |
 | --- | --- | --- | --- | --- |
+| [v0.3.0](v0.3.0.md) | [game-sdk-v0.2.0](../sdk/m1.lock.json) · Firmware `3b46158` | [m1-play-v0.4.0](https://github.com/AICookie-Go/AICookie-Demoday/tree/m1-play-v0.4.0/tools/m1_play) | [play-runtime-v0.1.0](https://github.com/AICookie-Go/AICookie-Demoday/tree/play-runtime-v0.1.0/main/play_runtime) | 沿用 v0.2.1 的四种硬件配置和 IDF 6.0.1。`play_services.h` 仅限电脑 |
 | [v0.2.1](v0.2.1.md) | [game-sdk-v0.2.0](https://github.com/AICookie-Go/AICookie-Demoday/tree/game-sdk-v0.2.0/sdk/m1) | [m1-play-v0.3.0](https://github.com/AICookie-Go/AICookie-Demoday/tree/m1-play-v0.3.0/tools/m1_play) | play-runtime-v0.1.0 | [四组配置](../sdk/m1/README.md#选包表)，当前 1.2.1 IPS。实机待验 |
 | [v0.2.0](v0.2.0.md) | [game-sdk-v0.1.0](https://github.com/AICookie-Go/AICookie-Demoday/tree/game-sdk-v0.1.0/sdk/m1) | [m1-play-v0.2.0](https://github.com/AICookie-Go/AICookie-Demoday/tree/m1-play-v0.2.0/tools/m1_play) | [play-runtime-v0.1.0](https://github.com/AICookie-Go/AICookie-Demoday/tree/play-runtime-v0.1.0/main/play_runtime) | WLX-TMDCJ-M1 V1.1、ESP-IDF 6.0.1、参考 Launcher 1.1.0。真机待验 |
 | [v0.1.1](v0.1.1.md) 和 [v0.1.0](v0.1.0.md) | 未随仓提供 | 当时未独立编号 | 当时未独立编号 | 回查对应的仓库标签 |

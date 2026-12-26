@@ -27,7 +27,7 @@ python3 tools/m1_play/flow.py doctor --target build --hardware m1-121-ips
 python3 tools/m1_play/flow.py build --hardware m1-121-ips --source examples/original/stopwatch.c
 ```
 
-- 需要 [Game SDK 0.2.0](VERSION)、[构建工具 0.3.0](../../tools/m1_play/VERSION)、ESP-IDF 6.0.1。旧环境设置了 `M1_KIT` 时在 doctor 和 build 命令后加 `--kit sdk/m1`。只做电脑试玩无需选择屏驱。
+- 需要 [Game SDK 0.2.0](VERSION)、[构建工具 0.4.0](../../tools/m1_play/VERSION)、ESP-IDF 6.0.1。旧环境设置了 `M1_KIT` 时在 doctor 和 build 命令后加 `--kit sdk/m1`。只做电脑试玩无需选择屏驱。
 - 只想查已有独立应用时，运行 `python3 tools/m1_play/flow.py identify --bin "原应用.bin"`。按已知初始化表完整字节比对。查不到或匹配多套时回原工程核实。命中某表也无法证明实物屏型、分区或实际使用的代码分支。
 - 保留每次新工程的 `game0/build/authored_play.bin` 和 `build-report.json`。核对 `source_sha256`、`hardware`、`board`、`panel_model`、`launcher_reference`、`layout`、`lcd_verified`、`partition_sector_sha256` 和 BIN 的 `sha256`。镜像内版本含源码摘要前 12 位和硬件配置名。生成的是用户槽应用，不要执行通用整机烧录或写 factory 的命令。
 - [14 项表](partitions.csv)每个 0x2F0000 范围由 0x2D7000 应用和 0x19000 独立存档组成。[10 项旧表](partitions-1.1.csv)整段是应用。两者游戏起点一致，擦写范围不同。构建上限保守取 2,400,000 字节。预留存档区不代表单文件接口实现了存档，不能据此保证替换时保留数据。

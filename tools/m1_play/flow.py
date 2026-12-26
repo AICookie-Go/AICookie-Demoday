@@ -11,17 +11,21 @@ import re
 import shutil
 import subprocess
 import sys
-from performance import analyze
 import time
 from urllib.request import ProxyHandler, build_opener
-import kit as kits
 
 HERE = Path(__file__).resolve().parent
+if __name__ == "__main__" and sys.flags.isolated:
+    sys.path.insert(0, str(HERE))
+from performance import analyze
+import kit as kits
+
 RUNTIME = HERE.parents[1] / "main/play_runtime"
 sys.path.insert(0, str(HERE.parent))
 from verify_firmware import verify_app
 from idf_env import VERSION, resolve_idf
 from module_versions import versions
+from play_features import uses_services
 
 MAX_APP = 0x260000  # Existing generator ceiling, not an upload or installation approval.
 
@@ -34,18 +38,29 @@ def level(title, chart):
     return f'#define PLAY_TITLE "{title}"\n#define PLAY_CHART "{chart}"\n'
 
 
+def read_m1_source(path):
+    if path.suffix != ".c":
+        raise ValueError("Pass a standalone .c source without flight parameters")
+    code = path.read_bytes()
+    if not code.strip():
+        raise ValueError("Empty play source")
+    if uses_services(code):
+        raise ValueError("play_services.h 的联网和存档目前仅支持电脑试玩，无法生成 M1 BIN。"
+                         "请使用 workbuddy.py 继续试玩，无需安装 ESP-IDF。")
+    return code
+
+
 def generate(kit, out, title=None, chart=None, play_source=None, hardware=None):
+    if play_source is not None:
+        if chart is not None or title is not None:
+            raise ValueError("Pass a standalone .c source without flight parameters")
+        # Validate the exact bytes copied into the project, including for direct callers.
+        code = read_m1_source(play_source)
     profile = kits.profile(kit, hardware)
     if play_source is None:
         if profile:
             raise ValueError("联调版 Game SDK 支持 --source。旧双轨飞行 --title 需要外接配套完整版 SDK。")
         header = level(title, chart)
-    else:
-        if chart is not None or title is not None or play_source.suffix != ".c":
-            raise ValueError("Pass a standalone .c source without flight parameters")
-        code = play_source.read_bytes()
-        if not code.strip():
-            raise ValueError("Empty play source")
     if out.exists() or kit in out.parents:
         raise ValueError("Use a fresh output directory outside the SDK")
     if HERE.parents[1] in out.parents:
@@ -176,6 +191,11 @@ def build(out, session=None):
         proc = subprocess.run(cmd + ["-D", "IDF_TARGET=esp32s3", "app" if bundled else "build"],
                               cwd=out / "game0", env=env, stdout=log, stderr=subprocess.STDOUT)
     if proc.returncode:
+        if not str(out).isascii():
+            with log_path.open("rb") as log:
+                if any(b"cannot read spec file" in line and b"picolibc.specs" in line for line in log):
+                    raise ValueError("工具链无法读取输出路径中的 picolibc.specs。保留原作品，"
+                                     f"用 --out 指向仓库外新的纯英文短路径后重试。日志 {log_path}")
         raise ValueError(f"构建退出码 {proc.returncode}，请检查 {log_path}")
     image = image_path(out)
     sha = validate_image(image, limit)
@@ -294,6 +314,8 @@ def preview_image(args, image, out, title):
 
 
 def build_source(args):
+    if args.source is not None:
+        read_m1_source(args.source)
     paths, session = preflight(args, "build")
     if args.title:
         if kits.profile(paths["kit"], args.hardware):

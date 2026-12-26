@@ -50,3 +50,7 @@ dist/
 !/sdk/m1/game0/dependencies.lock
 !/sdk/preview/emu/boot/bootloader.bin
 !/sdk/preview/emu/boot/partition-table.bin
+
+# Assistant session notes and local backups
+/.workbuddy/
+/.backup*/

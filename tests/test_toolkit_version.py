@@ -33,7 +33,17 @@ class ToolkitVersionTests(unittest.TestCase):
         self.assertRegex(version, r"^\d+\.\d+\.\d+$")
         raw = subprocess.check_output([sys.executable, str(ROOT / "tools/creator.py"), "version"],
                                       cwd=HISTORY, timeout=10)
-        self.assertEqual(json.loads(raw)["toolkit_version"], version)
+        info = json.loads(raw)
+        self.assertEqual(info["toolkit_version"], version)
+        stage = "candidate" if (HISTORY / "CANDIDATE").is_file() else "release"
+        self.assertEqual(info["toolkit_stage"], stage)
+        lock = json.loads((ROOT / "sdk/m1.lock.json").read_text(encoding="utf-8"))
+        self.assertEqual(info["game_sdk_version"], lock["game_sdk"])
+        caps = json.loads(subprocess.check_output(
+            [sys.executable, "-I", str(ROOT / "tools/creator.py"), "capabilities"],
+            cwd=HISTORY, timeout=10))
+        for key in ("toolkit_version", "toolkit_stage"):
+            self.assertEqual(caps[key], info[key])
         tag = f"v{version}"
         for path in [ROOT / "README.md", ROOT / "docs/CHANGELOG.md", HISTORY / "README.md"]:
             with self.subTest(path=path):
@@ -42,9 +52,17 @@ class ToolkitVersionTests(unittest.TestCase):
 
     def test_history_keeps_each_release_reachable(self):
         index = (HISTORY / "README.md").read_text(encoding="utf-8")
+        marker = HISTORY / "CANDIDATE"
+        draft = None
+        if marker.exists():
+            draft = "v" + marker.read_text(encoding="ascii").strip()
+            self.assertEqual(draft, "v" + (HISTORY / "VERSION").read_text(encoding="ascii").strip())
+            self.assertIn(f"[{draft}]({draft}.md) · 本地候选", index)
+            self.assertNotIn(f"/tree/{draft})", index)
         for record in HISTORY.glob("v*.md"):
             self.assertIn(f"]({record.name})", index)
-            self.assertIn(f"/tree/{record.stem})", index)
+            if record.stem != draft:
+                self.assertIn(f"/tree/{record.stem})", index)
 
     def test_plan_preserves_existing_issue_ids(self):
         plan = (HISTORY / "PLAN.md").read_text(encoding="utf-8")

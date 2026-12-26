@@ -1,6 +1,8 @@
 # M1 构建工具
 
-[模块版本 v0.3.0](VERSION) · [组合记录](../../iterations/MODULES.md) · [单文件入口](open/README.md) · [板级 SDK](../../sdk/m1/README.md)
+[模块版本 v0.4.0](VERSION) · [组合记录](../../iterations/MODULES.md) · [单文件入口](open/README.md) · [板级 SDK](../../sdk/m1/README.md)
+
+使用 [`play_services.h`](../../docs/development/services.md) 的作品限电脑试玩，M1 出包会提前停止。分发本模块时保留 [服务识别](../play_features.py)。
 
 按[选包表](../../sdk/m1/README.md#选包表)指定 `--hardware`，本文示例为 1.2.1 IPS。运行 `python3 tools/m1_play/flow.py hardware` 列出组合，用 `python3 tools/m1_play/flow.py identify --bin "旧应用.bin"` 离线识别已知屏参。使用 ESP-IDF 6.0.1 和随仓 Game SDK 编译独立应用，不需要设备或面板。V1.0 不能混用。
 
