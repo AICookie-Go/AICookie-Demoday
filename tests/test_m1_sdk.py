@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "tools/m1_play"))
 import flow
 import kit
 from module_versions import versions
+from check_m1_sdk import verify as verify_sdk
 
 SOURCE = ROOT / "examples/original/stopwatch.c"
 SDK = ROOT / "sdk/m1"
@@ -28,6 +29,17 @@ class GameSdkTests(unittest.TestCase):
         self.env = patch.dict(os.environ, M1_KIT="")
         self.env.start()
         self.addCleanup(self.env.stop)
+
+    def test_locked_driver_copy_can_be_verified_without_git(self):
+        shutil.copytree(SDK, self.root / "sdk/m1")
+        shutil.copyfile(ROOT / "sdk/m1.lock.json", self.root / "sdk/m1.lock.json")
+        lock = verify_sdk(self.root)
+        self.assertEqual(lock["game_sdk"], versions()["game_sdk_version"])
+        self.assertEqual(lock["tag"], "game-sdk-v" + lock["game_sdk"])
+        driver = self.root / "sdk/m1/game_sdk/launcher_lcd.c"
+        driver.write_bytes(driver.read_bytes() + b"\n")
+        with self.assertRaises(ValueError):
+            verify_sdk(self.root)
 
     def test_versions_and_docs_in_source_kit(self):
         result = kit.check("kit", hardware="m1-121-ips")

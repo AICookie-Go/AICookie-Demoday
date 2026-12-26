@@ -42,4 +42,4 @@ README 的复制框只供创作者使用，不递归执行。不自动更新仓�
 
 仅在维护公共工具时运行 `python3 tools/aicookie.py test` 和相关测试。涉及根固件再按[工程说明](docs/development/engineering/build-and-test.md#根目录练习与仓库检查)构建。
 
-涉及模块时核对[版本对应表](iterations/MODULES.md)和模块 README。发布时按[版本步骤](iterations/README.md#维护者怎样发布下一版)新增独立记录，保留旧标签。排障时可用 `python3 tools/creator.py version` 确认工具链版本，另记实际提交号或 ZIP 摘要。
+涉及模块时核对[版本对应表](iterations/MODULES.md)和模块 README。[M1 驱动](iterations/MODULES.md#同步-m1-驱动)统一在 Firmware 维护，按标签更新本仓的 SDK 副本和锁文件。发布时按[版本步骤](iterations/README.md#维护者怎样发布下一版)新增独立记录，保留旧标签。排障时可用 `python3 tools/creator.py version` 确认工具链版本，另记实际提交号或 ZIP 摘要。

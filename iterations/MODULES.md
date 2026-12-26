@@ -26,6 +26,20 @@
 
 Git 标签指向整个提交，模块链接打开该提交下的对应目录。单独取得一个目录可能缺少依赖。日常联调优先下载同一行的完整仓库，再核对各模块版本。旧作品可按[迁移说明](../docs/development/engineering/environment-setup.md#旧版工程如何升级)恢复。
 
+## 同步 M1 驱动
+
+M1 驱动、引脚、音频、屏参及分区由 AICookie-M1-Firmware 统一维护。Demoday 和 Workshop 各自选择 SDK 标签。Demoday 将公开文件保存在 [sdk/m1](../sdk/m1/)，[锁文件](../sdk/m1.lock.json)记录上游标签、完整提交和各文件摘要。创作者下载 ZIP 后直接使用，不需要上游账号、Git 或联网取驱动。
+
+1. 在 Firmware 完成驱动改动及版本验收。维护者在该仓运行以下命令，目标为干净的 Demoday 工作区。第一条核对差异，确认后再执行第二条。示例使用首次接入的标签，升级时两条命令选同一个新标签。
+
+   ```sh
+   python3 tools/sync_sdk.py sync --tag game-sdk-v0.2.0 --target ../AICookie-Demoday
+   python3 tools/sync_sdk.py sync --tag game-sdk-v0.2.0 --target ../AICookie-Demoday --write
+   ```
+
+2. 回到 Demoday，审查驱动和锁文件差异。运行 `python3 tools/check_m1_sdk.py` 离线核对，`python3 tools/aicookie.py test` 和现有静态 CI 也执行这项检查。遇到不一致先保留本地改动，再核实上游，不手改摘要。
+3. 核对选包表、[模块版本与适配器](#模块入口)，按[本机复验步骤](../docs/development/ci/CI-validation.md)检查干净 ZIP 和目标硬件的独立应用。提交时一起保存驱动与锁文件。回退沿用同一流程，明确选旧标签。Workshop 保留自己的版本选择。
+
 ## 改动一个模块时
 
 1. 核对该模块 README、版本文件、当前仓库版本及调用方。先记录旧组合，再动代码。目录缺失或版本不明时保留现场，不从板号猜测软件版本。
@@ -34,4 +48,4 @@ Git 标签指向整个提交，模块链接打开该提交下的对应目录。�
 4. 为新组合在上表增加一行，保留旧行。在[本版记录](TEMPLATE.md)注明实际验证、未测项和恢复办法。用干净归档验证变更路径及上游调用，保留本次构建报告。
 5. 按发布授权为新版本建立仓库标签和有变更的模块标签。未变化的模块沿用已有标签。检查标签指向的代码及版本文件，旧标签不移动。需要撤回时先回到完整的已验组合，再发修订版。
 
-仓库标签采用 `vX.Y.Z`。三个模块分别采用 `game-sdk-vX.Y.Z`、`m1-play-vX.Y.Z` 和 `play-runtime-vX.Y.Z`。初次独立编号时三者均建标签。
+仓库标签采用 `vX.Y.Z`。构建工具和运行模块分别采用 `m1-play-vX.Y.Z` 和 `play-runtime-vX.Y.Z`。Game SDK 的 `game-sdk-vX.Y.Z` 由 Firmware 维护。上表中指向 Demoday 的旧 SDK 标签保留作历史复现。

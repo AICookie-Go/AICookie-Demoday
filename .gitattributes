@@ -1,0 +1,3 @@
+# Preserve the exact bytes locked by Firmware, including Windows checkouts.
+sdk/m1/** -text
+sdk/m1.lock.json -text
